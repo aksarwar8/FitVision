@@ -1,0 +1,1 @@
+"""Optional CPU exercise recognition."""

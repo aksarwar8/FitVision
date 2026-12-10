@@ -1,0 +1,796 @@
+{
+  "training": {
+    "seed": 1701,
+    "epochs": 30,
+    "patience": 7,
+    "batch": 64,
+    "hidden": 32,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "threads": 1,
+    "min_coverage": 0.25,
+    "confidence": 0.6
+  },
+  "data": {
+    "splits": {
+      "train": {
+        "subjects": 5,
+        "original_videos": 5,
+        "segments_per_class": {
+          "squat": 5,
+          "idle-other": 10,
+          "shoulder-press": 5,
+          "bicep-curl": 5
+        },
+        "views": {
+          "left-rgb": 25
+        },
+        "licenses": [
+          "CC BY 4.0 (Zenodo 7672767)"
+        ],
+        "windows_per_class": {
+          "squat": 55,
+          "idle-other": 110,
+          "shoulder-press": 55,
+          "bicep-curl": 55
+        }
+      },
+      "val": {
+        "subjects": 2,
+        "original_videos": 2,
+        "segments_per_class": {
+          "squat": 2,
+          "idle-other": 4,
+          "shoulder-press": 2,
+          "bicep-curl": 2
+        },
+        "views": {
+          "left-rgb": 10
+        },
+        "licenses": [
+          "CC BY 4.0 (Zenodo 7672767)"
+        ],
+        "windows_per_class": {
+          "squat": 22,
+          "idle-other": 44,
+          "shoulder-press": 22,
+          "bicep-curl": 22
+        }
+      },
+      "test": {
+        "subjects": 3,
+        "original_videos": 3,
+        "segments_per_class": {
+          "squat": 3,
+          "idle-other": 6,
+          "shoulder-press": 2,
+          "bicep-curl": 3
+        },
+        "views": {
+          "left-rgb": 14
+        },
+        "licenses": [
+          "CC BY 4.0 (Zenodo 7672767)"
+        ],
+        "windows_per_class": {
+          "squat": 33,
+          "idle-other": 66,
+          "shoulder-press": 22,
+          "bicep-curl": 33
+        }
+      }
+    },
+    "decoded_frames": 3430,
+    "pose_frames": 3430,
+    "pose_step_ms": 0,
+    "max_width": 640,
+    "window": {
+      "frames": 20,
+      "step_ms": 100,
+      "hop": 5,
+      "max_age_ms": 150
+    },
+    "feature_version": 1
+  },
+  "usable_training_windows": 275,
+  "models": {
+    "logistic": {
+      "best_epoch": null,
+      "history": [],
+      "validation": {
+        "accuracy": 0.8363636363636363,
+        "macro_f1": 0.8786967418546365,
+        "forced_accuracy": 0.8545454545454545,
+        "forced_macro_f1": 0.8777777777777778,
+        "coverage": 0.9545454545454546,
+        "abstention_rate": 0.045454545454545456,
+        "accuracy_when_accepted": 0.8761904761904762,
+        "confusion_matrix": [
+          [
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            22,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            13,
+            0,
+            0,
+            26,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 0.6285714285714286,
+            "recall": 1.0,
+            "support": 22
+          },
+          "squat": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.5909090909090909,
+            "support": 44
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.8831168831168831,
+        "macro_f1": 0.917900509204857,
+        "forced_accuracy": 0.9025974025974026,
+        "forced_macro_f1": 0.9168124806070125,
+        "coverage": 0.961038961038961,
+        "abstention_rate": 0.03896103896103896,
+        "accuracy_when_accepted": 0.918918918918919,
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            33,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            4,
+            8,
+            0,
+            49,
+            5
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9696969696969697,
+            "support": 33
+          },
+          "squat": {
+            "precision": 0.8048780487804879,
+            "recall": 1.0,
+            "support": 33
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.7424242424242424,
+            "support": 66
+          }
+        },
+        "per_subject": {
+          "mmfit-p2": {
+            "windows": 55,
+            "forced_accuracy": 0.9272727272727272
+          },
+          "mmfit-p4": {
+            "windows": 55,
+            "forced_accuracy": 0.8545454545454545
+          },
+          "mmfit-p9": {
+            "windows": 44,
+            "forced_accuracy": 0.9318181818181818
+          }
+        },
+        "parameters": 884,
+        "inference_ms_median": 0.27155,
+        "inference_ms_p95": 0.5367199999999998,
+        "inference_samples": 100
+      }
+    },
+    "gru": {
+      "best_epoch": 13,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.3677632136778397,
+          "val_loss": 1.3306697607040405,
+          "val_macro_f1": 0.23108726339759506
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.2305982771786776,
+          "val_loss": 1.247023582458496,
+          "val_macro_f1": 0.2606996037183808
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.1039375231482766,
+          "val_loss": 1.1617580652236938,
+          "val_macro_f1": 0.646083269963867
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.024430948604237,
+          "val_loss": 1.0822240114212036,
+          "val_macro_f1": 0.7057835357323833
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.9122134314883839,
+          "val_loss": 1.005812168121338,
+          "val_macro_f1": 0.7304657727935231
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.8342402193763039,
+          "val_loss": 0.940578043460846,
+          "val_macro_f1": 0.7385695480262002
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.7545255953615362,
+          "val_loss": 0.8769242167472839,
+          "val_macro_f1": 0.7634477353353684
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.7000008689273487,
+          "val_loss": 0.8214781880378723,
+          "val_macro_f1": 0.7701612903225806
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.627330523187464,
+          "val_loss": 0.7764608263969421,
+          "val_macro_f1": 0.7742914370049095
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.5780410168387673,
+          "val_loss": 0.7404189109802246,
+          "val_macro_f1": 0.7993068414994244
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.5377169453014027,
+          "val_loss": 0.7431454658508301,
+          "val_macro_f1": 0.8105580693815988
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.492708356813951,
+          "val_loss": 0.7035811543464661,
+          "val_macro_f1": 0.8167989417989417
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.4431520880352367,
+          "val_loss": 0.6619458794593811,
+          "val_macro_f1": 0.821484331437493
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.41258171699263835,
+          "val_loss": 0.6647903919219971,
+          "val_macro_f1": 0.8166666666666667
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.38383005673235115,
+          "val_loss": 0.6652128100395203,
+          "val_macro_f1": 0.8178603006189212
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.34517237760803915,
+          "val_loss": 0.6699636578559875,
+          "val_macro_f1": 0.8097166298325815
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.3205274179848758,
+          "val_loss": 0.6267721652984619,
+          "val_macro_f1": 0.8167989417989417
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.28408160838213836,
+          "val_loss": 0.6509913802146912,
+          "val_macro_f1": 0.8166666666666667
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.2550303876399994,
+          "val_loss": 0.6266710162162781,
+          "val_macro_f1": 0.7928933855923193
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.24011065288023514,
+          "val_loss": 0.674187958240509,
+          "val_macro_f1": 0.8166666666666667
+        }
+      ],
+      "validation": {
+        "accuracy": 0.4909090909090909,
+        "macro_f1": 0.6093840902920529,
+        "forced_accuracy": 0.8,
+        "forced_macro_f1": 0.821484331437493,
+        "coverage": 0.4909090909090909,
+        "abstention_rate": 0.509090909090909,
+        "accuracy_when_accepted": 1.0,
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            21
+          ],
+          [
+            0,
+            16,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            15,
+            29
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 1.0,
+            "recall": 0.045454545454545456,
+            "support": 22
+          },
+          "squat": {
+            "precision": 1.0,
+            "recall": 0.7272727272727273,
+            "support": 22
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.3409090909090909,
+            "support": 44
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.551948051948052,
+        "macro_f1": 0.7380952380952381,
+        "forced_accuracy": 0.7857142857142857,
+        "forced_macro_f1": 0.8333333333333333,
+        "coverage": 0.551948051948052,
+        "abstention_rate": 0.44805194805194803,
+        "accuracy_when_accepted": 1.0,
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0,
+            0,
+            22
+          ],
+          [
+            0,
+            30,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            22,
+            44
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "support": 33
+          },
+          "squat": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "support": 33
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "support": 66
+          }
+        },
+        "per_subject": {
+          "mmfit-p2": {
+            "windows": 55,
+            "forced_accuracy": 0.8181818181818182
+          },
+          "mmfit-p4": {
+            "windows": 55,
+            "forced_accuracy": 0.8
+          },
+          "mmfit-p9": {
+            "windows": 44,
+            "forced_accuracy": 0.7272727272727273
+          }
+        },
+        "parameters": 11844,
+        "inference_ms_median": 2.3784,
+        "inference_ms_p95": 3.771269999999999,
+        "inference_samples": 100
+      }
+    },
+    "cnn": {
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.276994703466242,
+          "val_loss": 1.1825237274169922,
+          "val_macro_f1": 0.725661907231132
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.0044976290789518,
+          "val_loss": 0.9307828545570374,
+          "val_macro_f1": 0.7775535389026007
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.7650844576142051,
+          "val_loss": 0.7339943051338196,
+          "val_macro_f1": 0.8276721014492753
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.564900528084148,
+          "val_loss": 0.6705247759819031,
+          "val_macro_f1": 0.821484331437493
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.4538957100022923,
+          "val_loss": 0.5990934371948242,
+          "val_macro_f1": 0.82
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.3865204789421775,
+          "val_loss": 0.5994856357574463,
+          "val_macro_f1": 0.82
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.32358880346471613,
+          "val_loss": 0.6354162096977234,
+          "val_macro_f1": 0.8178603006189212
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.2963490868698467,
+          "val_loss": 0.6219843626022339,
+          "val_macro_f1": 0.8178603006189212
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.23567350658503447,
+          "val_loss": 0.6209864616394043,
+          "val_macro_f1": 0.821484331437493
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.1776806488904086,
+          "val_loss": 0.680182158946991,
+          "val_macro_f1": 0.8187936191425723
+        }
+      ],
+      "validation": {
+        "accuracy": 0.3,
+        "macro_f1": 0.35,
+        "forced_accuracy": 0.8,
+        "forced_macro_f1": 0.8276721014492753,
+        "coverage": 0.3,
+        "abstention_rate": 0.7,
+        "accuracy_when_accepted": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            22
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            33
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 22
+          },
+          "squat": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 22
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "support": 44
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.3051948051948052,
+        "macro_f1": 0.4166666666666667,
+        "forced_accuracy": 0.7597402597402597,
+        "forced_macro_f1": 0.81282575370465,
+        "coverage": 0.3051948051948052,
+        "abstention_rate": 0.6948051948051948,
+        "accuracy_when_accepted": 1.0,
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            33
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            30
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            22,
+            44
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "confusion_labels": [
+          "bicep-curl",
+          "squat",
+          "shoulder-press",
+          "idle-other",
+          "unknown"
+        ],
+        "per_class": {
+          "bicep-curl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 33
+          },
+          "squat": {
+            "precision": 1.0,
+            "recall": 0.09090909090909091,
+            "support": 33
+          },
+          "shoulder-press": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 22
+          },
+          "idle-other": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "support": 66
+          }
+        },
+        "per_subject": {
+          "mmfit-p2": {
+            "windows": 55,
+            "forced_accuracy": 0.8
+          },
+          "mmfit-p4": {
+            "windows": 55,
+            "forced_accuracy": 0.8
+          },
+          "mmfit-p9": {
+            "windows": 44,
+            "forced_accuracy": 0.6590909090909091
+          }
+        },
+        "parameters": 19524,
+        "inference_ms_median": 1.1606,
+        "inference_ms_p95": 2.42634,
+        "inference_samples": 100
+      }
+    }
+  }
+}

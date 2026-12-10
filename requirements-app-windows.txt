@@ -1,0 +1,5 @@
+# Install after requirements-windows.txt on CPython 3.11 x64.
+streamlit==1.68.0
+altair==6.4.0
+pandas==3.1.2
+imageio-ffmpeg==0.8.1

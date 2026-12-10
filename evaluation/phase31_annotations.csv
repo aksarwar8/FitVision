@@ -1,0 +1,11 @@
+clip,start_ms,end_ms
+ez-curl,580,2230
+ez-curl,2810,4490
+ez-curl,5230,6690
+straight-curl,1780,4600
+straight-curl,6060,9430
+home-press,700,5280
+home-press,6880,10560
+home-press,12630,16550
+bodyweight-squat,160,2380
+press-idle,,

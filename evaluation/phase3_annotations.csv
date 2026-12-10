@@ -1,0 +1,9 @@
+split,clip,start_ms,end_ms
+development,dev,1230,3520
+development,dev,4400,6550
+evaluation,curl,590,3980
+evaluation,curl,6520,10240
+evaluation,press,380,4080
+evaluation,press,5400,8630
+evaluation,squat,1000,6340
+evaluation,squat,8200,13050
