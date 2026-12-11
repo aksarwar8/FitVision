@@ -1,0 +1,686 @@
+{
+  "review_width": 360,
+  "review_height": 240,
+  "sources": [
+    {
+      "source_id": "exp-w02-04",
+      "path": "artifacts/phase4/mmfit/clips/w02-04.avi",
+      "group": "mmfit-w02",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "d6830839fc7799b05ba51ab3911febdc2282be0eedd810d3551f9635d0b69f8a",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w02-07",
+      "path": "artifacts/phase4/mmfit/clips/w02-07.avi",
+      "group": "mmfit-w02",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "489b2feead06dec2333c12262e42e1933dce669d46ab397d1ca100995cc2f1d4",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w16-04",
+      "path": "artifacts/phase4/mmfit/clips/w16-04.avi",
+      "group": "mmfit-w16",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "cdf9b6a96b42ebfe95d8ebfaaee1e2928005a17325b8dbdeeb32db2910a4e84b",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w16-07",
+      "path": "artifacts/phase4/mmfit/clips/w16-07.avi",
+      "group": "mmfit-w16",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "6be0661933a616b087cae3206334648b8fd003e06e3c8885481a08d75a6001b0",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w17-04",
+      "path": "artifacts/phase4/mmfit/clips/w17-04.avi",
+      "group": "mmfit-w17",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "2edaa564541199a7565bbbe96ee8b9d1ae42be0456a04051045eb5243cc4c93e",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w17-07",
+      "path": "artifacts/phase4/mmfit/clips/w17-07.avi",
+      "group": "mmfit-w17",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "28ed39abeaa04e944440c85d36ae68d24f7d28bb4da00293983a1bdefe3fea5c",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w18-04",
+      "path": "artifacts/phase4/mmfit/clips/w18-04.avi",
+      "group": "mmfit-w18",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "999682eca97fd9bd1739b8712f5a0e0577cf30608bcc0a13d6b99341998da3ff",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w18-07",
+      "path": "artifacts/phase4/mmfit/clips/w18-07.avi",
+      "group": "mmfit-w18",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "e84d3e316f1d3a3b7aa460e5c333d8d452eae8b6505a332dff1cdc6c10a97766",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w19-04",
+      "path": "artifacts/phase4/mmfit/clips/w19-04.avi",
+      "group": "mmfit-w19",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "064709e85693ed6c21aa324874a50ec4002fd79649038b427192b374946040d5",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w19-07",
+      "path": "artifacts/phase4/mmfit/clips/w19-07.avi",
+      "group": "mmfit-w19",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "10cbf8bc84aff1f9276dd3f19aa806a962f0f5ff0d87d978844fabf04a7b4962",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w00-04",
+      "path": "artifacts/phase4/mmfit/clips/w00-04.avi",
+      "group": "mmfit-w00",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "63878dbb698d5da4de12c16590dad43744b5ecafe3351b90f99ea358f6f17529",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w00-07",
+      "path": "artifacts/phase4/mmfit/clips/w00-07.avi",
+      "group": "mmfit-w00",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "398216bbb8ae12190133245c5a3f8aed1874fee92e8e36bc293516dda3b7b4d5",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w13-04",
+      "path": "artifacts/phase4/mmfit/clips/w13-04.avi",
+      "group": "mmfit-w13",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "f181ab8525e48df029fa93564d3bd5f2c1684eea7ca8a88f2912ae40e74ff104",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-w13-07",
+      "path": "artifacts/phase4/mmfit/clips/w13-07.avi",
+      "group": "mmfit-w13",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "split": "train",
+      "kind": "video",
+      "sha256": "c10772cf90969d83484712e985df2f8748fd4cfb594f5828ee8239756c23b6e6",
+      "frames": [
+        {
+          "frame": 3
+        },
+        {
+          "frame": 13
+        },
+        {
+          "frame": 23
+        },
+        {
+          "frame": 33
+        },
+        {
+          "frame": 43
+        },
+        {
+          "frame": 53
+        },
+        {
+          "frame": 63
+        }
+      ]
+    },
+    {
+      "source_id": "exp-colossus-curl",
+      "path": "artifacts/phase31/straight-curl-eval.avi",
+      "group": "colossus-fitness",
+      "creator": "Colossus Fitness",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+      "split": "train",
+      "kind": "video",
+      "sha256": "1715fad6a123c62b843f79b447e5fa1bd72b5ffd7fb0025403b9e746546065d4",
+      "frames": [
+        {
+          "frame": 19
+        },
+        {
+          "frame": 45
+        },
+        {
+          "frame": 70
+        },
+        {
+          "frame": 95
+        },
+        {
+          "frame": 121
+        },
+        {
+          "frame": 146
+        },
+        {
+          "frame": 172
+        },
+        {
+          "frame": 197
+        },
+        {
+          "frame": 223
+        },
+        {
+          "frame": 248
+        },
+        {
+          "frame": 274
+        }
+      ]
+    },
+    {
+      "source_id": "exp-colossus-press",
+      "path": "artifacts/real-validation/sources/colossus-press.webm",
+      "group": "colossus-fitness",
+      "creator": "Colossus Fitness",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:How_To_Properly_Dumbbell_Shoulder_Press.webm",
+      "split": "train",
+      "kind": "video",
+      "sha256": "0ce79a7d63b00a42c22a952d565d328708c98d4217d5bc33f149e3050cbd6637",
+      "frames": [
+        {
+          "frame": 1049
+        },
+        {
+          "frame": 1154
+        },
+        {
+          "frame": 1259
+        },
+        {
+          "frame": 1364
+        },
+        {
+          "frame": 1469
+        },
+        {
+          "frame": 1574
+        },
+        {
+          "frame": 1679
+        },
+        {
+          "frame": 1784
+        },
+        {
+          "frame": 1889
+        },
+        {
+          "frame": 1993
+        },
+        {
+          "frame": 2098
+        },
+        {
+          "frame": 2203
+        },
+        {
+          "frame": 2308
+        },
+        {
+          "frame": 2413
+        },
+        {
+          "frame": 2518
+        },
+        {
+          "frame": 2623
+        },
+        {
+          "frame": 2728
+        },
+        {
+          "frame": 2833
+        },
+        {
+          "frame": 2938
+        },
+        {
+          "frame": 3042
+        },
+        {
+          "frame": 3147
+        },
+        {
+          "frame": 3252
+        }
+      ]
+    },
+    {
+      "source_id": "exp-power-rack",
+      "path": "artifacts/real-validation/sources/power-rack.webm",
+      "group": "fitnessscape",
+      "creator": "FitnessScape",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Using_a_Power_Rack_in_bodybuilding,_powerlifting,_strength_training,_resistance_exercise.webm",
+      "split": "train",
+      "kind": "video",
+      "sha256": "b755b675a30ca04d12ba7190ea552aedd55b1cf8515f02eb692557d060da24c2",
+      "frames": [
+        {
+          "frame": 3240
+        },
+        {
+          "frame": 3323
+        },
+        {
+          "frame": 3405
+        },
+        {
+          "frame": 3488
+        },
+        {
+          "frame": 3570
+        },
+        {
+          "frame": 3653
+        },
+        {
+          "frame": 3735
+        },
+        {
+          "frame": 3818
+        },
+        {
+          "frame": 3900
+        },
+        {
+          "frame": 3983
+        },
+        {
+          "frame": 4065
+        },
+        {
+          "frame": 4148
+        },
+        {
+          "frame": 4230
+        },
+        {
+          "frame": 4313
+        },
+        {
+          "frame": 4395
+        },
+        {
+          "frame": 4478
+        },
+        {
+          "frame": 4560
+        },
+        {
+          "frame": 4643
+        },
+        {
+          "frame": 4725
+        },
+        {
+          "frame": 4808
+        },
+        {
+          "frame": 4890
+        },
+        {
+          "frame": 4973
+        }
+      ]
+    }
+  ]
+}

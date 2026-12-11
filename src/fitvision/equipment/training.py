@@ -1,5 +1,6 @@
 """Train and export YOLOX-Nano in the isolated equipment training environment."""
 
+import csv
 import hashlib
 import random
 import shutil
@@ -68,6 +69,9 @@ def train(args) -> None:
         raise ValueError("Invalid training hyperparameters.")
     if args.device == "0" and not torch.cuda.is_available():
         raise ValueError("CUDA is unavailable. Select a Kaggle GPU accelerator or explicitly use --device cpu.")
+    if args.cpu_threads < 1:
+        raise ValueError("CPU thread count must be positive.")
+    torch.set_num_threads(args.cpu_threads)
     root = args.data.resolve()
     check_review(root, root / "stats.json", root / "review.json")
     rows = dataset_rows(root)
@@ -99,7 +103,7 @@ def train(args) -> None:
     settings = {
         key: getattr(args, key) for key in (
             "epochs", "batch", "size", "lr", "workers", "seed", "device",
-            "mosaic", "mixup", "patience", "save_period"
+            "mosaic", "mixup", "patience", "save_period", "cpu_threads"
         )
     }
     write_json(output / "run.json", {
@@ -126,6 +130,17 @@ def train(args) -> None:
         patience=args.patience, eval_interval=1, save_period=args.save_period,
     )
     write_json(output / "metrics.json", results)
+    with (output / "learning-curves.csv").open("x", encoding="utf-8", newline="") as stream:
+        columns = {
+            "precision": "metrics/precision", "recall": "metrics/recall",
+            "map50": "metrics/mAP50", "map50_95": "metrics/mAP50-95",
+        }
+        writer = csv.DictWriter(stream, fieldnames=["epoch", "train_loss", "learning_rate", *columns])
+        writer.writeheader()
+        for epoch in results["epoch_metrics"]:
+            writer.writerow({"epoch": epoch["epoch"], "train_loss": epoch["train_loss"],
+                             "learning_rate": epoch["lr"].get("group0"),
+                             **{key: epoch["val_metrics"].get(metric) for key, metric in columns.items()}})
     if not results.get("best_checkpoint"):
         raise RuntimeError("Training finished without a validation-selected checkpoint.")
     best = LibreYOLO(results["best_checkpoint"], device="cpu")

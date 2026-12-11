@@ -1,0 +1,1143 @@
+{
+  "review_width": 360,
+  "review_height": 240,
+  "method": "Single manual review of decoded workout frame contact sheets. Boxes describe the recognizable visible implement.",
+  "sources": [
+    {
+      "source_id": "fitness-bench",
+      "group": "fitnessscape",
+      "split": "train",
+      "creator": "FitnessScape",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Bench_press_-_exercise_demonstration_video.webm",
+      "path": "artifacts/real-validation/sources/fitness-bench.webm",
+      "kind": "video",
+      "sha256": "4b843d33d7b439884ed64d722edc6c7c46a3430060d4e2059f42b103e9187be7",
+      "frames": [
+        {
+          "frame": 21,
+          "boxes": [
+            [
+              "barbell",
+              93,
+              38,
+              294,
+              116
+            ]
+          ]
+        },
+        {
+          "frame": 51,
+          "boxes": [
+            [
+              "barbell",
+              94,
+              0,
+              296,
+              71
+            ]
+          ]
+        },
+        {
+          "frame": 81,
+          "boxes": [
+            [
+              "barbell",
+              96,
+              41,
+              293,
+              118
+            ]
+          ]
+        },
+        {
+          "frame": 111,
+          "boxes": [
+            [
+              "barbell",
+              96,
+              46,
+              300,
+              125
+            ]
+          ]
+        },
+        {
+          "frame": 141,
+          "boxes": [
+            [
+              "barbell",
+              100,
+              0,
+              302,
+              78
+            ]
+          ]
+        },
+        {
+          "frame": 171,
+          "boxes": [
+            [
+              "barbell",
+              95,
+              42,
+              294,
+              122
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Bench_press_-_exercise_demonstration_video.webm"
+    },
+    {
+      "source_id": "fitness-deadlift",
+      "group": "fitnessscape",
+      "split": "train",
+      "creator": "FitnessScape",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Deadlift_-_exercise_demonstration_video.webm",
+      "path": "artifacts/real-validation/sources/fitness-deadlift.webm",
+      "kind": "video",
+      "sha256": "d7870f6d8abfde8d7daf2c97252738e89617a03eda7f9a4c4adbf7996e6c9c1f",
+      "frames": [
+        {
+          "frame": 15,
+          "boxes": [
+            [
+              "barbell",
+              79,
+              140,
+              285,
+              229
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "boxes": [
+            [
+              "barbell",
+              77,
+              132,
+              215,
+              219
+            ]
+          ]
+        },
+        {
+          "frame": 75,
+          "boxes": [
+            [
+              "barbell",
+              72,
+              82,
+              279,
+              148
+            ]
+          ]
+        },
+        {
+          "frame": 105,
+          "boxes": [
+            [
+              "barbell",
+              72,
+              95,
+              252,
+              186
+            ]
+          ]
+        },
+        {
+          "frame": 135,
+          "boxes": [
+            [
+              "barbell",
+              74,
+              146,
+              286,
+              236
+            ]
+          ]
+        },
+        {
+          "frame": 165,
+          "boxes": [
+            [
+              "barbell",
+              75,
+              115,
+              276,
+              202
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Deadlift_-_exercise_demonstration_video.webm"
+    },
+    {
+      "source_id": "fitness-press",
+      "group": "fitnessscape",
+      "split": "train",
+      "creator": "FitnessScape",
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Shoulder_press_-_exercise_demonstration_video.webm",
+      "path": "artifacts/real-validation/sources/fitness-press.webm",
+      "kind": "video",
+      "sha256": "c0ffde36fca4e9702460ffe35ce2dea50f4c0a5ad9ef426d134466a45d0e3b7a",
+      "frames": [
+        {
+          "frame": 15,
+          "boxes": [
+            [
+              "barbell",
+              40,
+              0,
+              240,
+              85
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "boxes": [
+            [
+              "barbell",
+              40,
+              17,
+              242,
+              105
+            ]
+          ]
+        },
+        {
+          "frame": 75,
+          "boxes": [
+            [
+              "barbell",
+              40,
+              66,
+              252,
+              150
+            ]
+          ]
+        },
+        {
+          "frame": 105,
+          "boxes": [
+            [
+              "barbell",
+              40,
+              0,
+              241,
+              89
+            ]
+          ]
+        },
+        {
+          "frame": 135,
+          "boxes": [
+            [
+              "barbell",
+              42,
+              19,
+              252,
+              105
+            ]
+          ]
+        },
+        {
+          "frame": 165,
+          "boxes": [
+            [
+              "barbell",
+              42,
+              69,
+              253,
+              151
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Shoulder_press_-_exercise_demonstration_video.webm"
+    },
+    {
+      "source_id": "yourmove-bench",
+      "group": "your-move",
+      "split": "test",
+      "creator": "Your Move",
+      "license": "CC BY-SA 4.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Barbell_bench_press_exercise_demonstration.webm",
+      "path": "artifacts/real-validation/sources/yourmove-bench.webm",
+      "kind": "video",
+      "sha256": "b4d862fe8545ca473600753e206fcb79d44ff32ff2b45ba348c9db39d4762749",
+      "frames": [
+        {
+          "frame": 43,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              65,
+              360,
+              111
+            ]
+          ]
+        },
+        {
+          "frame": 83,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              89,
+              360,
+              134
+            ]
+          ]
+        },
+        {
+          "frame": 123,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              59,
+              360,
+              100
+            ]
+          ]
+        },
+        {
+          "frame": 163,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              72,
+              360,
+              115
+            ]
+          ]
+        },
+        {
+          "frame": 203,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              89,
+              360,
+              135
+            ]
+          ]
+        },
+        {
+          "frame": 243,
+          "boxes": [
+            [
+              "barbell",
+              0,
+              58,
+              360,
+              102
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Barbell_bench_press_exercise_demonstration.webm"
+    },
+    {
+      "source_id": "yourmove-squat",
+      "group": "your-move",
+      "split": "test",
+      "creator": "Your Move",
+      "license": "CC BY-SA 4.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm",
+      "path": "artifacts/real-validation/sources/yourmove-squat.webm",
+      "kind": "video",
+      "sha256": "8e905e49e1c0ce49dbf6eeabc6ad8e739897c16ac75e84b4eca818311fc9a643",
+      "frames": [
+        {
+          "frame": 43,
+          "boxes": [
+            [
+              "barbell",
+              25,
+              68,
+              291,
+              118
+            ]
+          ]
+        },
+        {
+          "frame": 83,
+          "boxes": [
+            [
+              "barbell",
+              42,
+              11,
+              326,
+              61
+            ]
+          ]
+        },
+        {
+          "frame": 123,
+          "boxes": [
+            [
+              "barbell",
+              31,
+              69,
+              297,
+              122
+            ]
+          ]
+        },
+        {
+          "frame": 163,
+          "boxes": [
+            [
+              "barbell",
+              39,
+              12,
+              323,
+              62
+            ]
+          ]
+        },
+        {
+          "frame": 203,
+          "boxes": [
+            [
+              "barbell",
+              36,
+              49,
+              313,
+              95
+            ]
+          ]
+        },
+        {
+          "frame": 243,
+          "boxes": [
+            [
+              "barbell",
+              37,
+              20,
+              323,
+              69
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Barbell_back_squat_exercise_demonstration.webm",
+      "tracking_reviewed": true
+    },
+    {
+      "source_id": "mmfit-w01",
+      "group": "mmfit-w01",
+      "split": "train",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "path": "artifacts/phase4/mmfit/clips/w01-04.avi",
+      "kind": "video",
+      "sha256": "d2ba1f56980ad8ee0a1b58e848c97a60be1ff03da095a2d00775baaab3e2a62a",
+      "frames": [
+        {
+          "frame": 5,
+          "boxes": [
+            [
+              "dumbbell",
+              114,
+              88,
+              141,
+              103
+            ],
+            [
+              "dumbbell",
+              154,
+              88,
+              183,
+              105
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "boxes": [
+            [
+              "dumbbell",
+              112,
+              93,
+              140,
+              110
+            ],
+            [
+              "dumbbell",
+              155,
+              96,
+              182,
+              111
+            ]
+          ]
+        },
+        {
+          "frame": 25,
+          "boxes": [
+            [
+              "dumbbell",
+              121,
+              75,
+              148,
+              90
+            ],
+            [
+              "dumbbell",
+              151,
+              76,
+              176,
+              92
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "boxes": [
+            [
+              "dumbbell",
+              110,
+              103,
+              137,
+              121
+            ],
+            [
+              "dumbbell",
+              158,
+              108,
+              185,
+              122
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "boxes": [
+            [
+              "dumbbell",
+              122,
+              73,
+              145,
+              87
+            ],
+            [
+              "dumbbell",
+              149,
+              77,
+              175,
+              91
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "boxes": [
+            [
+              "dumbbell",
+              108,
+              111,
+              134,
+              129
+            ],
+            [
+              "dumbbell",
+              160,
+              114,
+              187,
+              132
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "mmfit-w12",
+      "group": "mmfit-w12",
+      "split": "val",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "path": "artifacts/phase4/mmfit/clips/w12-04.avi",
+      "kind": "video",
+      "sha256": "b9c2a97d99a3b1bfda5e566cd2d463cced1987dc3ea4294cff0b4fe524853c15",
+      "frames": [
+        {
+          "frame": 5,
+          "boxes": [
+            [
+              "dumbbell",
+              107,
+              60,
+              137,
+              76
+            ],
+            [
+              "dumbbell",
+              148,
+              61,
+              176,
+              78
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "boxes": [
+            [
+              "dumbbell",
+              101,
+              82,
+              129,
+              98
+            ],
+            [
+              "dumbbell",
+              157,
+              86,
+              186,
+              103
+            ]
+          ]
+        },
+        {
+          "frame": 25,
+          "boxes": [
+            [
+              "dumbbell",
+              105,
+              65,
+              133,
+              79
+            ],
+            [
+              "dumbbell",
+              151,
+              67,
+              179,
+              83
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "boxes": [
+            [
+              "dumbbell",
+              101,
+              83,
+              128,
+              100
+            ],
+            [
+              "dumbbell",
+              157,
+              82,
+              184,
+              99
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "boxes": [
+            [
+              "dumbbell",
+              103,
+              70,
+              132,
+              85
+            ],
+            [
+              "dumbbell",
+              154,
+              71,
+              181,
+              88
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "boxes": [
+            [
+              "dumbbell",
+              105,
+              69,
+              133,
+              84
+            ],
+            [
+              "dumbbell",
+              153,
+              72,
+              181,
+              88
+            ]
+          ]
+        }
+      ],
+      "tracking_reviewed": true
+    },
+    {
+      "source_id": "mmfit-w20",
+      "group": "mmfit-w20",
+      "split": "test",
+      "creator": "David Strömbäck, Sangxia Huang, Valentin Radu",
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "path": "artifacts/phase4/mmfit/clips/w20-05.avi",
+      "kind": "video",
+      "sha256": "590af841975d14607fe1394b075a3a8222a4337da115414a7d19ccdfaa1a18d7",
+      "frames": [
+        {
+          "frame": 5,
+          "boxes": [
+            [
+              "dumbbell",
+              168,
+              69,
+              197,
+              85
+            ],
+            [
+              "dumbbell",
+              210,
+              126,
+              224,
+              151
+            ]
+          ]
+        },
+        {
+          "frame": 15,
+          "boxes": [
+            [
+              "dumbbell",
+              154,
+              128,
+              180,
+              151
+            ],
+            [
+              "dumbbell",
+              208,
+              131,
+              226,
+              154
+            ]
+          ]
+        },
+        {
+          "frame": 25,
+          "boxes": [
+            [
+              "dumbbell",
+              170,
+              134,
+              187,
+              151
+            ],
+            [
+              "dumbbell",
+              198,
+              126,
+              222,
+              149
+            ]
+          ]
+        },
+        {
+          "frame": 35,
+          "boxes": [
+            [
+              "dumbbell",
+              192,
+              64,
+              221,
+              78
+            ],
+            [
+              "dumbbell",
+              172,
+              136,
+              186,
+              151
+            ]
+          ]
+        },
+        {
+          "frame": 45,
+          "boxes": [
+            [
+              "dumbbell",
+              170,
+              134,
+              184,
+              151
+            ],
+            [
+              "dumbbell",
+              204,
+              132,
+              223,
+              154
+            ]
+          ]
+        },
+        {
+          "frame": 55,
+          "boxes": [
+            [
+              "dumbbell",
+              150,
+              80,
+              174,
+              95
+            ],
+            [
+              "dumbbell",
+              206,
+              133,
+              224,
+              155
+            ]
+          ]
+        }
+      ],
+      "tracking_reviewed": true
+    },
+    {
+      "source_id": "cdc-curl",
+      "group": "cdc-curl-home-press",
+      "split": "train",
+      "creator": "CDC",
+      "license": "US Government public domain",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Bicep_Curls.webm",
+      "path": "artifacts/phase3/curl-eval.avi",
+      "kind": "video",
+      "sha256": "975b9201f46df9e3dbc89993348b83a1ab5e39002e81d51722c3fc8003059b46",
+      "frames": [
+        {
+          "frame": 15,
+          "boxes": []
+        },
+        {
+          "frame": 54,
+          "boxes": [
+            [
+              "dumbbell",
+              22,
+              98,
+              95,
+              144
+            ],
+            [
+              "dumbbell",
+              175,
+              101,
+              244,
+              146
+            ]
+          ]
+        },
+        {
+          "frame": 93,
+          "boxes": [
+            [
+              "dumbbell",
+              25,
+              78,
+              77,
+              144
+            ],
+            [
+              "dumbbell",
+              179,
+              78,
+              226,
+              142
+            ]
+          ]
+        },
+        {
+          "frame": 132,
+          "boxes": [
+            [
+              "dumbbell",
+              15,
+              163,
+              82,
+              201
+            ],
+            [
+              "dumbbell",
+              180,
+              171,
+              253,
+              207
+            ]
+          ]
+        },
+        {
+          "frame": 171,
+          "boxes": [
+            [
+              "dumbbell",
+              20,
+              151,
+              86,
+              194
+            ],
+            [
+              "dumbbell",
+              193,
+              158,
+              260,
+              197
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cdc-press",
+      "group": "cdc-curl-home-press",
+      "split": "train",
+      "creator": "CDC",
+      "license": "US Government public domain",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_the_Gym_-_Overhead_Press.webm",
+      "path": "artifacts/phase3/press-eval.avi",
+      "kind": "video",
+      "sha256": "64e97c03993dea767d10dd2e991c356245237520265b766799eaeccba5f6877d",
+      "frames": [
+        {
+          "frame": 15,
+          "boxes": []
+        },
+        {
+          "frame": 48,
+          "boxes": []
+        },
+        {
+          "frame": 81,
+          "boxes": []
+        },
+        {
+          "frame": 114,
+          "boxes": []
+        },
+        {
+          "frame": 147,
+          "boxes": []
+        },
+        {
+          "frame": 180,
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "source_id": "negative",
+      "group": "danielflefil",
+      "split": "test",
+      "creator": "Danielflefil",
+      "license": "CC BY-SA 4.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif",
+      "path": "artifacts/phase31/bodyweight-squat-eval.avi",
+      "kind": "video",
+      "sha256": "3eb7ba33d23fdb3779983647fe83ccb8f130903ba6383b8d4ec032bf0babf8dc",
+      "frames": [
+        {
+          "frame": 8,
+          "boxes": []
+        },
+        {
+          "frame": 23,
+          "boxes": []
+        },
+        {
+          "frame": 38,
+          "boxes": []
+        },
+        {
+          "frame": 55,
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "source_id": "dvids-deadlift-a",
+      "group": "dvids-barbell-deadlift-production",
+      "split": "val",
+      "creator": "MAJ Joshua Pena / DVIDS",
+      "license": "US Government public domain with DVIDS notice",
+      "provenance": "https://www.dvidshub.net/video/517483",
+      "path": "artifacts/real-validation/sources/dvids-deadlift-a.mp4",
+      "kind": "video",
+      "sha256": "f9ce05f20c04a24fdcdc17ec5800fe1351232d0de682ce7bb5130a9865664956",
+      "frames": [
+        {
+          "frame": 75,
+          "boxes": [
+            [
+              "barbell",
+              162,
+              141,
+              238,
+              235
+            ],
+            [
+              "barbell",
+              0,
+              50,
+              70,
+              59
+            ]
+          ]
+        },
+        {
+          "frame": 212,
+          "boxes": [
+            [
+              "barbell",
+              167,
+              139,
+              246,
+              235
+            ],
+            [
+              "barbell",
+              0,
+              50,
+              70,
+              59
+            ]
+          ]
+        },
+        {
+          "frame": 435,
+          "boxes": [
+            [
+              "barbell",
+              170,
+              139,
+              246,
+              235
+            ],
+            [
+              "barbell",
+              0,
+              50,
+              70,
+              59
+            ]
+          ]
+        },
+        {
+          "frame": 609,
+          "boxes": [
+            [
+              "barbell",
+              167,
+              91,
+              249,
+              175
+            ],
+            [
+              "barbell",
+              0,
+              50,
+              70,
+              59
+            ]
+          ]
+        },
+        {
+          "frame": 675,
+          "boxes": [
+            [
+              "barbell",
+              170,
+              87,
+              245,
+              172
+            ],
+            [
+              "barbell",
+              0,
+              50,
+              70,
+              59
+            ]
+          ]
+        }
+      ],
+      "url": "https://d34w7g4gy10iej.cloudfront.net/video/1704/DOD_104245015/DOD_104245015-1024x576-1769k.mp4",
+      "tracking_reviewed": true
+    },
+    {
+      "source_id": "still-deadlift",
+      "group": "stu-spivack",
+      "split": "train",
+      "creator": "stu_spivack",
+      "license": "CC BY-SA 2.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Deadlift_Barbell.JPG",
+      "path": "artifacts/real-validation/sources/still-deadlift.jpg",
+      "kind": "image",
+      "sha256": "de485ea23be2c8dcbedbb2a7855920796b434f5f8c9dcc641ef5923d3f7fe0b7",
+      "frames": [
+        {
+          "frame": 0,
+          "boxes": [
+            [
+              "barbell",
+              6,
+              113,
+              352,
+              175
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Deadlift_Barbell.JPG"
+    },
+    {
+      "source_id": "still-woman-squat-back",
+      "group": "nenad-stojkovic",
+      "split": "train",
+      "creator": "Nenad Stojkovic",
+      "license": "CC BY 2.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Woman_doing_squat_workout_in_gym_with_barbell%2C_back_view.jpg",
+      "path": "artifacts/real-validation/sources/still-woman-squat-back.jpg",
+      "kind": "image",
+      "sha256": "6753527de3798dd6087f8ffeb92a1353cba75f5aefabf55e95f6bd2eb9b3a40f",
+      "frames": [
+        {
+          "frame": 0,
+          "boxes": [
+            [
+              "barbell",
+              26,
+              11,
+              334,
+              102
+            ]
+          ]
+        }
+      ],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Woman_doing_squat_workout_in_gym_with_barbell%2C_back_view.jpg"
+    }
+  ],
+  "tracking_reference_policy": "Selected video frames use stable box order for sparse track identities: image-left and image-right dumbbell, active DVIDS barbell and left rack barbell, or one Your Move barbell. Decode every native frame for tracking and score only manually marked frames."
+}

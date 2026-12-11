@@ -133,6 +133,7 @@ def main(argv=None) -> int:
     training.add_argument("--epochs", type=int, default=80)
     training.add_argument("--batch", type=int, default=16)
     training.add_argument("--workers", type=int, default=2)
+    training.add_argument("--cpu-threads", type=int, default=2)
     training.add_argument("--lr", type=float, default=.0025)
     training.add_argument("--seed", type=int, default=7)
     training.add_argument("--mosaic", type=float, default=.5)
