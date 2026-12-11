@@ -2,6 +2,7 @@
 
 import logging
 import os
+from importlib.util import find_spec
 from pathlib import Path
 
 import altair as alt
@@ -11,6 +12,7 @@ import streamlit as st
 from fitvision.exercises import PROFILES
 from fitvision.features import JOINT_TYPES
 from fitvision.workout import MAX_UPLOAD_MB, VIDEO_EXTENSIONS, WorkoutAnalysis, WorkoutError, analyze_video
+from fitvision.workout_v2 import V2Options
 
 LOGGER = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent
@@ -133,6 +135,8 @@ def _render_result(result: WorkoutAnalysis) -> None:
         st.info("No completed repetitions were recorded for this analysis.")
     if summary.unfinished_attempt:
         st.caption("A movement attempt was still open at the end of the clip.")
+    if result.v2 is not None:
+        _render_vision_extensions(result)
 
     st.subheader("Download reports", anchor=False)
     downloads = st.columns(4)
@@ -145,6 +149,59 @@ def _render_result(result: WorkoutAnalysis) -> None:
         column.download_button(label, data, filename, mime, on_click="ignore", width="stretch")
 
 
+def _render_vision_extensions(result: WorkoutAnalysis) -> None:
+    extension = result.v2
+    report = extension.report
+    st.subheader("Movement and vision details", anchor=False)
+    mode = report["mode"].capitalize()
+    full_fps = result.metrics.frames / result.elapsed_s if result.elapsed_s else 0
+    st.caption(f"{mode} · {full_fps:.1f} analysis FPS")
+    movements = report["repetition_movement"]
+    if movements:
+        st.dataframe(pd.DataFrame([{
+            "Exercise": EXERCISES[row["exercise"]], "Rep": row["repetition"],
+            "Concentric (s)": row["concentric_ms"] / 1000, "Eccentric (s)": row["eccentric_ms"] / 1000,
+            "Tempo (s)": row["total_ms"] / 1000, "Equipment evidence": row["equipment_evidence"],
+            "Left equipment coverage": row["left"]["coverage"], "Right equipment coverage": row["right"]["coverage"],
+            "Amplitude symmetry": row["amplitude_symmetry"],
+        } for row in movements]), hide_index=True, width="stretch")
+        consistency = [{"exercise": EXERCISES[name], **row}
+                       for name, row in report["movement_consistency"].items()]
+        st.dataframe(pd.DataFrame(consistency), hide_index=True, width="stretch")
+    if report["tracks"]:
+        rows = pd.DataFrame(report["tracks"])
+        tracks = rows[rows["observed"]].copy()
+        if not tracks.empty:
+            tracks["time_s"] = tracks["timestamp_ms"] / 1000
+            with alt.data_transformers.enable("default", max_rows=None):
+                st.altair_chart(alt.Chart(tracks).mark_point(filled=True, size=16).encode(
+                    x=alt.X("time_s:Q", title="Time (s)"),
+                    y=alt.Y("center_y_px:Q", title="Equipment center Y (pixels)", scale=alt.Scale(reverse=True)),
+                    color=alt.Color("track_id:N", title="Track ID"),
+                    tooltip=["label:N", "track_id:N", "center_x_px:Q", "center_y_px:Q", "last_detection_score:Q"],
+                ).interactive(), width="stretch")
+        st.download_button("Equipment tracks CSV", extension.tracks_csv, "fitvision-equipment-tracks.csv",
+                           "text/csv", on_click="ignore")
+    elif mode == "Equipment-assisted":
+        st.warning("No confirmed equipment tracks were available for this clip.")
+    if mode == "Equipment-assisted" and movements and all(
+        row["equipment_evidence"] == "insufficient" for row in movements
+    ):
+        st.warning("Observed wrist and equipment coverage was insufficient for repetition verification.")
+    if report["foreground"]:
+        masks = pd.DataFrame(report["foreground"])
+        confidence = masks["mean_person_confidence"].dropna()
+        st.caption(f"Mean foreground area {masks['foreground_coverage'].mean():.1%} · "
+                   f"{len(confidence)}/{len(masks)} frames with foreground above threshold"
+                   + (f" · mean foreground score {confidence.mean():.2f}" if not confidence.empty else ""))
+    timing = [{"Stage": name, **data} for name, data in report["timing"].items() if isinstance(data, dict)]
+    if timing:
+        st.dataframe(pd.DataFrame(timing), hide_index=True, width="stretch")
+    if movements:
+        st.download_button("Movement CSV", extension.movement_csv, "fitvision-movement.csv",
+                           "text/csv", on_click="ignore")
+
+
 def main() -> None:
     st.set_page_config(page_title="FitVision · Workout analytics", layout="wide",
                        initial_sidebar_state="expanded")
@@ -152,6 +209,8 @@ def main() -> None:
     st.markdown("Review workout videos with pose overlays, repetition counts, and joint trajectories.")
     pose_model = Path(os.getenv("FITVISION_POSE_MODEL", ROOT / "models/pose_landmarker_lite.task"))
     recognition_model = Path(os.getenv("FITVISION_RECOGNITION_MODEL", ROOT / "artifacts/phase4/models/logistic.pt"))
+    equipment_model = Path(os.getenv("FITVISION_EQUIPMENT_MODEL", ROOT / "models/equipment.onnx"))
+    segmentation_model = Path(os.getenv("FITVISION_SEGMENTATION_MODEL", ROOT / "models/selfie_segmenter_landscape.tflite"))
     generation = st.session_state.get("upload_generation", 0)
 
     with st.sidebar:
@@ -160,6 +219,26 @@ def main() -> None:
                                   key=f"video_upload_{generation}", help="Clips under 3 minutes and up to 6,000 frames.")
         exercise = st.selectbox("Exercise", EXERCISES, format_func=EXERCISES.__getitem__, key="exercise")
         counting = st.selectbox("Repetition counter", COUNTERS, format_func=COUNTERS.__getitem__, key="counting")
+        with st.expander("Optional vision and movement"):
+            details = st.checkbox("Movement tempo and consistency")
+            equipment_ready = equipment_model.is_file() and find_spec("scipy") is not None
+            equipment = st.checkbox("Equipment-assisted analysis", disabled=not equipment_ready)
+            if not equipment_ready:
+                st.caption("Equipment-assisted analysis requires a trained FitVision ONNX checkpoint and SciPy.")
+            segmentation = st.selectbox("Human foreground", ("Off", "Overlay", "Suppress background"),
+                                        disabled=not segmentation_model.is_file())
+            if not segmentation_model.is_file():
+                st.caption("Enable foreground by installing the local Selfie segmenter.")
+            interval = st.number_input("Detect every N frames", 1, 15, 1, disabled=not equipment)
+        options = V2Options(
+            equipment_model=equipment_model if equipment and equipment_ready else None,
+            segmentation_model=segmentation_model if segmentation != "Off" and segmentation_model.is_file() else None,
+            segmentation_mode="suppress" if segmentation == "Suppress background" else "overlay",
+            model_size=int(os.getenv("FITVISION_EQUIPMENT_SIZE", "416")) if equipment else 416,
+            backend=os.getenv("FITVISION_EQUIPMENT_BACKEND", "opencv") if equipment else "opencv",
+            runtime_threads=int(os.getenv("FITVISION_EQUIPMENT_THREADS", "1")) if equipment else 1,
+            detection_interval=int(interval), motion_details=details,
+        )
         ready = pose_model.is_file() and (exercise != "auto" or recognition_model.is_file())
         if not pose_model.is_file():
             st.warning("Pose model missing. Follow the model setup in README.md.")
@@ -169,6 +248,7 @@ def main() -> None:
         if st.button("Clear session", disabled=upload is None, width="stretch"):
             st.session_state.pop("analysis", None)
             st.session_state.pop("analysis_upload", None)
+            st.session_state.pop("vision_options", None)
             st.session_state["upload_generation"] = generation + 1
             st.rerun()
         st.caption("Videos stay on this computer. Temporary files are removed after analysis.")
@@ -189,8 +269,9 @@ def main() -> None:
             with upload.getbuffer() as data:
                 st.session_state["analysis"] = analyze_video(
                     data, Path(upload.name).suffix.lstrip(".").lower(), exercise, counting, pose_model,
-                    recognition_model, update,
+                    recognition_model, update, **({"options": options} if options.enabled else {}),
                 )
+                st.session_state["vision_options"] = options
         except WorkoutError as exc:
             st.error(str(exc))
         except Exception:
@@ -201,7 +282,8 @@ def main() -> None:
 
     result = st.session_state.get("analysis")
     if result is not None:
-        if (exercise, counting) != (result.exercise, result.counting):
+        if ((exercise, counting) != (result.exercise, result.counting)
+                or options != st.session_state.get("vision_options", options)):
             st.info("Select Analyze video to apply the new settings.")
         _render_result(result)
     elif not analyze:

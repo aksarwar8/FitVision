@@ -238,7 +238,7 @@ def test_camera_entrypoint_emits_timestamped_detections(tmp_path, monkeypatch):
         yield Camera()
 
     class FakeDetector:
-        def __init__(self, model, size, config):
+        def __init__(self, model, size, config, *, backend, threads):
             assert config.confidence == .4
 
         def detect(self, bgr):

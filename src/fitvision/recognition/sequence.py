@@ -78,21 +78,24 @@ class Window:
 class CausalWindows:
     """Grid samples use the most recent observed row at or before each timestamp."""
 
-    def __init__(self, spec: WindowSpec) -> None:
+    def __init__(self, spec: WindowSpec, feature_count: int = FEATURE_COUNT) -> None:
+        if feature_count < 1:
+            raise ValueError("Recognition requires at least one feature.")
         self.spec = spec
+        self.feature_count = feature_count
         self._rows: deque[Vector] = deque(maxlen=spec.frames)
         self._next = 0
         self._samples = 0
         self._last_ms: int | None = None
         self._last_row: Vector | None = None
-        self._missing = np.full(FEATURE_COUNT, np.nan, dtype=np.float32)
+        self._missing = np.full(feature_count, np.nan, dtype=np.float32)
 
     def push(self, timestamp_ms: int, row: Vector) -> list[Window]:
         last = self._last_ms
         if timestamp_ms < 0 or (last is not None and timestamp_ms <= last):
             raise ValueError("Window timestamps must be nonnegative and strictly increasing.")
-        if row.shape != (FEATURE_COUNT,):
-            raise ValueError(f"Expected {FEATURE_COUNT} recognition features.")
+        if row.shape != (self.feature_count,):
+            raise ValueError(f"Expected {self.feature_count} recognition features.")
         if last is None or timestamp_ms - last > self.spec.span_ms + self.spec.max_age_ms:
             self._rows.clear()
             self._samples = 0

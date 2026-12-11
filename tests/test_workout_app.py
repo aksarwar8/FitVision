@@ -13,7 +13,10 @@ import pytest
 pytest.importorskip("imageio_ffmpeg")
 
 from fitvision import workout
+from fitvision.equipment import Box, Detection
 from fitvision.pose import PoseResult
+from fitvision.segmentation import foreground_from_scores
+from fitvision.workout_v2 import V2Options
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -88,6 +91,44 @@ def test_workout_rejects_undecodable_container(local_models, tmp_path):
     assert not list(tmp_path.glob("fitvision-*"))
 
 
+def test_optional_stages_export_and_keep_fixed_events(blank_clip, local_models, missing_pose, tmp_path, monkeypatch):
+    class Equipment:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def detect(self, _bgr):
+            return (Detection(Box(20, 30, 70, 60), 1, .9),)
+
+    class PersonMask:
+        def __init__(self, _model):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_exc):
+            pass
+
+        def segment(self, frame):
+            return foreground_from_scores(np.ones((2, 2)), frame.bgr.shape[1], frame.bgr.shape[0])
+
+    monkeypatch.setattr("fitvision.workout_v2.YoloXDetector", Equipment)
+    monkeypatch.setattr("fitvision.workout_v2.PersonSegmenter", PersonMask)
+    baseline = workout.analyze_video(blank_clip, "avi", "squat", "fixed", local_models)
+    options = V2Options(equipment_model=tmp_path / "equipment.onnx",
+                        segmentation_model=tmp_path / "person.tflite")
+    extended = workout.analyze_video(blank_clip, "avi", "squat", "fixed", local_models, options=options)
+    assert extended.repetitions_csv == baseline.repetitions_csv
+    assert extended.features_csv == baseline.features_csv
+    report = json.loads(extended.report_json)["vision_extensions"]
+    assert [row["track_id"] for row in report["tracks"]] == [1, 1]
+    assert all(row["foreground_coverage"] == 1.0 for row in report["foreground"])
+    assert report["timing"]["detector"]["calls"] == 3
+    assert report["timing"]["encoder_write"]["calls"] == 3
+    assert extended.v2.tracks_csv.startswith(b"timestamp_ms,track_id")
+    assert not list(tmp_path.glob("fitvision-*"))
+
+
 def test_streamlit_defaults_invalid_upload_and_missing_checkpoint(local_models, tmp_path):
     pytest.importorskip("streamlit")
     from streamlit.testing.v1 import AppTest
@@ -124,3 +165,20 @@ def test_streamlit_upload_analyze_download_and_clear(blank_clip, local_models, m
     }
     app.button[1].click().run()
     assert not app.exception and not app.get("video") and app.button[0].disabled
+
+
+def test_streamlit_opt_in_keeps_unavailable_equipment_disabled(blank_clip, local_models, missing_pose,
+                                                            tmp_path, monkeypatch):
+    pytest.importorskip("streamlit")
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("FITVISION_EQUIPMENT_MODEL", str(tmp_path / "missing.onnx"))
+    app = AppTest.from_file(ROOT / "streamlit_app.py", default_timeout=25).run()
+    equipment = next(widget for widget in app.checkbox if widget.label == "Equipment-assisted analysis")
+    assert equipment.disabled
+    details = next(widget for widget in app.checkbox if widget.label == "Movement tempo and consistency")
+    details.check().run()
+    app.file_uploader[0].set_value(("blank.avi", blank_clip, "video/x-msvideo")).run()
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    assert any(item.value == "Movement and vision details" for item in app.subheader)

@@ -87,6 +87,7 @@ def process_stream(
     rep_counter: Counter | None = None,
     recognition: RecognitionStage | None = None,
     consume_rep: Callable[[RepEvent], None] | None = None,
+    prepare_preview: Callable[[VideoFrame], NDArray[np.uint8]] | None = None,
 ) -> None:
     """Run inference and rendering in stream order until the consumer asks to stop."""
     if (rep_counter is not None or recognition is not None) and feature_extractor is None:
@@ -97,7 +98,8 @@ def process_stream(
     try:
         for frame in islice(frames, max_frames):
             pose = estimator.estimate(frame)
-            annotated = draw_pose(frame.bgr, pose.landmarks, min_visibility)
+            background = frame.bgr if prepare_preview is None else prepare_preview(frame)
+            annotated = draw_pose(background, pose.landmarks, min_visibility)
             if feature_extractor is not None:
                 height, width = frame.bgr.shape[:2]
                 feature_start_ns = perf_counter_ns()

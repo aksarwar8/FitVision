@@ -77,7 +77,7 @@ def _failure_image(sample: Sample, predictions: tuple[Detection, ...], missed: s
 
 def evaluate(root: Path, model: Path, output: Path, *, size: int, confidence: float,
              nms: float, score_floor: float = 0.001, warmup: int = 5,
-             previews: int = 50, split: str = "test") -> dict:
+             previews: int = 50, split: str = "test", backend: str = "opencv", threads: int = 1) -> dict:
     if not 0 <= score_floor <= confidence <= 1 or warmup < 0 or previews < 0:
         raise ValueError("Invalid evaluation thresholds or counts.")
     rows = dataset_rows(root)
@@ -86,7 +86,8 @@ def evaluate(root: Path, model: Path, output: Path, *, size: int, confidence: fl
     paths = [root / "images" / split / row["name"] for row in rows if row["split"] == split]
     if not paths:
         raise ValueError(f"The {split} split is empty.")
-    detector = YoloXDetector(model, size, DetectionConfig(score_floor, nms))
+    detector = YoloXDetector(model, size, DetectionConfig(score_floor, nms),
+                             backend=backend, threads=threads)
     if warmup:
         image = read_image(paths[0])
         for _ in range(warmup):
@@ -179,6 +180,7 @@ def evaluate(root: Path, model: Path, output: Path, *, size: int, confidence: fl
         "thresholds": {"confidence": confidence, "nms_iou": nms, "ap_score_floor": score_floor,
                        "match_iou": .50, "coco_max_detections": 100},
         "cpu": {"processor": platform.processor(), "platform": platform.platform(),
+                "backend": backend, "onnx_runtime_threads": threads if backend == "ort" else None,
                 "opencv": cv2.__version__, "opencv_threads": cv2.getNumThreads(), "warmup": warmup,
                 "ap_detect_median_ms": float(np.median(latency) * 1000),
                 "ap_detect_p95_ms": float(np.percentile(latency, 95) * 1000),

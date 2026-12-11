@@ -4,12 +4,12 @@ import json
 import logging
 import subprocess
 from collections.abc import Callable
-from contextlib import contextmanager, suppress
+from contextlib import ExitStack, contextmanager, suppress
 from dataclasses import asdict, dataclass
 from itertools import chain
 from pathlib import Path
 from tempfile import TemporaryDirectory, TemporaryFile
-from time import perf_counter
+from time import perf_counter, perf_counter_ns
 
 import imageio_ffmpeg
 
@@ -24,6 +24,7 @@ from .render import draw_automatic_repetitions, draw_joint_angles, draw_repetiti
 from .rep_io import repetition_writer, summary_writer
 from .repetitions import Counter, RepCounter, RepEvent, SessionSummary
 from .video import OpenCVSource, VideoInputError
+from .workout_v2 import V2Options, V2Result, V2Workout
 
 LOGGER = logging.getLogger(__name__)
 VIDEO_EXTENSIONS = ("mp4", "mov", "avi", "webm", "mkv", "m4v")
@@ -51,6 +52,7 @@ class WorkoutAnalysis:
     repetitions_csv: bytes
     features_csv: bytes
     report_json: bytes
+    v2: V2Result | None = None
 
 
 def _matches_video_container(data: bytes | memoryview, extension: str) -> bool:
@@ -63,7 +65,7 @@ def _matches_video_container(data: bytes | memoryview, extension: str) -> bool:
 
 
 @contextmanager
-def _encode_video(path: Path, width: int, height: int, fps: float):
+def _encode_video(path: Path, width: int, height: int, fps: float, metrics: dict | None = None):
     """Send annotated frames to FFmpeg and check that it finalized the MP4."""
     command = [
         imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-f", "rawvideo",
@@ -74,13 +76,19 @@ def _encode_video(path: Path, width: int, height: int, fps: float):
         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(path),
     ]
     with TemporaryFile() as stderr:
+        started = perf_counter_ns() if metrics is not None else 0
         encoder = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                                    stderr=stderr, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if metrics is not None:
+            metrics["encoder_start_ms"] = (perf_counter_ns() - started) / 1e6
         try:
             yield encoder.stdin
+            started = perf_counter_ns() if metrics is not None else 0
             encoder.stdin.close()
             if encoder.wait(timeout=30) != 0 or not path.is_file() or path.stat().st_size == 0:
                 raise WorkoutError("The annotated video could not be encoded.")
+            if metrics is not None:
+                metrics["encoder_finalize_ms"] = (perf_counter_ns() - started) / 1e6
         except (BrokenPipeError, subprocess.TimeoutExpired) as exc:
             raise WorkoutError("The annotated video could not be encoded.") from exc
         finally:
@@ -103,6 +111,8 @@ def analyze_video(
     pose_model: Path,
     recognition_model: Path | None = None,
     progress: Callable[[int, int | None], None] | None = None,
+    *,
+    options: V2Options | None = None,
 ) -> WorkoutAnalysis:
     """Return in-memory video and reports after closing and removing all temporary files."""
     if not data or len(data) > MAX_UPLOAD_MB * 1024**2 or extension not in VIDEO_EXTENSIONS:
@@ -143,6 +153,8 @@ def analyze_video(
     metrics = RunMetrics()
     features: list[FrameFeatures] = []
     repetitions: list[RepEvent] = []
+    extensions = V2Workout(options) if options is not None and options.enabled else None
+    encoding = {} if extensions is not None else None
 
     def capture_features(row, annotated):
         features.append(row)
@@ -169,21 +181,36 @@ def analyze_video(
                             raise WorkoutError("Choose a video with a constant frame size.")
                         yield frame
 
-                with (MediaPipePoseEstimator(PoseConfig(pose_model)) as estimator,
-                      _encode_video(output, width, height, info.fps) as video_stream):
+                with ExitStack() as resources:
+                    estimator = resources.enter_context(MediaPipePoseEstimator(PoseConfig(pose_model)))
+                    video_stream = resources.enter_context(_encode_video(output, width, height, info.fps, encoding))
+                    if extensions is not None:
+                        try:
+                            extensions.open(resources)
+                        except (ImportError, ValueError, OSError) as exc:
+                            raise WorkoutError(f"Optional vision setup failed: {exc}") from exc
+
                     def consume(frame, pose, annotated):
+                        if extensions is not None:
+                            extensions.consume(frame, pose, annotated)
                         if automatic is not None:
                             draw_automatic_repetitions(annotated, automatic)
                         else:
                             draw_repetitions(annotated, counter)
-                        video_stream.write(memoryview(annotated).cast("B"))
+                        if extensions is None:
+                            video_stream.write(memoryview(annotated).cast("B"))
+                        else:
+                            write_started = perf_counter_ns()
+                            video_stream.write(memoryview(annotated).cast("B"))
+                            extensions.record("encoder_write", write_started)
                         if progress is not None and (frame.index == 0 or (frame.index + 1) % 15 == 0):
                             progress(frame.index + 1, info.frame_count)
                         return True
 
                     process_stream(bounded_frames(), estimator, consume, metrics,
                                    feature_extractor=FeatureExtractor(), consume_features=capture_features,
-                                   rep_counter=counter, recognition=automatic, consume_rep=repetitions.append)
+                                   rep_counter=counter, recognition=automatic, consume_rep=repetitions.append,
+                                   prepare_preview=extensions.prepare_preview if extensions is not None else None)
         except VideoInputError as exc:
             raise WorkoutError("The uploaded video could not be opened or contains no decodable frames.") from exc
 
@@ -211,8 +238,13 @@ def analyze_video(
                 "reported_frames": info.frame_count, "incomplete_video": incomplete,
             },
         }
+        extension_result = extensions.result(repetitions) if extensions is not None else None
+        if extension_result is not None:
+            extension_result.report["timing"].update(encoding)
+            report["vision_extensions"] = extension_result.report
         return WorkoutAnalysis(
             exercise, counting, output.read_bytes(), features, repetitions, summary, metrics, elapsed_s,
             incomplete, summary_path.read_bytes(), repetitions_path.read_bytes(), features_path.read_bytes(),
             json.dumps(report, indent=2, allow_nan=False).encode("utf-8"),
+            extension_result,
         )

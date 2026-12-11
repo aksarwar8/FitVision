@@ -11,7 +11,7 @@ import cv2
 from fitvision.video import OpenCVSource, VideoInputError
 
 from .dataset import audit, convert
-from .detector import DetectionConfig, YoloXDetector, draw_detections
+from .detector import CLASSES, DetectionConfig, YoloXDetector, draw_box, draw_detections
 from .evaluation import evaluate
 from .sources import download_mmfit, extract_frames, plan_sources
 from .training import stage_training, train
@@ -20,7 +20,19 @@ from .training import stage_training, train
 def run_stream(args) -> dict:
     if args.max_frames is not None and args.max_frames < 1:
         raise ValueError("--max-frames must be positive.")
-    detector = YoloXDetector(args.model, args.size, DetectionConfig(args.confidence, args.nms))
+    tracker = None
+    score_floor = args.confidence
+    if args.track:
+        from fitvision.tracking import EquipmentTracker, TrackConfig
+
+        if not 0 < args.confidence <= 1:
+            raise ValueError("Live tracking requires a positive high confidence threshold.")
+        config = TrackConfig(mode=args.track, high_score=args.confidence,
+                             low_score=min(.1, args.confidence), detection_interval=args.interval)
+        tracker = EquipmentTracker(config)
+        score_floor = config.low_score
+    detector = YoloXDetector(args.model, args.size, DetectionConfig(score_floor, args.nms),
+                             backend=args.backend, threads=args.threads)
     with ExitStack() as stack:
         source = stack.enter_context(OpenCVSource(args.video if args.video is not None else args.camera))
         records = stack.enter_context(args.jsonl.open("x", encoding="utf-8")) if args.jsonl else None
@@ -31,18 +43,32 @@ def run_stream(args) -> dict:
         count = 0
         start = perf_counter()
         for frame in source.frames():
-            detections = detector.detect(frame.bgr)
+            detections = detector.detect(frame.bgr) if tracker is None or tracker.needs_detection(frame.index) else None
+            tracks = tracker.update(frame.timestamp_ms, detections) if tracker is not None else ()
             if records is not None:
                 payload = {
                     "frame": frame.index, "timestamp_ms": frame.timestamp_ms,
                     "detections": [{"class_id": item.class_id, "label": item.label,
                                     "confidence": item.confidence, "xyxy": item.box.xyxy}
-                                   for item in detections],
+                                   for item in (detections or ())],
                 }
+                if tracker is not None:
+                    payload["detector_sampled"] = detections is not None
+                    payload["tracks"] = [{"id": item.id, "class_id": item.class_id, "state": item.state,
+                                          "observed": item.point.observed, "xyxy": item.point.box.xyxy}
+                                         for item in tracks]
                 records.write(json.dumps(payload) + "\n")
             count += 1
             if not args.no_display:
-                cv2.imshow(window, draw_detections(frame.bgr, detections))
+                if tracker is None:
+                    preview = draw_detections(frame.bgr, detections)
+                else:
+                    preview = frame.bgr.copy()
+                    for item in tracks:
+                        if item.state != "tentative":
+                            color = (68, 225, 112) if item.point.observed else (205, 178, 95)
+                            draw_box(preview, item.point.box, f"{CLASSES[item.class_id]} #{item.id}", color)
+                cv2.imshow(window, preview)
                 if cv2.waitKey(1) & 0xFF in (ord("q"), 27) or cv2.getWindowProperty(
                     window, cv2.WND_PROP_VISIBLE
                 ) < 1:
@@ -56,6 +82,8 @@ def add_inference_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--size", type=int, default=416)
     parser.add_argument("--confidence", type=float, default=.25)
     parser.add_argument("--nms", type=float, default=.45)
+    parser.add_argument("--backend", choices=("opencv", "ort"), default="opencv")
+    parser.add_argument("--threads", type=int, default=1, help="ONNX Runtime intra-op threads")
 
 
 def main(argv=None) -> int:
@@ -130,6 +158,8 @@ def main(argv=None) -> int:
     stream.add_argument("--jsonl", type=Path)
     stream.add_argument("--max-frames", type=int)
     stream.add_argument("--no-display", action="store_true")
+    stream.add_argument("--track", choices=("greedy", "kalman", "byte"))
+    stream.add_argument("--interval", type=int, default=1, help="Detect every N frames when tracking")
     add_inference_options(stream)
 
     args = parser.parse_args(argv)
@@ -152,7 +182,8 @@ def main(argv=None) -> int:
             case "evaluate":
                 report = evaluate(args.data, args.model, args.output, size=args.size,
                                   confidence=args.confidence, nms=args.nms, score_floor=args.score_floor,
-                                  warmup=args.warmup, previews=args.previews, split=args.split)
+                                  warmup=args.warmup, previews=args.previews, split=args.split,
+                                  backend=args.backend, threads=args.threads)
                 print(json.dumps(report, indent=2))
             case "detect":
                 print(json.dumps(run_stream(args), indent=2))
