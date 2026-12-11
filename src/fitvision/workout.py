@@ -24,6 +24,7 @@ from .render import draw_automatic_repetitions, draw_joint_angles, draw_repetiti
 from .rep_io import repetition_writer, summary_writer
 from .repetitions import Counter, RepCounter, RepEvent, SessionSummary
 from .video import OpenCVSource, VideoInputError
+from .workout_phase8 import Phase8Options, Phase8Workout
 from .workout_v2 import V2Options, V2Result, V2Workout
 
 LOGGER = logging.getLogger(__name__)
@@ -53,6 +54,7 @@ class WorkoutAnalysis:
     features_csv: bytes
     report_json: bytes
     v2: V2Result | None = None
+    phase8: dict | None = None
 
 
 def _matches_video_container(data: bytes | memoryview, extension: str) -> bool:
@@ -113,6 +115,7 @@ def analyze_video(
     progress: Callable[[int, int | None], None] | None = None,
     *,
     options: V2Options | None = None,
+    phase8: Phase8Options | None = None,
 ) -> WorkoutAnalysis:
     """Return in-memory video and reports after closing and removing all temporary files."""
     if not data or len(data) > MAX_UPLOAD_MB * 1024**2 or extension not in VIDEO_EXTENSIONS:
@@ -154,6 +157,7 @@ def analyze_video(
     features: list[FrameFeatures] = []
     repetitions: list[RepEvent] = []
     extensions = V2Workout(options) if options is not None and options.enabled else None
+    movement = Phase8Workout(phase8, exercise, automatic) if phase8 is not None and phase8.enabled else None
     encoding = {} if extensions is not None else None
 
     def capture_features(row, annotated):
@@ -182,17 +186,24 @@ def analyze_video(
                         yield frame
 
                 with ExitStack() as resources:
-                    estimator = resources.enter_context(MediaPipePoseEstimator(PoseConfig(pose_model)))
+                    config = PoseConfig(pose_model)
+                    estimator = resources.enter_context(MediaPipePoseEstimator(config, include_world=True)
+                                                        if movement is not None and phase8.estimated_3d
+                                                        else MediaPipePoseEstimator(config))
                     video_stream = resources.enter_context(_encode_video(output, width, height, info.fps, encoding))
                     if extensions is not None:
                         try:
                             extensions.open(resources)
                         except (ImportError, ValueError, OSError) as exc:
                             raise WorkoutError(f"Optional vision setup failed: {exc}") from exc
+                    if movement is not None:
+                        movement.open(resources, pose_model)
 
                     def consume(frame, pose, annotated):
                         if extensions is not None:
                             extensions.consume(frame, pose, annotated)
+                        if movement is not None:
+                            movement.consume(frame, pose, features[-1], annotated)
                         if automatic is not None:
                             draw_automatic_repetitions(annotated, automatic)
                         else:
@@ -242,9 +253,12 @@ def analyze_video(
         if extension_result is not None:
             extension_result.report["timing"].update(encoding)
             report["vision_extensions"] = extension_result.report
+        phase8_result = movement.report(repetitions) if movement is not None else None
+        if phase8_result is not None:
+            report["movement_analysis"] = phase8_result
         return WorkoutAnalysis(
             exercise, counting, output.read_bytes(), features, repetitions, summary, metrics, elapsed_s,
             incomplete, summary_path.read_bytes(), repetitions_path.read_bytes(), features_path.read_bytes(),
             json.dumps(report, indent=2, allow_nan=False).encode("utf-8"),
-            extension_result,
+            extension_result, phase8_result,
         )

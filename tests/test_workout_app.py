@@ -16,6 +16,7 @@ from fitvision import workout
 from fitvision.equipment import Box, Detection
 from fitvision.pose import PoseResult
 from fitvision.segmentation import foreground_from_scores
+from fitvision.workout_phase8 import Phase8Options
 from fitvision.workout_v2 import V2Options
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +84,17 @@ def test_workout_cleans_up_when_processing_fails(blank_clip, local_models, missi
     with pytest.raises(workout.WorkoutError, match="Choose a clip under"):
         workout.analyze_video(blank_clip, "avi", "squat", "fixed", local_models)
     assert not list(tmp_path.glob("fitvision-*"))
+
+
+def test_phase8_is_opt_in_and_preserves_existing_exports(blank_clip, local_models, missing_pose):
+    baseline = workout.analyze_video(blank_clip, "avi", "squat", "fixed", local_models)
+    coached = workout.analyze_video(blank_clip, "avi", "squat", "fixed", local_models,
+                                   phase8=Phase8Options(coach=True))
+    assert "movement_analysis" not in json.loads(baseline.report_json)
+    assert coached.features_csv == baseline.features_csv
+    assert coached.repetitions_csv == baseline.repetitions_csv
+    assert coached.summary_csv == baseline.summary_csv
+    assert coached.phase8["feedback"] == [] and coached.phase8["phases"][0]["label"] == "unknown"
 
 
 def test_workout_rejects_undecodable_container(local_models, tmp_path):

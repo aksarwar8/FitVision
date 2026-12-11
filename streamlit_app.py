@@ -12,7 +12,9 @@ import streamlit as st
 from fitvision.exercises import PROFILES
 from fitvision.features import JOINT_TYPES
 from fitvision.workout import MAX_UPLOAD_MB, VIDEO_EXTENSIONS, WorkoutAnalysis, WorkoutError, analyze_video
+from fitvision.workout_phase8 import Phase8Options
 from fitvision.workout_v2 import V2Options
+from phase8_dashboard import render_phase8
 
 LOGGER = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parent
@@ -241,6 +243,12 @@ def main() -> None:
             equipment_selection=Path(equipment_selection) if equipment and equipment_selection else None,
             detection_interval=int(interval), motion_details=details,
         )
+        with st.expander("Experimental movement analysis"):
+            coaching = st.checkbox("Movement coaching")
+            estimated_3d = st.checkbox("Estimated 3D trajectories")
+            people = st.checkbox("Anonymous multi-person tracks", disabled=find_spec("scipy") is None)
+            feedback_audio = st.checkbox("Generate audible feedback cues", disabled=not coaching)
+        phase8 = Phase8Options(coaching, estimated_3d, people, coaching and feedback_audio)
         ready = pose_model.is_file() and (exercise != "auto" or recognition_model.is_file())
         if not pose_model.is_file():
             st.warning("Pose model missing. Follow the model setup in README.md.")
@@ -251,6 +259,7 @@ def main() -> None:
             st.session_state.pop("analysis", None)
             st.session_state.pop("analysis_upload", None)
             st.session_state.pop("vision_options", None)
+            st.session_state.pop("movement_options", None)
             st.session_state["upload_generation"] = generation + 1
             st.rerun()
         st.caption("Videos stay on this computer. Temporary files are removed after analysis.")
@@ -272,8 +281,10 @@ def main() -> None:
                 st.session_state["analysis"] = analyze_video(
                     data, Path(upload.name).suffix.lstrip(".").lower(), exercise, counting, pose_model,
                     recognition_model, update, **({"options": options} if options.enabled else {}),
+                    **({"phase8": phase8} if phase8.enabled else {}),
                 )
                 st.session_state["vision_options"] = options
+                st.session_state["movement_options"] = phase8
         except WorkoutError as exc:
             st.error(str(exc))
         except Exception:
@@ -285,9 +296,12 @@ def main() -> None:
     result = st.session_state.get("analysis")
     if result is not None:
         if ((exercise, counting) != (result.exercise, result.counting)
-                or options != st.session_state.get("vision_options", options)):
+                or options != st.session_state.get("vision_options", options)
+                or phase8 != st.session_state.get("movement_options", phase8)):
             st.info("Select Analyze video to apply the new settings.")
         _render_result(result)
+        if result.phase8:
+            render_phase8(result.phase8)
     elif not analyze:
         with st.container(border=True):
             st.subheader("Analyze a workout", anchor=False)
