@@ -1,5 +1,11 @@
 # Two-minute FitVision demo
 
+## Phase 8 movement demo
+
+Launch `python -m streamlit run streamlit_app.py` from the repository root. Upload `artifacts/phase31/bodyweight-squat-eval.avi`, keep **Squat** and **Fixed**, and expand **Experimental movement analysis**. Enable **Movement coaching**, **Estimated 3D trajectories**, and optionally **Anonymous multi-person tracks**. Analyze the clip and inspect the time-aligned phase and view charts, score components, estimated wrist/knee trajectories, and movement JSON download. When anonymous tracks are enabled, choose a person in **Anonymous target for movement report**. The real smoke test detected one repetition and returned 68 estimated 3D frames. The side squat was released by Danielflefil under CC BY-SA 4.0. [Source](https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif) · [Verified scope](PHASE8.md)
+
+For text feedback on a file or webcam, use `python -m fitvision.coach_cli --video artifacts/phase31/bodyweight-squat-eval.avi --exercise squat --report artifacts/phase8/movement-demo.json`, or substitute `--camera 0` for `--video …`. `--audio` plays local Windows cues when a finding passes the evidence and cooldown gates. Feedback can be empty for a valid clip.
+
 ## V2 research release captures
 
 The local captures `artifacts/real-validation/demo-release/workout-vision.png` and `movement-report.png` show the actual Streamlit run on the Your Move barbell squat. The optional panel displays the research model's predictions, including false positives. Use the standard demo below for the fixed-count workflow. Your Move provides the workout video under CC BY-SA 4.0. FitVision adds the overlays and charts. [Original source](https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm) · [Real-data limitations](REAL_VALIDATION.md)

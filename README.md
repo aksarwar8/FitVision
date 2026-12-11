@@ -168,6 +168,10 @@ The optional equipment package separates two-class YOLOX-Nano inference from the
 
 The local dashboard can show a pretrained human foreground mask and report repetition tempo and consistency. With a local equipment ONNX checkpoint, it also shows equipment IDs, wrist association, image-plane trajectories and observed equipment evidence. The pose-only fixed counter remains the default. Real-data evaluation covers tracking, sparse oracle-box association, external recognition, foreground masks and trained-model CPU throughput. [Real-world validation](docs/REAL_VALIDATION.md) · [Historical V2 infrastructure report](docs/V2.md)
 
+## Phase 8 · Experimental movement coaching
+
+The optional movement panel shows exercise intervals, phase and viewpoint estimates, repetition score components, confidence-gated observations, and body-relative 3D trajectories. Anonymous person tracks have independent movement reports. The Windows benchmark found that MoveNet was faster but returned fewer usable measurements and higher repetition count error. Viewpoint, phase and automatic segmentation also showed substantial limitations on independent footage. The default MediaPipe and manual fixed-count workflow remains available. [Phase 8 results and setup](docs/PHASE8.md) · [Dashboard demo](docs/DEMO.md)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.

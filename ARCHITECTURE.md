@@ -180,3 +180,17 @@ The association adapter gates wrists and torso references by MediaPipe visibilit
 The fusion experiment uses a widened instance of the causal V1 window buffer. Missing equipment channels preserve NaNs until train-only scaling forms explicit masks. Separate pose and equipment feature projections feed a combined GRU. Track, association and mask quality limitations propagate to the measurement report. The optional dashboard and profiling runner call the same workout backend. [V2 experiments and benchmarks](docs/V2.md)
 
 The real-data evaluation pipeline freezes the validation score and NMS thresholds with the dataset and ONNX digests before test. The dashboard can load that validation profile explicitly and checks its model digest, resolution, runtime and thread configuration before using it. The experimental cropped-body association fallback requires visible bilateral shoulders, sufficient ipsilateral arm segments and plausible geometry. It penalizes confidence and leaves torso-dependent movement metrics missing when hips are unavailable. The released application keeps the original settings. [Real-data results](docs/REAL_VALIDATION.md)
+
+## Phase 8 movement analysis
+
+```text
+VideoFrame + PoseResult + FrameFeatures + completed V1/V2 rep events
+  -> optional coaching observer -> viewpoint, phase, findings, repetition scores
+  -> optional estimated world points -> body-relative trajectories
+  -> optional causal prediction timeline -> exercise, rest, transition, unknown
+  -> optional multi-pose pass -> anonymous tracks -> independent counters and reports
+```
+
+`MovementCoach` consumes the shared pose and feature records downstream of the counter and keeps separate, strictly increasing timestamp state. View-dependent rules require valid geometry, persistent evidence and sufficient confidence. `WorkoutSegmenter` consumes existing automatic predictions and requires independently observed stillness to accept rest. The feedback engine is event-driven and emits eligible findings through a callback. Missing analysis values remain explicit in the versioned report. The Streamlit adapter adds one optional JSON section and leaves the existing counter and legacy exporters on their existing code paths.
+
+`PoseEstimator` is the inference contract for MediaPipe and the optional LiteRT MoveNet adapter. MediaPipe world landmarks are extracted on request. `MediaPipeMultiPoseEstimator` uses a separate detector pass and reuses the existing IoU/Kalman association and termination rules with anonymous IDs. Each confirmed track owns its own feature extractor, counter, and optional exercise recognizer. Models and raw videos stay in ignored local paths. [Phase 8 evaluation](docs/PHASE8.md)

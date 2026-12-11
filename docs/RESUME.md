@@ -40,3 +40,7 @@ Recognition constructs timestamped windows of angles, velocities, and normalized
 ## Real-world V2 release description
 
 Built a CPU-first workout video analysis system with MediaPipe pose, OpenCV capture, repetition analytics and a Streamlit interface. Curated a provenance-tracked, source-group-disjoint equipment pilot of 70 real images and 86 boxes, fine-tuned YOLOX-Nano, exported to ONNX, and validated runtime parity against PyTorch. Measured external recognition, real-video tracking and pretrained segmentation, then used held-out errors to keep equipment-assisted analysis experimental. Verified byte-identical V1 exports on a real regression clip. [Reproducible results](REAL_VALIDATION.md)
+
+## Phase 8 project description
+
+Extended FitVision with opt-in movement-phase timelines, confidence-gated form cues, interpretable repetition scoring, estimated 3D trajectories and anonymous person tracking. Benchmarked MediaPipe and MoveNet on 1,476 real frames per backend and evaluated phase timing, exercise segmentation and tracking against manually reviewed references. Preserved the default MediaPipe workflow after MoveNet traded higher throughput for lower measurement coverage and higher repetition-count error. Verified legacy exports byte for byte. [Phase 8 evidence](PHASE8.md)

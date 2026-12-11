@@ -39,3 +39,7 @@ Implemented opt-in tracking, wrist association, movement metrics, pretrained per
 ## Future work · External validation
 
 Collect full-body clips across subjects, camera viewpoints, exercise variants, and occlusion conditions. Annotate exercise transitions and repetition boundaries with a second reviewer. Measure per-subject recognition and switching delay across sources, then evaluate how automatic routing affects repetition counts. Evaluate startup calibration and rapid return-to-rest behavior on development footage before expanding the adaptive counter.
+
+## Phase 8 · Movement coaching pilot
+
+Implemented opt-in movement assessment, phase and exercise timelines, anonymous multi-person reports, an optional MoveNet backend, and estimated body-relative 3D. The measured next steps are independently reviewed viewpoint, form, phase, and multi-person footage, with camera variation, visible transitions and occlusion. Collect independent equipment groups before the staged GPU experiments. [Methods, evidence and open work](docs/PHASE8.md)
