@@ -44,3 +44,7 @@ Built a CPU-first workout video analysis system with MediaPipe pose, OpenCV capt
 ## Phase 8 project description
 
 Extended FitVision with opt-in movement-phase timelines, confidence-gated form cues, interpretable repetition scoring, estimated 3D trajectories and anonymous person tracking. Benchmarked MediaPipe and MoveNet on 1,476 real frames per backend and evaluated phase timing, exercise segmentation and tracking against manually reviewed references. Preserved the default MediaPipe workflow after MoveNet traded higher throughput for lower measurement coverage and higher repetition-count error. Verified legacy exports byte for byte. [Phase 8 evidence](PHASE8.md)
+
+## Phase 10 resume description
+
+Built a CPU-first workout analysis system with MediaPipe pose, OpenCV, Streamlit, and source-grouped evaluation. Developed a provenance-tracked CVAT and Kaggle workflow for two-class YOLOX training, trained and compared six pose-based exercise classifiers, and verified ONNX parity on three exports. Benchmarked models on fresh workout sources and 18 individually licensed sports photos, identified generalization and unsupported-exercise failures, and verified byte-identical legacy analytics exports. [Measured scope](PHASE10.md)

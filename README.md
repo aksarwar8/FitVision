@@ -176,6 +176,10 @@ The optional movement panel shows exercise intervals, phase and viewpoint estima
 
 The Phase 9 study compares pose filters and cropping, exercise-recognition ablations, temporal decoding, viewpoint estimation, equipment tiling, and person recovery. It includes fresh independent recognition footage, paired synthetic corruption curves, failure reports, and explicit promotion criteria. The current app retains its existing defaults. [Phase 9 evaluation and reproduction](docs/PHASE9.md)
 
+## Phase 10 · Datasets, training and validation
+
+Phase 10 compares six trained exercise models on fresh source-held-out footage, benchmarks pose and segmentation on individually licensed COCO sports photos, and adds a reviewed detector training workflow with isolated validation, calibration and test roles. The fresh data exposed unsupported-exercise errors and regressions in estimated 3D viewpoint. Candidate equipment boxes await human review. [Results and reproduction](docs/PHASE10.md) · [Dataset cards and CVAT/Kaggle handoff](docs/PHASE10_DATASETS.md) · [Model cards](docs/PHASE10_MODELS.md)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.

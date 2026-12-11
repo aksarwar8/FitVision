@@ -47,3 +47,7 @@ Implemented opt-in movement assessment, phase and exercise timelines, anonymous 
 ## Phase 9 · Accuracy and generalization
 
 Benchmarked paired pose, recognition, decoding, viewpoint, equipment and anonymous tracking alternatives. The next evaluation milestone is a multi-production external cohort with complete exercise coverage, independently marked phase boundaries, calibrated or clearly labeled views, and dense identity references through occlusion. Equipment retraining awaits the reviewed CVAT expansion. [Results and promotion criteria](docs/PHASE9.md)
+
+## Phase 10 · Dataset engineering and training
+
+Added provenance and review contracts, experimental training and parity checks, an isolated Kaggle detector matrix, and source-held-out benchmarks. Next, expand the CVAT corpus across both equipment classes, establish new validation and sealed test sets, and collect complete independent exercise and phase labels. [Evidence and handoff](docs/PHASE10.md)

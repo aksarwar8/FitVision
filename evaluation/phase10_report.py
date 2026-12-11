@@ -2,7 +2,8 @@
 import argparse
 from pathlib import Path
 
-from fitvision.equipment.sources import file_digest, read_json, write_json
+from fitvision.dataset_training.contracts import canonical_digest
+from fitvision.equipment.sources import read_json, write_json
 
 
 def report(folder, output, plots=None):
@@ -15,7 +16,8 @@ def report(folder, output, plots=None):
     segments=rows["segmentation"]["models"]
     trackers=rows["tracking"]["arms"]
     detectors={key:rows[f"{key}_historical_metrics"] for key in ("nano","tiny")}
-    overview={"inputs":{name:file_digest(path) for name,path in paths.items()},
+    overview={"input_digest_format":"canonical-json-sha256",
+              "inputs":{name:canonical_digest(row) for name,row in rows.items()},
               "recognition":{"windows":recognition["evaluation_windows"],"source_groups":recognition["recordings"],
                              "winner_on_validation":recognition["frozen_validation_winner"],
                              "macro_f1":{k:arm["macro_f1"] for k,arm in recognition["models"].items()},

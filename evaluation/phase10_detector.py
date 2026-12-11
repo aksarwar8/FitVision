@@ -101,6 +101,7 @@ def experiment(args):
                         backend="ort",threads=2,confidence=.15,nms=.45,object_sizes=True)
     write_json(args.output/"experiment.json",{"arm":args.arm,"preregistered_config_sha256":file_digest(args.config),
                 "dataset_sha256":file_digest(root/"manifest.json"),"export_sha256":file_digest(model),
+                "input_size":settings.size,
                 "validation_metrics_sha256":file_digest(args.output/"validation"/"metrics.json"),
                 "validation_ap":validation["map50_95"],"parity":parity(root,checkpoint,model,settings.size),
                 "sampling":audit,"scope":"validation; fixed operating point before separate calibration"})
@@ -124,8 +125,10 @@ def seal(args):
     validation=read_json(args.validation)
     if (validation["export_sha256"]!=file_digest(args.model)
             or validation["dataset_sha256"]!=manifest
-            or not validation["parity"]["passed"]):
-        raise ValueError("Calibration requires the intended validation-selected export with passing parity.")
+            or validation["input_size"]!=args.size
+            or not validation["parity"]["passed"]
+            or not validation["validation_ap"]>0):
+        raise ValueError("Calibration requires the validation-selected export, positive validation AP and passing parity.")
     args.output.mkdir(parents=True,exist_ok=False)
     selection=args.output/"calibration.json"
     result=calibrate(args.calibration,args.model,selection,size=args.size,backend="ort",threads=2)

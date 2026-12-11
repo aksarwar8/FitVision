@@ -46,6 +46,8 @@ The expected SHA-256 is `2440985661c3533a4ce78472b0f4577dbdf023aff3f8f9a225bbb5f
 
 For a positive in-domain smoke check, restart Streamlit with `$env:FITVISION_RECOGNITION_MODEL = "artifacts/phase4/models/gru.pt"` and upload `artifacts/phase4/mmfit/clips/w00-00.avi`. Manual fixed mode emitted four events. Automatic fixed mode routed to squat at 2.9 seconds and emitted two. The initial window and route hold consumed part of the clip.
 
+The Phase 10 dashboard smoke used a fresh public-domain DVIDS clip with three visible participants. It verified upload, anonymous target selection, estimated world trajectories and access to the structured movement report. Use the CLI and dashboard commands above with the existing models. [Phase 10 reproduction and source attribution](PHASE10.md#reproduce-on-windows)
+
 The public squat is by FitnessScape under CC BY 3.0. The optional MM-Fit clip is by David Strömbäck, Sangxia Huang, and Valentin Radu under CC BY 4.0. The reproducibility script shortens and down-samples the MM-Fit source, and FitVision adds overlays to playback. [FitnessScape source](https://commons.wikimedia.org/wiki/File:Squat_-_exercise_demonstration_video.webm) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [MM-Fit source](https://zenodo.org/records/7672767) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Optional V2 controls
