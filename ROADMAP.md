@@ -30,11 +30,11 @@ Reproduced the evaluation inputs and results, verified the desktop CLI and local
 
 ## Phase 7 · Custom gym equipment detection
 
-Source-grouped data preparation, CVAT annotation policy, CPU YOLOX-Nano adapter, Kaggle transfer-learning recipe, and held-out evaluator are implemented. The next checkpoint requires sufficient rights-cleared, independently grouped dumbbell and barbell footage, reviewed labels and a GPU run. After validation-based threshold selection, score the exported detector on the untouched test set. [Feasibility and handoff](docs/EQUIPMENT.md)
+Ran a real, source-group-disjoint YOLOX-Nano pilot and froze thresholds on validation. The small test exposed low precision and zero operating-point dumbbell recall. Expand venue and object-scale coverage, review both classes and negatives, and seal an independent replacement test before the larger GPU run. [Pilot results and handoff](docs/REAL_VALIDATION.md)
 
 ## V2 · Movement and vision integration
 
-Implemented opt-in tracking, wrist association, movement metrics, pretrained person segmentation, a five-branch fusion experiment and the extended Streamlit workflow. Verified local runtime behavior and controlled tracking comparisons. The next data milestone is a reviewed, venue-diverse two-class corpus with identity and wrist-state labels, paired exercise intervals, and reference person masks for a subset. Use an independent test only after selecting detector and tracker settings on validation. [V2 status and reproduction](docs/V2.md)
+Implemented opt-in tracking, wrist association, movement metrics, pretrained person segmentation, a five-branch fusion experiment and the extended Streamlit workflow. Evaluated the pilot ONNX on real sparse identity labels, an external exercise cohort and independent sports person masks. The next data milestone is a reviewed, venue-diverse two-class corpus with continuous identities, wrist-state labels, paired exercise intervals, and reference gym person masks. [Measured limitations and reproduction](docs/REAL_VALIDATION.md)
 
 ## Future work · External validation
 

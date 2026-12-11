@@ -1,6 +1,6 @@
 # Phase 7 · Gym equipment detection
 
-Phase 7 defines a two-class detector for dumbbells and barbells in workout video. The first checkpoint depends on a reviewed set of group-disjoint annotations. As of 2026-12-11, the accepted training corpus contains **0 images and 0 boxes**. No custom model has been trained or scored on real equipment data.
+Phase 7 defines a two-class detector for dumbbells and barbells in workout video. The subsequent validation release trained a research pilot on a group-disjoint corpus of **70 images and 86 boxes**, with 37 images used for fitting. The results, dataset inventory, frozen tests and ready-to-upload Kaggle bundle are documented in [real-world validation](REAL_VALIDATION.md).
 
 ## Dataset feasibility
 

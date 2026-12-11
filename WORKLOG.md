@@ -1,5 +1,11 @@
 # FitVision worklog
 
+## V2 real-world validation candidate
+
+- Reviewed public equipment sources and manually annotated a 70-image, 86-box pilot covering 10 groups. Trained YOLOX-Nano on CPU, exported ONNX and froze confidence and NMS on validation. Held-out test mAP@50 was 0.088, and all 12 test dumbbells were missed at the chosen setting.
+- Compared three trackers on real sparse identity labels, tested cropped wrist association with supplied boxes, scored frozen pose recognition on four external source groups, and measured pretrained person masks on 16 rights-checked COCO images. The trained detector created false associations on a known negative, and the optional cropped fallback abstained throughout the separate bench diagnostic.
+- Replayed the complete pipeline on real squat and curl footage, captured the running dashboard on real video, and verified byte-identical V1 exports. The manual fixed counter remains the default. [Measurements, failure cases and reproduction](docs/REAL_VALIDATION.md)
+
 ## 2026-12-10 · Phase 1
 
 - Started from an empty Git repository. Selected 64-bit CPython 3.11.9 from the installed Python versions and created `.venv` with `py -3.11 -m venv .venv`.

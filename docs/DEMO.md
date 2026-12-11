@@ -1,5 +1,19 @@
 # Two-minute FitVision demo
 
+## V2 research release captures
+
+The local captures `artifacts/real-validation/demo-release/workout-vision.png` and `movement-report.png` show the actual Streamlit run on the Your Move barbell squat. The optional panel displays the research model's predictions, including false positives. Use the standard demo below for the fixed-count workflow. Your Move provides the workout video under CC BY-SA 4.0. FitVision adds the overlays and charts. [Original source](https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm) · [Real-data limitations](REAL_VALIDATION.md)
+
+```powershell
+$python = ".\.venv-v2-clean\Scripts\python.exe"
+& $python -m pip install playwright
+& $python -m playwright install chromium
+$root = "artifacts/real-validation"
+& $python -m evaluation.capture_release_demo "$root/sources/yourmove-squat.webm" "$root/demo-repro" --equipment "$root/real-yolox-nano/equipment.onnx" --profile "$root/validation-selection.json"
+```
+
+To launch interactively, run `python -m streamlit run streamlit_app.py` from the repository root. For the trained preview, set `FITVISION_EQUIPMENT_MODEL` to the graph, `FITVISION_EQUIPMENT_SIZE=320`, `FITVISION_EQUIPMENT_BACKEND=ort`, `FITVISION_EQUIPMENT_THREADS=2`, and `FITVISION_EQUIPMENT_SELECTION` to the matching validation selection before launching.
+
 ## Prepare before the demo
 
 Complete [Windows setup and the pose model download](../README.md#windows-setup) first. From the FitVision root, download the seven-second public squat clip and launch the dashboard.

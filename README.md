@@ -162,11 +162,11 @@ The clean Windows environment passed **95 tests** with zero skips and no depende
 
 ## V2 · Phase 7 equipment detection
 
-The optional equipment package separates two-class YOLOX-Nano inference from the pose pipeline. The preparation tools preserve source-group splits, convert CVAT boxes, and audit duplicates and labels. A Kaggle notebook fine-tunes a pinned pretrained model and exports a CPU-ready ONNX graph once reviewed training data is available. The standalone CLI accepts a local recording or webcam. [Dataset feasibility, setup and commands](docs/EQUIPMENT.md) · [Kaggle notebook](notebooks/fitvision_equipment_kaggle.ipynb)
+The optional equipment package separates two-class YOLOX-Nano inference from the pose pipeline. The pilot trained on rights-checked workout images with source-group splits and exported to ONNX. Across 22 held-out images it achieved 0.088 mAP@50 and missed all 12 dumbbells at the validation-selected threshold. Equipment inference remains experimental. The standalone CLI accepts a local recording or webcam. [Real-data results and reproduction](docs/REAL_VALIDATION.md) · [Kaggle notebook](notebooks/fitvision_equipment_kaggle.ipynb)
 
 ## V2 · Optional movement and foreground analytics
 
-The local dashboard can show a pretrained human foreground mask and report repetition tempo and consistency. With a locally trained equipment ONNX checkpoint, it also shows equipment IDs, wrist association, image-plane trajectories and observed equipment evidence. The pose-only fixed counter remains the default. The V2 evaluation report distinguishes synthetic tracker tests, real diagnostic clips, CPU timings and unavailable trained-model results. [Run and reproduce V2](docs/V2.md) · [CVAT and Kaggle setup](docs/EQUIPMENT.md)
+The local dashboard can show a pretrained human foreground mask and report repetition tempo and consistency. With a local equipment ONNX checkpoint, it also shows equipment IDs, wrist association, image-plane trajectories and observed equipment evidence. The pose-only fixed counter remains the default. Real-data evaluation covers tracking, sparse oracle-box association, external recognition, foreground masks and trained-model CPU throughput. [Real-world validation](docs/REAL_VALIDATION.md) · [Historical V2 infrastructure report](docs/V2.md)
 
 ## Limitations and future work
 

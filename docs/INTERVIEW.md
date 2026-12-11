@@ -30,6 +30,8 @@
 
 ## V2 discussion
 
+The later release tested the same design with real training data. The pilot reached 0.088 test mAP@50 and missed all 12 dumbbells at the frozen operating point. An equipment-free squat produced 18 false equipment track IDs. Those outcomes illustrate why the application retains pose-only manual counting by default and why pipeline evaluation must cover upstream error propagation. [Real-world report](REAL_VALIDATION.md)
+
 1. **What did the tracker comparison isolate?** Each mode received the same 48 synthetic frames and detection scores. Kalman motion plus two-pass association reduced misses and improved HOTA on that fixture. A wider detection interval improved compute cost and reduced HOTA.
 2. **Why can an association remain unknown with visible wrists?** Association requires a usable torso scale and a nearby, consistently observed track. In the cropped barbell diagnostic the wrists were visible, but all eight labels lacked a body scale and the system abstained.
 3. **How do you test whether equipment helps recognition?** Prepare group-disjoint matched windows, encode missing modalities explicitly, train each branch on the same cohort, select on validation, and compare combined GRU to pose GRU on held-out windows. Fixture training verifies the experiment wiring. Real paired evidence is pending.
