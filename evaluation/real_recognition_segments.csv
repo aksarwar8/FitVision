@@ -1,0 +1,10 @@
+video,source_id,subject_id,split,label,view,license,start_ms,end_ms
+../artifacts/phase3/curl-eval.avi,cdc-program,cdc-home-demonstrator,test,bicep-curl,front-cropped,US Government public domain,0,
+../artifacts/phase3/press-eval.avi,cdc-program,cdc-gym-demonstrator,test,shoulder-press,front-machine,US Government public domain,0,
+../artifacts/phase3/squat-eval.avi,cdc-program,cdc-home-demonstrator,test,squat,front-oblique,US Government public domain,0,
+../artifacts/phase31/home-press-eval.avi,cdc-program,cdc-home-demonstrator,test,shoulder-press,front-and-close,US Government public domain,0,
+../artifacts/phase31/press-idle-eval.avi,cdc-program,cdc-home-demonstrator,test,idle-other,front,US Government public domain,0,
+../artifacts/phase31/ez-curl-eval.avi,colossus-fitness,colossus-ez-lifter,test,bicep-curl,front-cropped,CC BY 3.0,0,
+../artifacts/phase31/straight-curl-eval.avi,colossus-fitness,colossus-straight-lifter,test,bicep-curl,front-cropped,CC BY 3.0,0,
+../artifacts/phase31/bodyweight-squat-eval.avi,danielflefil,danielflefil,test,squat,side,CC BY-SA 4.0,0,
+../artifacts/real-validation/sources/yourmove-squat.webm,your-move,your-move-lifter,test,squat,side-oblique,CC BY-SA 4.0,400,11200

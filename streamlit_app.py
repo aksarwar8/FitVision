@@ -210,6 +210,7 @@ def main() -> None:
     pose_model = Path(os.getenv("FITVISION_POSE_MODEL", ROOT / "models/pose_landmarker_lite.task"))
     recognition_model = Path(os.getenv("FITVISION_RECOGNITION_MODEL", ROOT / "artifacts/phase4/models/logistic.pt"))
     equipment_model = Path(os.getenv("FITVISION_EQUIPMENT_MODEL", ROOT / "models/equipment.onnx"))
+    equipment_selection = os.getenv("FITVISION_EQUIPMENT_SELECTION")
     segmentation_model = Path(os.getenv("FITVISION_SEGMENTATION_MODEL", ROOT / "models/selfie_segmenter_landscape.tflite"))
     generation = st.session_state.get("upload_generation", 0)
 
@@ -237,6 +238,7 @@ def main() -> None:
             model_size=int(os.getenv("FITVISION_EQUIPMENT_SIZE", "416")) if equipment else 416,
             backend=os.getenv("FITVISION_EQUIPMENT_BACKEND", "opencv") if equipment else "opencv",
             runtime_threads=int(os.getenv("FITVISION_EQUIPMENT_THREADS", "1")) if equipment else 1,
+            equipment_selection=Path(equipment_selection) if equipment and equipment_selection else None,
             detection_interval=int(interval), motion_details=details,
         )
         ready = pose_model.is_file() and (exercise != "auto" or recognition_model.is_file())

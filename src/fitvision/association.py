@@ -23,6 +23,7 @@ class AssociationConfig:
     release_ms: int = 170
     occlusion_ms: int = 350
     switch_margin: float = .16
+    cropped_scale: bool = False
 
     def __post_init__(self) -> None:
         if (not 0 <= self.min_landmark <= 1 or not 0 <= self.min_track <= 1
@@ -46,6 +47,8 @@ class HandAssociation:
     relative_shoulder: XY | None = None
     relative_hip: XY | None = None
     torso_px: float | None = None
+    scale_source: str | None = None
+    association_scale_px: float | None = None
 
 
 @dataclass(slots=True)
@@ -76,12 +79,29 @@ def _relative(center: XY, target: XY | None, scale: float) -> XY | None:
     return None if target is None else ((center[0] - target[0]) / scale, (center[1] - target[1]) / scale)
 
 
+def cropped_body_scale(points: dict[int, tuple[XY, float]], wrist: int) -> float | None:
+    """Use two visible arm segments corroborated by the shoulder span."""
+    indices = (11, 12, wrist - 4, wrist - 2, wrist)
+    if not all(index in points for index in indices):
+        return None
+    a, b, shoulder, elbow, hand = (points[index][0] for index in indices)
+    span = hypot(a[0] - b[0], a[1] - b[1])
+    upper = hypot(shoulder[0] - elbow[0], shoulder[1] - elbow[1])
+    lower = hypot(elbow[0] - hand[0], elbow[1] - hand[1])
+    if min(upper, lower, span) < 8 or not .55 <= upper / lower <= 2.2:
+        return None
+    arm = upper + lower
+    if not .40 <= span / arm <= 1.25:
+        return None
+    return min(arm, span * 1.45)
+
+
 class WristAssociator:
     def __init__(self, config: AssociationConfig = AssociationConfig()) -> None:
         self.config = config
         self._hands = {side: _Hand() for side in HANDS}
         self._last_ms = -1
-        self._offsets: dict[tuple[str, int], tuple[int, XY]] = {}
+        self._offsets: dict[tuple[str, int], tuple[int, XY, float]] = {}
 
     def update(self, timestamp_ms: int, pose: PoseResult, tracks: tuple[Track, ...],
                width: int, height: int) -> tuple[HandAssociation, ...]:
@@ -89,7 +109,10 @@ class WristAssociator:
             raise ValueError("Invalid association timestamp or image size.")
         self._last_ms = timestamp_ms
         config = self.config
-        points, scale = pose_pixels(pose, width, height, config.min_landmark)
+        points, torso = pose_pixels(pose, width, height, config.min_landmark)
+        fallback_points = points
+        if torso is None and config.cropped_scale:
+            fallback_points, _ = pose_pixels(pose, width, height, max(.70, config.min_landmark))
         observed = {track.id: track for track in tracks if track.state == "confirmed"
                     and track.point.observed and track.confidence >= config.min_track}
         active_ids = {track.id for track in tracks}
@@ -100,6 +123,9 @@ class WristAssociator:
             hand = self._hands[side]
             if hand.last_visible_ms is not None and timestamp_ms - hand.last_visible_ms > config.occlusion_ms:
                 self._hands[side] = hand = _Hand()
+            scale = torso
+            if scale is None and config.cropped_scale:
+                scale = cropped_body_scale(fallback_points, wrist_index)
             if scale is None or wrist_index not in points or not observed:
                 # Retain the identity internally while observations are missing.
                 hand.away_ms = None
@@ -120,14 +146,24 @@ class WristAssociator:
                 else:
                     anchor = center
                 distance = hypot(wrist[0] - anchor[0], wrist[1] - anchor[1]) / scale
-                offset = _relative(center, wrist, scale)
+                offset = (center[0] - wrist[0], center[1] - wrist[1])
                 previous = self._offsets.get((side, track.id))
-                self._offsets[side, track.id] = timestamp_ms, offset
-                speed = 0. if previous is None else hypot(offset[0] - previous[1][0], offset[1] - previous[1][1]) / (
-                    (timestamp_ms - previous[0]) / 1000
-                )
-                if distance <= config.max_distance and speed <= config.max_relative_speed:
-                    confidence = min(wrist_confidence, track.confidence) * (1 - .5 * distance / config.max_distance)
+                self._offsets[side, track.id] = timestamp_ms, offset, scale
+                speed = 0.
+                if previous is not None:
+                    old_time, old_offset, old_scale = previous
+                    dt = (timestamp_ms - old_time) / 1000
+                    if torso is None:
+                        motion = hypot(offset[0] - old_offset[0], offset[1] - old_offset[1])
+                        speed = motion / (dt * min(scale, old_scale))
+                    else:
+                        speed = hypot(offset[0] / scale - old_offset[0] / old_scale,
+                                      offset[1] / scale - old_offset[1] / old_scale) / dt
+                limit = config.max_distance if torso is not None else min(config.max_distance, .28)
+                if distance <= limit and speed <= config.max_relative_speed:
+                    confidence = min(wrist_confidence, track.confidence) * (1 - .5 * distance / limit)
+                    if torso is None:
+                        confidence *= .85
                     candidates[track.id] = distance, confidence
             if hand.current in observed or candidates:
                 hand.last_visible_ms = timestamp_ms
@@ -151,7 +187,8 @@ class WristAssociator:
                 results.append(HandAssociation(
                     side, "held", track.id, track.class_id, confidence, True, distance, center,
                     _relative(center, wrist, scale), _relative(center, shoulder, scale),
-                    _relative(center, hip, scale), scale,
+                    _relative(center, hip, torso) if torso is not None else None, torso,
+                    "torso" if torso is not None else "shoulder-and-arm", scale,
                 ))
                 continue
             if current in observed and best is None:

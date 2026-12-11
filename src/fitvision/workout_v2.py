@@ -13,6 +13,7 @@ import numpy as np
 from .association import WristAssociator, pose_pixels
 from .equipment import CLASSES, DetectionConfig, YoloXDetector
 from .equipment.detector import draw_box, validate_size
+from .equipment.sources import file_digest, read_json
 from .movement import MovementFrame, movement_consistency, repetition_movement
 from .pose import PoseResult
 from .segmentation import PersonSegmenter, render_foreground
@@ -30,6 +31,7 @@ class V2Options:
     detection_interval: int = 1
     motion_details: bool = False
     runtime_threads: int = 1
+    equipment_selection: Path | None = None
 
     def __post_init__(self):
         validate_size(self.model_size)
@@ -67,9 +69,22 @@ class V2Workout:
     def open(self, stack: ExitStack):
         start = perf_counter_ns()
         if self.options.equipment_model is not None:
-            track = TrackConfig(detection_interval=self.options.detection_interval)
+            high_score, nms = .45, .45
+            if self.options.equipment_selection is not None:
+                selected = read_json(self.options.equipment_selection)
+                if (selected.get("split") != "val"
+                        or selected.get("model_sha256") != file_digest(self.options.equipment_model)
+                        or selected.get("input_size") != self.options.model_size
+                        or selected.get("backend") != self.options.backend
+                        or selected.get("threads") != self.options.runtime_threads):
+                    raise ValueError("Equipment selection does not match the configured model or runtime settings.")
+                high_score = selected["chosen"]["confidence"]
+                nms = selected["chosen"]["nms"]
+            track = TrackConfig(high_score=high_score, low_score=min(.10, high_score / 2),
+                                detection_interval=self.options.detection_interval)
             self.detector = YoloXDetector(self.options.equipment_model, self.options.model_size,
-                                         DetectionConfig(confidence=track.low_score), backend=self.options.backend,
+                                         DetectionConfig(confidence=track.low_score, nms_iou=nms),
+                                         backend=self.options.backend,
                                          threads=self.options.runtime_threads)
             self.tracker = EquipmentTracker(track)
             self.associator = WristAssociator()
@@ -154,6 +169,8 @@ class V2Workout:
             "mode": "equipment-assisted" if self.detector is not None else "pose-only",
             "equipment_backend": self.options.backend if self.detector is not None else None,
             "detection_interval": self.options.detection_interval if self.detector is not None else None,
+            "equipment_validation_selection": (self.options.equipment_selection.name
+                                                if self.options.equipment_selection else None),
             "tracks": self.track_rows,
             "associations": [asdict(frame) for frame in self.frames],
             "repetition_movement": motion_rows, "movement_consistency": movement_consistency(movements),

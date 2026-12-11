@@ -64,6 +64,8 @@ def score(frames, config: TrackConfig) -> dict:
         start = perf_counter_ns()
         tracks = tracker.update(timestamp_ms, observations)
         timing.append((perf_counter_ns() - start) / 1e6)
+        if truth is None:
+            continue
         visible = [t for t in tracks if t.state == "confirmed"]
         gt_ids.append(np.array([identity for identity, _, _ in truth], dtype=int))
         tracked_ids.append(np.array([t.id for t in visible], dtype=int))
@@ -83,7 +85,7 @@ def score(frames, config: TrackConfig) -> dict:
     remapped_gt, gt_count = consecutive_ids(gt_ids)
     remapped_pred, pred_count = consecutive_ids(tracked_ids)
     data = {
-        "num_timesteps": len(timing), "gt_ids": remapped_gt, "tracker_ids": remapped_pred,
+        "num_timesteps": len(gt_ids), "gt_ids": remapped_gt, "tracker_ids": remapped_pred,
         "similarity_scores": overlaps, "num_gt_ids": gt_count, "num_tracker_ids": pred_count,
         "num_gt_dets": sum(map(len, gt_ids)), "num_tracker_dets": sum(map(len, tracked_ids)),
     }
@@ -92,7 +94,7 @@ def score(frames, config: TrackConfig) -> dict:
     identity = Identity(settings).eval_sequence(data)
     hota = HOTA().eval_sequence(data)
     return {
-        "frames": len(timing), "mota": float(clear["MOTA"]), "idf1": float(identity["IDF1"]),
+        "frames": len(gt_ids), "processed_frames": len(timing), "mota": float(clear["MOTA"]), "idf1": float(identity["IDF1"]),
         "hota": float(np.mean(hota["HOTA"])), "identity_switches": int(clear["IDSW"]),
         "fragmentations": int(clear["Frag"]), "false_positives": int(clear["CLR_FP"]),
         "misses": int(clear["CLR_FN"]), "median_update_ms": float(np.median(timing)),

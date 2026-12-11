@@ -1,4 +1,4 @@
-from fitvision.association import AssociationConfig, WristAssociator
+from fitvision.association import AssociationConfig, WristAssociator, cropped_body_scale, pose_pixels
 from fitvision.equipment import Box
 from fitvision.pose import Landmark, PoseResult
 from fitvision.tracking import Track, TrackPoint
@@ -47,3 +47,22 @@ def test_both_wrists_can_associate_with_one_barbell():
     association.update(0, pose(), (track(4, 50, 0, cls=1, w=60),), 100, 100)
     held = association.update(70, pose(), (track(4, 50, 70, cls=1, w=60),), 100, 100)
     assert all(hand.track_id == 4 and hand.state == "held" for hand in held)
+
+
+def test_cropped_fallback_requires_two_arm_segments_and_visible_shoulders():
+    points = (Landmark(11, .3, .25, 0, .95), Landmark(12, .7, .25, 0, .95),
+              Landmark(13, .28, .40, 0, .95), Landmark(15, .30, .55, 0, .95))
+    crop = PoseResult(points, 0)
+    visible, torso = pose_pixels(crop, 100, 100, .7)
+    assert torso is None and cropped_body_scale(visible, 15) is None
+
+    wider_arm = PoseResult((points[0], Landmark(12, .62, .25, 0, .95), *points[2:]), 0)
+    cropped = WristAssociator(AssociationConfig(cropped_scale=True, hold_ms=50))
+    assert cropped.update(0, wider_arm, (track(1, 30, 0),), 100, 100)[0].state == "unknown"
+    held = cropped.update(100, wider_arm, (track(1, 30, 100),), 100, 100)[0]
+    assert held.state == "held" and held.scale_source == "shoulder-and-arm"
+    assert held.torso_px is None and held.relative_hip is None
+
+    insufficient = PoseResult(wider_arm.landmarks[:2] + wider_arm.landmarks[3:], 0)
+    observed = cropped.update(200, insufficient, (track(1, 30, 200),), 100, 100)[0]
+    assert observed.state == "unknown"

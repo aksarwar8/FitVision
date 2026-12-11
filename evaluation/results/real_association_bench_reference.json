@@ -1,0 +1,78 @@
+{
+  "video_sha256": "b4d862fe8545ca473600753e206fcb79d44ff32ff2b45ba348c9db39d4762749",
+  "provenance": "https://commons.wikimedia.org/wiki/File:Barbell_bench_press_exercise_demonstration.webm",
+  "creator": "Your Move",
+  "license": "CC BY-SA 4.0",
+  "group": "your-move",
+  "annotation_width": 360,
+  "annotation_height": 240,
+  "purpose": "Sparse held-state diagnostic on a separate studio bench-press video. The video is also an equipment pilot test group. Supplies reviewed barbell geometry and identity.",
+  "frames": [
+    {
+      "index": 43,
+      "xyxy": [
+        0,
+        65,
+        360,
+        111
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 83,
+      "xyxy": [
+        0,
+        89,
+        360,
+        134
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 123,
+      "xyxy": [
+        0,
+        59,
+        360,
+        100
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 163,
+      "xyxy": [
+        0,
+        72,
+        360,
+        115
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 203,
+      "xyxy": [
+        0,
+        89,
+        360,
+        135
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 243,
+      "xyxy": [
+        0,
+        58,
+        360,
+        102
+      ],
+      "left": "held",
+      "right": "held"
+    }
+  ]
+}

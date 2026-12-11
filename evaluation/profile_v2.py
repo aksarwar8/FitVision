@@ -54,6 +54,13 @@ def profile(video: Path, model: Path, options: V2Options, exercise: str) -> dict
         "encoder_output_bytes": len(result.video), "stages": report["timing"],
         "foreground_frames": len(report["foreground"]),
         "foreground_detected_frames": sum(row["mean_person_confidence"] is not None for row in report["foreground"]),
+        "pose_measurement_coverage": result.summary.measurement_coverage,
+        "equipment_track_ids": len({row["track_id"] for row in report["tracks"]}),
+        "confirmed_observations": sum(row["observed"] for row in report["tracks"]),
+        "held_wrist_observations": sum(hand["observed"] for frame in report["associations"]
+                                      for hand in frame["hands"]),
+        "equipment_supported_reps": sum(row["equipment_evidence"] == "supported"
+                                        for row in report["repetition_movement"]),
     }
 
 

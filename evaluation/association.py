@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from fitvision.association import HANDS, WristAssociator, pose_pixels
+from fitvision.association import AssociationConfig, HANDS, WristAssociator, cropped_body_scale, pose_pixels
 from fitvision.equipment import Box
 from fitvision.equipment.sources import file_digest, read_json, write_json
 from fitvision.pose import MediaPipePoseEstimator, PoseConfig
@@ -17,6 +17,7 @@ def main():
     parser.add_argument("annotations", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--pose", default=Path("models/pose_landmarker_lite.task"), type=Path)
+    parser.add_argument("--cropped-scale", action="store_true")
     args = parser.parse_args()
     reference = read_json(args.annotations)
     if file_digest(args.video) != reference["video_sha256"]:
@@ -24,7 +25,7 @@ def main():
     labels = {row["index"]: row for row in reference["frames"]}
     if not labels or len(labels) != len(reference["frames"]):
         raise ValueError("The reference requires unique annotated video frame indices.")
-    associator = WristAssociator()
+    associator = WristAssociator(AssociationConfig(cropped_scale=args.cropped_scale))
     predictions = []
     with (OpenCVSource(args.video) as source,
           MediaPipePoseEstimator(PoseConfig(args.pose)) as estimator):
@@ -44,6 +45,7 @@ def main():
                 point = TrackPoint(frame.timestamp_ms, Box(x1 * sx, y1 * sy, x2 * sx, y2 * sy), True)
                 tracks.append(Track(item["id"], item["class_id"], 1.0, "confirmed", point, (point,)))
             points, scale = pose_pixels(pose, w, h, associator.config.min_landmark)
+            fallback_points, _ = pose_pixels(pose, w, h, max(.70, associator.config.min_landmark))
             for hand in associator.update(frame.timestamp_ms, pose, tuple(tracks), w, h):
                 expected = row[hand.side]
                 if expected not in ("held", "released", "unknown"):
@@ -52,16 +54,22 @@ def main():
                 predictions.append({"index": frame.index, "side": hand.side, "expected": expected,
                                     "expected_track_id": expected_id, "torso_visible": scale is not None,
                                     "wrist_visible": HANDS[hand.side] in points,
+                                    "fallback_geometry": cropped_body_scale(fallback_points, HANDS[hand.side]) is not None,
+                                    "scale_source": hand.scale_source,
                                     "predicted": hand.state, "track_id": hand.track_id,
                                     "confidence": hand.confidence,
                                     "correct": hand.state == expected and
                                     (expected != "held" or hand.track_id == expected_id)})
     if len(predictions) != len(labels) * 2:
         raise ValueError("The decoder did not yield every annotated frame.")
+    accepted = [row for row in predictions if row["predicted"] != "unknown"]
     report = {"evidence": "real_sparse_annotation_with_oracle_equipment_boxes",
               "annotation_sha256": file_digest(args.annotations), "video_sha256": reference["video_sha256"],
               "frames": len(labels), "hands": len(predictions),
               "exact_state_accuracy": sum(row["correct"] for row in predictions) / len(predictions),
+              "coverage": len(accepted) / len(predictions),
+              "accuracy_when_accepted": sum(row["correct"] for row in accepted) / len(accepted) if accepted else None,
+              "cropped_scale_enabled": args.cropped_scale,
               "unknown_rate": sum(row["predicted"] == "unknown" for row in predictions) / len(predictions),
               "predictions": predictions}
     write_json(args.output, report)
