@@ -26,6 +26,7 @@ class Landmark:
 class PoseResult:
     landmarks: tuple[Landmark, ...]
     inference_ns: int
+    world_landmarks: tuple[Landmark, ...] = ()
 
 
 class PoseEstimator(Protocol):
@@ -53,8 +54,9 @@ class PoseConfig:
 class MediaPipePoseEstimator:
     """Track one pose with synchronous VIDEO mode and the CPU delegate."""
 
-    def __init__(self, config: PoseConfig) -> None:
+    def __init__(self, config: PoseConfig, *, include_world: bool = False) -> None:
         self._config = config
+        self._include_world = include_world
         self._task = None
 
     def __enter__(self) -> "MediaPipePoseEstimator":
@@ -103,16 +105,20 @@ class MediaPipePoseEstimator:
         result = self._task.detect_for_video(image, frame.timestamp_ms)
         inference_ns = perf_counter_ns() - start_ns
 
-        landmarks = []
-        if result.pose_landmarks:
-            for index, point in enumerate(result.pose_landmarks[0]):
-                if not all(isfinite(value) for value in (point.x, point.y, point.z)):
-                    continue
-                visibility = point.visibility
-                if visibility is not None and not isfinite(visibility):
-                    visibility = None
-                landmarks.append(
-                    Landmark(index, point.x, point.y, point.z, visibility,
-                             getattr(point, "presence", None))
-                )
-        return PoseResult(tuple(landmarks), inference_ns)
+        image = media_landmarks(result.pose_landmarks[0]) if result.pose_landmarks else ()
+        world = (media_landmarks(result.pose_world_landmarks[0])
+                 if self._include_world and result.pose_world_landmarks else ())
+        return PoseResult(image, inference_ns, world)
+
+
+def media_landmarks(points) -> tuple[Landmark, ...]:
+    landmarks = []
+    for index, point in enumerate(points):
+        if not all(isfinite(value) for value in (point.x, point.y, point.z)):
+            continue
+        visibility = point.visibility
+        if visibility is not None and not isfinite(visibility):
+            visibility = None
+        landmarks.append(Landmark(index, point.x, point.y, point.z, visibility,
+                                  getattr(point, "presence", None)))
+    return tuple(landmarks)
