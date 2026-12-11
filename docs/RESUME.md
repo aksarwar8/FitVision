@@ -30,3 +30,9 @@ The fixed counter requires ordered endpoints, hysteresis, a held return, and min
 Recognition constructs timestamped windows of angles, velocities, and normalized landmark coordinates with observation masks. Model preparation enforces subject and source separation, and streaming predictions add coverage and confidence gates, a probability smoother, and a route hold. A route change waits for an open repetition attempt to finish or reset. The best offline classifier achieved 0.918 test macro F1 on one MM-Fit view, while the external squat failure shows the need for cross-source validation. The app encodes annotated frames to H.264 and exposes counts, coverage, timing, range, and asymmetry for review.
 
 [Methods and historical results](../WORKLOG.md) · [Release benchmark](../README.md#application-performance)
+
+## Verified V2 addition
+
+- Extended FitVision with source-grouped YOLOX data preparation, CPU ONNX deployment, and a Kaggle fine-tuning workflow. Verified OpenCV and ONNX Runtime compatibility with fixture weights and preserved the V1 pose and repetition exports byte for byte on a real workout clip.
+- Implemented greedy IoU, Kalman/Hungarian and two-pass equipment tracking. On the same 48-frame synthetic sequence the two-pass tracker reached 0.870 HOTA and 0.979 IDF1. Built wrist association and measured both successful assignments and missing-torso abstentions on sparse manually annotated footage.
+- Integrated pretrained human segmentation, per-rep tempo and coverage-aware movement metrics into Streamlit. Measured 26.77 full analysis FPS for pose plus segmentation on a 70-frame Windows CPU benchmark. Built a group-disjoint multimodal recognition experiment for a future paired-data ablation. [Verified scope and metrics](V2.md)

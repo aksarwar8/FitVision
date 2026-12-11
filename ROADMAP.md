@@ -32,6 +32,10 @@ Reproduced the evaluation inputs and results, verified the desktop CLI and local
 
 Source-grouped data preparation, CVAT annotation policy, CPU YOLOX-Nano adapter, Kaggle transfer-learning recipe, and held-out evaluator are implemented. The next checkpoint requires sufficient rights-cleared, independently grouped dumbbell and barbell footage, reviewed labels and a GPU run. After validation-based threshold selection, score the exported detector on the untouched test set. [Feasibility and handoff](docs/EQUIPMENT.md)
 
+## V2 · Movement and vision integration
+
+Implemented opt-in tracking, wrist association, movement metrics, pretrained person segmentation, a five-branch fusion experiment and the extended Streamlit workflow. Verified local runtime behavior and controlled tracking comparisons. The next data milestone is a reviewed, venue-diverse two-class corpus with identity and wrist-state labels, paired exercise intervals, and reference person masks for a subset. Use an independent test only after selecting detector and tracker settings on validation. [V2 status and reproduction](docs/V2.md)
+
 ## Future work · External validation
 
 Collect full-body clips across subjects, camera viewpoints, exercise variants, and occlusion conditions. Annotate exercise transitions and repetition boundaries with a second reviewer. Measure per-subject recognition and switching delay across sources, then evaluate how automatic routing affects repetition counts. Evaluate startup calibration and rapid return-to-rest behavior on development footage before expanding the adaptive counter.

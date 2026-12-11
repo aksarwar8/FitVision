@@ -1,0 +1,186 @@
+{
+  "video_sha256": "d2ba1f56980ad8ee0a1b58e848c97a60be1ff03da095a2d00775baaab3e2a62a",
+  "provenance": "David Strömbäck, Sangxia Huang and Valentin Radu. MM-Fit RGB, w01 shoulder press, Phase 4 excerpt frames 20803–21012 before downsampling. https://zenodo.org/records/7672767",
+  "license": "CC BY 4.0",
+  "group": "mmfit-participant-0",
+  "purpose": "Sparse association diagnostic, manually marked on original decoded 640x360 pixels. Photo reference is frontal.",
+  "annotator": "Single visual review",
+  "annotation_width": 640,
+  "annotation_height": 360,
+  "frames": [
+    {
+      "index": 11,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            198,
+            173,
+            241,
+            192
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            288,
+            177,
+            327,
+            198
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    },
+    {
+      "index": 13,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            198,
+            162,
+            241,
+            181
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            288,
+            166,
+            327,
+            184
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    },
+    {
+      "index": 15,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            202,
+            146,
+            246,
+            165
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            282,
+            147,
+            327,
+            168
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    },
+    {
+      "index": 17,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            209,
+            124,
+            258,
+            146
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            270,
+            125,
+            313,
+            148
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    },
+    {
+      "index": 19,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            219,
+            111,
+            261,
+            135
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            269,
+            118,
+            307,
+            140
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    },
+    {
+      "index": 21,
+      "objects": [
+        {
+          "id": 1,
+          "class_id": 0,
+          "xyxy": [
+            220,
+            110,
+            263,
+            133
+          ]
+        },
+        {
+          "id": 2,
+          "class_id": 0,
+          "xyxy": [
+            268,
+            116,
+            309,
+            137
+          ]
+        }
+      ],
+      "left": "held",
+      "left_track_id": 2,
+      "right": "held",
+      "right_track_id": 1
+    }
+  ]
+}

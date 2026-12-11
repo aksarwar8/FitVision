@@ -1,0 +1,56 @@
+{
+  "video_sha256": "1715fad6a123c62b843f79b447e5fa1bd72b5ffd7fb0025403b9e746546065d4",
+  "provenance": "Colossus Fitness, Video of EZ Bar Curl and Straight Bar Curl. https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+  "license": "CC BY 3.0",
+  "group": "colossus-fitness-curl-production",
+  "purpose": "Sparse diagnostic, manually marked on 480x270 display coordinates for the 1080p Phase 3.1 excerpt.",
+  "annotator": "Single visual review",
+  "annotation_width": 480,
+  "annotation_height": 270,
+  "frames": [
+    {
+      "index": 63,
+      "xyxy": [
+        133,
+        139,
+        477,
+        214
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 68,
+      "xyxy": [
+        127,
+        85,
+        463,
+        158
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 73,
+      "xyxy": [
+        124,
+        66,
+        463,
+        143
+      ],
+      "left": "held",
+      "right": "held"
+    },
+    {
+      "index": 78,
+      "xyxy": [
+        124,
+        70,
+        474,
+        150
+      ],
+      "left": "held",
+      "right": "held"
+    }
+  ]
+}

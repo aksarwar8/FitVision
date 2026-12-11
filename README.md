@@ -164,6 +164,10 @@ The clean Windows environment passed **95 tests** with zero skips and no depende
 
 The optional equipment package separates two-class YOLOX-Nano inference from the pose pipeline. The preparation tools preserve source-group splits, convert CVAT boxes, and audit duplicates and labels. A Kaggle notebook fine-tunes a pinned pretrained model and exports a CPU-ready ONNX graph once reviewed training data is available. The standalone CLI accepts a local recording or webcam. [Dataset feasibility, setup and commands](docs/EQUIPMENT.md) · [Kaggle notebook](notebooks/fitvision_equipment_kaggle.ipynb)
 
+## V2 · Optional movement and foreground analytics
+
+The local dashboard can show a pretrained human foreground mask and report repetition tempo and consistency. With a locally trained equipment ONNX checkpoint, it also shows equipment IDs, wrist association, image-plane trajectories and observed equipment evidence. The pose-only fixed counter remains the default. The V2 evaluation report distinguishes synthetic tracker tests, real diagnostic clips, CPU timings and unavailable trained-model results. [Run and reproduce V2](docs/V2.md) · [CVAT and Kaggle setup](docs/EQUIPMENT.md)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.

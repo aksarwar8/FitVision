@@ -27,3 +27,10 @@
 25. **Why keep fixed counting as the default?** Across five fresh annotated clips, fixed count MAE was 0.20 reps per clip and adaptive count MAE was 0.60. Adaptive improved strict event F1 from 0.588 to 0.800 at a 700 ms tolerance. It lost cycles when rest was too short or cropped.
 
 [Architecture](../ARCHITECTURE.md) · [Evaluation and failure cases](../WORKLOG.md)
+
+## V2 discussion
+
+1. **What did the tracker comparison isolate?** Each mode received the same 48 synthetic frames and detection scores. Kalman motion plus two-pass association reduced misses and improved HOTA on that fixture. A wider detection interval improved compute cost and reduced HOTA.
+2. **Why can an association remain unknown with visible wrists?** Association requires a usable torso scale and a nearby, consistently observed track. In the cropped barbell diagnostic the wrists were visible, but all eight labels lacked a body scale and the system abstained.
+3. **How do you test whether equipment helps recognition?** Prepare group-disjoint matched windows, encode missing modalities explicitly, train each branch on the same cohort, select on validation, and compare combined GRU to pose GRU on held-out windows. Fixture training verifies the experiment wiring. Real paired evidence is pending.
+4. **What did the ONNX benchmark establish?** Both CPU runtimes consumed the same graph. At 416 pixels ORT was faster on the tested laptop and there was small numerical drift between runtimes. The fixture graph had an untrained two-class head, so real-model accuracy determines the production choice. [V2 evidence](V2.md)
