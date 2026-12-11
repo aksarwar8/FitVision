@@ -16,6 +16,7 @@ from .recognition.live import AutomaticCounter, CausalRecognizer
 from .repetitions import RepCounter, RepEvent
 from .tracking import EquipmentTracker, TrackConfig, assign
 from .video import VideoFrame
+from .workout_segments import Timeline
 
 
 def person_geometry(pose: PoseResult, width: int, height: int) -> tuple[Box, float] | None:
@@ -35,10 +36,11 @@ def person_geometry(pose: PoseResult, width: int, height: int) -> tuple[Box, flo
 class MediaPipeMultiPoseEstimator:
     """Use internal person detection in IMAGE mode, with identity assigned downstream."""
 
-    def __init__(self, config: PoseConfig, max_people: int = 4):
+    def __init__(self, config: PoseConfig, max_people: int = 4, *, include_world: bool = False):
         if not 1 <= max_people <= 8:
             raise ValueError("Maximum people must be between one and eight.")
         self.config, self.max_people, self.task = config, max_people, None
+        self.include_world = include_world
 
     def __enter__(self):
         if self.task is not None:
@@ -70,7 +72,10 @@ class MediaPipeMultiPoseEstimator:
         start = perf_counter_ns()
         result = self.task.detect(self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=rgb))
         inference = perf_counter_ns() - start
-        return tuple(PoseResult(media_landmarks(row), inference) for row in result.pose_landmarks), inference
+        world = (result.pose_world_landmarks or ()) if self.include_world else ()
+        return tuple(PoseResult(media_landmarks(row), inference,
+                                media_landmarks(world[i]) if i < len(world) else ())
+                     for i, row in enumerate(result.pose_landmarks)), inference
 
 
 @dataclass
@@ -78,6 +83,7 @@ class PersonHistory:
     extractor: FeatureExtractor
     counter: RepCounter | AutomaticCounter
     coach: MovementCoach
+    exercise_timeline: Timeline = field(default_factory=Timeline)
     repetitions: list[RepEvent] = field(default_factory=list)
     observations: list[dict] = field(default_factory=list)
     observed_frames: int = 0
@@ -126,7 +132,9 @@ class MultiPersonAnalysis:
             else:
                 label = self.exercise
                 event = counter.update(features, data.landmarks)
-            person.coach.observe(label, features, data, width, height)
+            movement = person.coach.observe(label, features, data, width, height)
+            timeline_label = "unknown" if pose is None else "rest" if movement.phase.label == "rest" else label
+            person.exercise_timeline.update(frame.timestamp_ms, timeline_label, movement.phase.confidence)
             if event is not None:
                 person.repetitions.append(event)
             person.observed_frames += pose is not None
@@ -138,7 +146,14 @@ class MultiPersonAnalysis:
     def report(self, target_id: int | None = None) -> dict:
         if target_id is not None and target_id not in self.people:
             raise ValueError("Choose an observed anonymous track from this run.")
-        return {str(i): {"observed_frames": person.observed_frames, "track": person.observations,
-                         "counter": asdict(person.counter.summary()), "repetitions": len(person.repetitions),
-                         "movement": person.coach.report(person.repetitions)}
-                for i, person in self.people.items() if target_id is None or i == target_id}
+        output = {}
+        for i, person in self.people.items():
+            if target_id is not None and i != target_id:
+                continue
+            movement = person.coach.report(person.repetitions)
+            movement["exercise_timeline"] = [asdict(row) for row in person.exercise_timeline.result(
+                person.observations[-1]["timestamp_ms"])]
+            output[str(i)] = {"observed_frames": person.observed_frames, "track": person.observations,
+                              "counter": asdict(person.counter.summary()), "repetitions": len(person.repetitions),
+                              "movement": movement}
+        return output

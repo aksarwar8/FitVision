@@ -69,8 +69,8 @@ def render_phase8(report):
             person = people[target]
             selected = person["movement"]
             st.caption(f"Person {target} · {person['observed_frames']} observed frames · "
-                       f"{person['repetitions']} completed repetitions")
-    _interval_chart(report.get("exercise_timeline"), "Exercise", "phase8-exercises")
+                       f"{person['repetitions']} completed repetitions with fixed counting")
+    _interval_chart(selected.get("exercise_timeline"), "Exercise", "phase8-exercises")
     _interval_chart(selected.get("phases"), "Movement phase", "phase8-phases")
     _interval_chart(selected.get("viewpoint"), "Viewpoint", "phase8-viewpoint")
     rows = selected.get("repetitions", [])

@@ -1,3 +1,5 @@
 # Preserve the byte format of reference files used in recorded evaluation digests.
 evaluation/results/real_equipment_pilot_review.json text eol=crlf
 evaluation/results/real_association_bench_reference.json text eol=crlf
+evaluation/results/phase8_reviewed_cohort.json text eol=crlf
+evaluation/results/phase8_person_reference.json text eol=crlf

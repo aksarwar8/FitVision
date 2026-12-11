@@ -1,0 +1,240 @@
+{
+  "phase_annotation_method": "Single visual reviewer of chronological contact sheets sampled at approximately 0.34 seconds, source groups untouched by Phase 8 fitting. Reference boundaries are approximate. Frame classification omits 180 ms on either side of each reference edge. View labels refer to camera placement relative to the main observed subject.",
+  "clips": [
+    {
+      "id": "side-squat",
+      "path": "artifacts/phase31/bodyweight-squat-eval.avi",
+      "group": "danielflefil",
+      "subject": "danielflefil",
+      "split": "test",
+      "exercise": "squat",
+      "view": "side",
+      "repetitions": 1,
+      "license": "CC BY-SA 4.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Bodyweight_Squats.gif",
+      "phases": [
+        [
+          0,
+          160,
+          "rest"
+        ],
+        [
+          160,
+          810,
+          "eccentric"
+        ],
+        [
+          810,
+          1520,
+          "pause"
+        ],
+        [
+          1520,
+          2380,
+          "concentric"
+        ],
+        [
+          2380,
+          2600,
+          "rest"
+        ]
+      ],
+      "sha256": "3eb7ba33d23fdb3779983647fe83ccb8f130903ba6383b8d4ec032bf0babf8dc"
+    },
+    {
+      "id": "straight-curl",
+      "path": "artifacts/phase31/straight-curl-eval.avi",
+      "group": "colossus",
+      "subject": "straight-bar-demonstrator",
+      "split": "test",
+      "exercise": "bicep-curl",
+      "view": "oblique",
+      "repetitions": 2,
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Video_of_EZ_Bar_Curl_and_Straight_Bar_Curl.webm",
+      "phases": [
+        [
+          0,
+          1730,
+          "rest"
+        ],
+        [
+          1730,
+          2420,
+          "concentric"
+        ],
+        [
+          2420,
+          2820,
+          "pause"
+        ],
+        [
+          2820,
+          4480,
+          "eccentric"
+        ],
+        [
+          4480,
+          5390,
+          "rest"
+        ]
+      ],
+      "diagnostic": "cropped lower body and periodically cropped wrists",
+      "sha256": "1715fad6a123c62b843f79b447e5fa1bd72b5ffd7fb0025403b9e746546065d4"
+    },
+    {
+      "id": "home-press",
+      "path": "artifacts/phase31/home-press-eval.avi",
+      "group": "cdc-program",
+      "subject": "cdc-home-demonstrator",
+      "split": "test",
+      "exercise": "shoulder-press",
+      "view": "front",
+      "repetitions": 3,
+      "license": "U.S. government public domain",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Overhead_Press.webm",
+      "phases": [
+        [
+          0,
+          700,
+          "rest"
+        ],
+        [
+          700,
+          1950,
+          "concentric"
+        ],
+        [
+          1950,
+          3780,
+          "pause"
+        ],
+        [
+          3780,
+          4950,
+          "eccentric"
+        ],
+        [
+          4950,
+          5460,
+          "rest"
+        ]
+      ],
+      "diagnostic": "front press with camera zoom and cropped torso",
+      "sha256": "43f0115c894f590ce768518bfdb60b8fa9115d1cc60a6832df55b5f023330ee7"
+    },
+    {
+      "id": "studio-squat",
+      "path": "artifacts/real-validation/sources/yourmove-squat.webm",
+      "group": "your-move",
+      "subject": "your-move-demonstrator",
+      "split": "test",
+      "exercise": "squat",
+      "view": "oblique",
+      "repetitions": null,
+      "license": "CC BY-SA 4.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Barbell_back_squat_exercise_demonstration.webm",
+      "phases": [
+        [
+          0,
+          390,
+          "rest"
+        ],
+        [
+          390,
+          1350,
+          "eccentric"
+        ],
+        [
+          1350,
+          1830,
+          "pause"
+        ],
+        [
+          1830,
+          2770,
+          "concentric"
+        ],
+        [
+          2770,
+          3970,
+          "rest"
+        ],
+        [
+          3970,
+          5060,
+          "eccentric"
+        ],
+        [
+          5060,
+          5450,
+          "pause"
+        ]
+      ],
+      "sha256": "8e905e49e1c0ce49dbf6eeabc6ad8e739897c16ac75e84b4eca818311fc9a643"
+    },
+    {
+      "id": "historical-angles",
+      "path": "artifacts/squat.webm",
+      "group": "fitnessscape",
+      "subject": "fitnessscape-demonstrator",
+      "split": "test",
+      "exercise": "squat",
+      "view": null,
+      "repetitions": null,
+      "license": "CC BY 3.0",
+      "provenance": "https://commons.wikimedia.org/wiki/File:Squat_-_exercise_demonstration_video.webm",
+      "phases": [],
+      "angle_reference": "evaluation/phase2_reference_points.csv",
+      "diagnostic": "historical hand-marked joint angles, no new annotations",
+      "sha256": "2440985661c3533a4ce78472b0f4577dbdf023aff3f8f9a225bbb5ff8071b1e9"
+    },
+    {
+      "id": "natural-w13",
+      "path": "artifacts/phase8/mmfit-w13-transition.avi",
+      "group": "mmfit-w13",
+      "subject": "mmfit-p4",
+      "split": "test",
+      "exercise": null,
+      "view": null,
+      "repetitions": null,
+      "license": "CC BY 4.0",
+      "provenance": "https://zenodo.org/records/7672767",
+      "phases": [],
+      "segmentation_only": true,
+      "source_first_frame": 9178,
+      "source_frame_count": 1830,
+      "source_fps": 30,
+      "output_fps": 10,
+      "diagnostic": "Continuous recording. Exercise and pushup interval from original MM-Fit labels. Conservative standing rest and floor preparation spans manually reviewed from 2-second contact sheets; remaining time unscored.",
+      "segments": [
+        [
+          2000,
+          18833,
+          "squat"
+        ],
+        [
+          20000,
+          25000,
+          "rest"
+        ],
+        [
+          30000,
+          35000,
+          "rest"
+        ],
+        [
+          36400,
+          39100,
+          "transition"
+        ],
+        [
+          44500,
+          57467,
+          "unknown"
+        ]
+      ],
+      "sha256": "18d2ca738a9c8bedebfbb5d5227400ff0acb59d9ce6c72914101bbc80d3eb541"
+    }
+  ]
+}

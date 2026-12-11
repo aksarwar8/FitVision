@@ -39,10 +39,11 @@ class Phase8Workout:
 
     def open(self, stack, pose_model):
         if self.options.people:
-            self.multi = stack.enter_context(MediaPipeMultiPoseEstimator(PoseConfig(pose_model)))
+            self.multi = stack.enter_context(MediaPipeMultiPoseEstimator(PoseConfig(pose_model),
+                                                                         include_world=self.options.estimated_3d))
             self.people = MultiPersonAnalysis(
-                self.exercise, recognizer_factory=(lambda: self.automatic.recognizer.model)
-                if self.automatic is not None else None)
+                self.exercise, coaching_config=self.coach.config,
+                recognizer_factory=(lambda: self.automatic.recognizer.model) if self.automatic is not None else None)
 
     def consume(self, frame, pose, features, annotated):
         started = perf_counter_ns()

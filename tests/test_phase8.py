@@ -118,6 +118,7 @@ def test_people_track_independently_and_recover_after_gap():
         pipeline.update(VideoFrame(index, index * 100, image), poses)
     assert set(pipeline.report()) == {"1", "2"}
     assert [x["observed"] for x in pipeline.report(1)["1"]["track"]] == [True, False, True]
+    assert [row["label"] for row in pipeline.report(1)["1"]["movement"]["exercise_timeline"]] == ["squat", "unknown"]
     assert pipeline.report(2)["2"]["observed_frames"] == 3
     with pytest.raises(ValueError, match="anonymous track"):
         pipeline.report(999)
@@ -169,3 +170,16 @@ def test_profiles_override_matches_exercise_set():
     assert profiles_from_json({"squat": {"torso_limit_deg": 42}})["squat"].torso_limit_deg == 42
     with pytest.raises(ValueError):
         profiles_from_json({"squat": {"torso_limit_deg": float("nan")}})
+
+
+def test_segment_scoring_masks_unreviewed_regions_and_matches_once():
+    from evaluation.phase8_metrics import segment_metrics
+    from fitvision.workout_segments import Interval
+
+    reference = [Interval(100, 400, "squat", 1.), Interval(700, 900, "rest", 1.)]
+    prediction = [Interval(0, 250, "squat", .9), Interval(250, 400, "squat", .9),
+                  Interval(400, 1000, "rest", .9)]
+    result = segment_metrics(reference, prediction)
+    assert result["matches"] == 2 and result["predicted_segments"] == 3
+    assert result["f1"] == pytest.approx(.8)
+    assert result["time_iou_by_label"] == {"squat": 1., "rest": 1.}

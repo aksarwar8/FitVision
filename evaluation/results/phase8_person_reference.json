@@ -1,0 +1,133 @@
+{
+  "path": "artifacts/phase8/dvids-two-person.avi",
+  "sha256": "4b87ebf289c3a87373e3b7d47739446354c5c4127062d62a1c9f80f4f369c8db",
+  "group": "dvids-fit-for-duty-154426",
+  "split": "test",
+  "license": "U.S. Government public domain under DVIDS Public Use Notice",
+  "provenance": "https://www.dvidshub.net/video/154426/fit-duty-upper-and-lower-body-strength",
+  "download": "https://d34w7g4gy10iej.cloudfront.net/video/0712/DOD_100484433/DOD_100484433.mp4",
+  "source_first_frame": 705,
+  "source_frame_count": 90,
+  "source_fps": 15,
+  "output_width": 480,
+  "output_height": 360,
+  "annotation_width": 320,
+  "annotation_height": 240,
+  "protocol": "Sparse manually drawn boxes from six frames. Anonymous track 1 is the foreground person and track 2 is the partially occluded background person. Isolated body slivers at the edges are outside the scope. The shot is a talking/resting diagnostic with upper-body crops, without a crossing event.",
+  "frames": [
+    {
+      "index": 48,
+      "boxes": [
+        [
+          1,
+          80,
+          27,
+          286,
+          240
+        ],
+        [
+          2,
+          198,
+          48,
+          292,
+          240
+        ]
+      ]
+    },
+    {
+      "index": 56,
+      "boxes": [
+        [
+          1,
+          96,
+          25,
+          269,
+          240
+        ],
+        [
+          2,
+          211,
+          47,
+          298,
+          240
+        ]
+      ]
+    },
+    {
+      "index": 64,
+      "boxes": [
+        [
+          1,
+          97,
+          23,
+          272,
+          240
+        ],
+        [
+          2,
+          200,
+          50,
+          281,
+          240
+        ]
+      ]
+    },
+    {
+      "index": 72,
+      "boxes": [
+        [
+          1,
+          71,
+          27,
+          243,
+          240
+        ],
+        [
+          2,
+          186,
+          49,
+          274,
+          240
+        ]
+      ]
+    },
+    {
+      "index": 80,
+      "boxes": [
+        [
+          1,
+          82,
+          20,
+          250,
+          240
+        ],
+        [
+          2,
+          203,
+          45,
+          281,
+          240
+        ]
+      ]
+    },
+    {
+      "index": 88,
+      "boxes": [
+        [
+          1,
+          82,
+          21,
+          244,
+          240
+        ],
+        [
+          2,
+          194,
+          45,
+          289,
+          240
+        ]
+      ]
+    }
+  ]
+}

@@ -13,7 +13,8 @@ def main():
     parser.add_argument("video", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    app = AppTest.from_file("streamlit_app.py", default_timeout=90).run()
+    app_path = Path(__file__).resolve().parents[1] / "streamlit_app.py"
+    app = AppTest.from_file(app_path, default_timeout=90).run()
     app.file_uploader[0].set_value((args.video.name, args.video.read_bytes(), "video/x-msvideo")).run()
     for label in ("Movement coaching", "Estimated 3D trajectories", "Anonymous multi-person tracks"):
         next(box for box in app.checkbox if box.label == label).check().run()
@@ -27,12 +28,14 @@ def main():
     target = next(box for box in app.selectbox if box.label == "Anonymous target for movement report")
     target.set_value(target_id).run()
     if (app.exception or app.error or not any(f"Person {target_id}" in item.value for item in app.caption)
+            or not any(item.label == "Estimated 3D landmark" for item in app.selectbox)
             or not any(item.label == "Movement assessment JSON" for item in app.get("download_button"))):
         raise RuntimeError("The selected person's dashboard report was not rendered.")
     write_json(args.output, {
         "checks": "real upload, dashboard rendering, report download control, anonymous target selection",
         "video_sha256": file_digest(args.video), "reps": len(report["repetitions"]),
-        "world_frames": len(report["estimated_3d"]), "tracks": len(report["people"]), "timing": report["timing"],
+        "world_frames": len(report["estimated_3d"]), "tracks": len(report["people"]),
+        "target_world_frames": len(report["people"][target_id]["movement"]["estimated_3d"]), "timing": report["timing"],
     })
 
 
