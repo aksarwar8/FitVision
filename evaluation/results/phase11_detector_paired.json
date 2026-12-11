@@ -1,0 +1,584 @@
+{
+  "scope": "historical validation only",
+  "dataset_audit": {
+    "train": {
+      "counts": {
+        "images": 37,
+        "negative_images": 7,
+        "dumbbell": 20,
+        "barbell": 20
+      },
+      "original_dimensions": [
+        [
+          320,
+          240
+        ],
+        [
+          640,
+          360
+        ],
+        [
+          720,
+          960
+        ],
+        [
+          960,
+          540
+        ],
+        [
+          960,
+          641
+        ]
+      ],
+      "max_xyxy_error_px": 1.1368683772161603e-13
+    },
+    "val": {
+      "counts": {
+        "images": 11,
+        "negative_images": 0,
+        "barbell": 10,
+        "dumbbell": 12
+      },
+      "original_dimensions": [
+        [
+          640,
+          360
+        ],
+        [
+          960,
+          540
+        ]
+      ],
+      "max_xyxy_error_px": 1.1368683772161603e-13
+    }
+  },
+  "input_size": 320,
+  "confidence": 0.15,
+  "nms": 0.45,
+  "models": {
+    "v2": {
+      "map50": 0.4070949989573444,
+      "map50_95": 0.1345661730836446,
+      "per_class": {
+        "dumbbell": {
+          "ap50": 0.4698359196497196,
+          "ap50_95": 0.1027367780390478
+        },
+        "barbell": {
+          "ap50": 0.3443540782649693,
+          "ap50_95": 0.16639556812824138
+        }
+      },
+      "operating_micro": {
+        "tp": 5,
+        "fp": 29,
+        "fn": 17,
+        "precision": 0.14705882352941177,
+        "recall": 0.22727272727272727
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 8,
+        "warmup": 5,
+        "ap_detect_median_ms": 22.14240000466816,
+        "ap_detect_p95_ms": 25.485750004008878,
+        "image_read_and_detect_fps": 35.49630612528457
+      },
+      "scores": [
+        {
+          "image": "dvids-deadlift-a__00000075.png",
+          "raw_max_combined_score": 0.8042150735855103,
+          "maximum_same_class_iou": 0.732380111750935,
+          "tp_at_001": 1
+        },
+        {
+          "image": "dvids-deadlift-a__00000212.png",
+          "raw_max_combined_score": 0.7719486355781555,
+          "maximum_same_class_iou": 0.717540256880928,
+          "tp_at_001": 1
+        },
+        {
+          "image": "dvids-deadlift-a__00000435.png",
+          "raw_max_combined_score": 0.7904502153396606,
+          "maximum_same_class_iou": 0.7593398040385182,
+          "tp_at_001": 1
+        },
+        {
+          "image": "dvids-deadlift-a__00000609.png",
+          "raw_max_combined_score": 0.6525915265083313,
+          "maximum_same_class_iou": 0.568345265322374,
+          "tp_at_001": 1
+        },
+        {
+          "image": "dvids-deadlift-a__00000675.png",
+          "raw_max_combined_score": 0.6970024108886719,
+          "maximum_same_class_iou": 0.5598438847013424,
+          "tp_at_001": 1
+        },
+        {
+          "image": "mmfit-w12__00000005.png",
+          "raw_max_combined_score": 0.655275285243988,
+          "maximum_same_class_iou": 0.6141341984277617,
+          "tp_at_001": 2
+        },
+        {
+          "image": "mmfit-w12__00000015.png",
+          "raw_max_combined_score": 0.6641771793365479,
+          "maximum_same_class_iou": 0.572221075314063,
+          "tp_at_001": 2
+        },
+        {
+          "image": "mmfit-w12__00000025.png",
+          "raw_max_combined_score": 0.6354001760482788,
+          "maximum_same_class_iou": 0.6951989216578782,
+          "tp_at_001": 2
+        },
+        {
+          "image": "mmfit-w12__00000035.png",
+          "raw_max_combined_score": 0.6593616604804993,
+          "maximum_same_class_iou": 0.6167406546992841,
+          "tp_at_001": 2
+        },
+        {
+          "image": "mmfit-w12__00000045.png",
+          "raw_max_combined_score": 0.6120689511299133,
+          "maximum_same_class_iou": 0.6451253213904274,
+          "tp_at_001": 2
+        },
+        {
+          "image": "mmfit-w12__00000055.png",
+          "raw_max_combined_score": 0.6584028005599976,
+          "maximum_same_class_iou": 0.7527575820415248,
+          "tp_at_001": 2
+        }
+      ],
+      "model_sha256": "ef93a03532c874b56b7d3c42acb059fe018a14824b8b7e0ca0e256e3f2303c3e"
+    },
+    "nano-best": {
+      "map50": 0.0,
+      "map50_95": 0.0,
+      "per_class": {
+        "dumbbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "barbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "operating_micro": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 22,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 8,
+        "warmup": 5,
+        "ap_detect_median_ms": 21.18940000946168,
+        "ap_detect_p95_ms": 53.440350013261195,
+        "image_read_and_detect_fps": 35.320882186588214
+      },
+      "scores": [
+        {
+          "image": "dvids-deadlift-a__00000075.png",
+          "raw_max_combined_score": 0.11508829146623611,
+          "maximum_same_class_iou": 0.061291952689704075,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000212.png",
+          "raw_max_combined_score": 0.1030806452035904,
+          "maximum_same_class_iou": 0.07224881764846114,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000435.png",
+          "raw_max_combined_score": 0.11673135310411453,
+          "maximum_same_class_iou": 0.05958072712383331,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000609.png",
+          "raw_max_combined_score": 0.19562101364135742,
+          "maximum_same_class_iou": 0.05943814585920299,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000675.png",
+          "raw_max_combined_score": 0.20544639229774475,
+          "maximum_same_class_iou": 0.025690723714380293,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000005.png",
+          "raw_max_combined_score": 0.08714399486780167,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000015.png",
+          "raw_max_combined_score": 0.08088470995426178,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000025.png",
+          "raw_max_combined_score": 0.08581075817346573,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000035.png",
+          "raw_max_combined_score": 0.08048278093338013,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000045.png",
+          "raw_max_combined_score": 0.08563839644193649,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000055.png",
+          "raw_max_combined_score": 0.08241870254278183,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        }
+      ],
+      "model_sha256": "8aa1165887766baa3b0b691855aaf3c2cd51e8ac7d3a59afe29c7133b8fde436"
+    },
+    "nano-last": {
+      "map50": 0.0,
+      "map50_95": 0.0,
+      "per_class": {
+        "dumbbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "barbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "operating_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 8,
+        "warmup": 5,
+        "ap_detect_median_ms": 20.985499999369495,
+        "ap_detect_p95_ms": 85.50174999982119,
+        "image_read_and_detect_fps": 32.88083328333825
+      },
+      "scores": [
+        {
+          "image": "dvids-deadlift-a__00000075.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000212.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000435.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000609.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000675.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000005.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000015.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000025.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000035.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000045.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000055.png",
+          "raw_max_combined_score": 0.0,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        }
+      ],
+      "model_sha256": "a7a4ece3f6671f6522ed56f83826667d58086ea657f542b8abf736f5ef825801",
+      "checkpoint_sha256": "3bf94bf8b27cbfda9d50943ce1102c2d8f753adaac77c59e5085e597289d132e"
+    },
+    "tiny-best": {
+      "map50": 0.0,
+      "map50_95": 0.0,
+      "per_class": {
+        "dumbbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "barbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "operating_micro": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 22,
+        "precision": null,
+        "recall": 0.0
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 8,
+        "warmup": 5,
+        "ap_detect_median_ms": 55.143999998108484,
+        "ap_detect_p95_ms": 73.52910000190604,
+        "image_read_and_detect_fps": 15.685057729455464
+      },
+      "scores": [
+        {
+          "image": "dvids-deadlift-a__00000075.png",
+          "raw_max_combined_score": 0.35157933831214905,
+          "maximum_same_class_iou": 0.03781910012275923,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000212.png",
+          "raw_max_combined_score": 0.3523695766925812,
+          "maximum_same_class_iou": 0.03778604941730886,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000435.png",
+          "raw_max_combined_score": 0.3506847321987152,
+          "maximum_same_class_iou": 0.038024197584393175,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000609.png",
+          "raw_max_combined_score": 0.39912694692611694,
+          "maximum_same_class_iou": 0.037638603588609806,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000675.png",
+          "raw_max_combined_score": 0.4064916968345642,
+          "maximum_same_class_iou": 0.037255646718026156,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000005.png",
+          "raw_max_combined_score": 0.3430139422416687,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000015.png",
+          "raw_max_combined_score": 0.3209151327610016,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000025.png",
+          "raw_max_combined_score": 0.3379513919353485,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000035.png",
+          "raw_max_combined_score": 0.31687188148498535,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000045.png",
+          "raw_max_combined_score": 0.32999926805496216,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000055.png",
+          "raw_max_combined_score": 0.3341498076915741,
+          "maximum_same_class_iou": 0.0,
+          "tp_at_001": 0
+        }
+      ],
+      "model_sha256": "93c69074b00d79f4a6f0cc0d97b9ea0ac36293b0604f539d9ba2d1ba5f65ff50"
+    },
+    "tiny-last": {
+      "map50": 0.0,
+      "map50_95": 0.0,
+      "per_class": {
+        "dumbbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        },
+        "barbell": {
+          "ap50": 0.0,
+          "ap50_95": 0.0
+        }
+      },
+      "operating_micro": {
+        "tp": 0,
+        "fp": 19,
+        "fn": 22,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 8,
+        "warmup": 5,
+        "ap_detect_median_ms": 52.01640000450425,
+        "ap_detect_p95_ms": 77.77630000782665,
+        "image_read_and_detect_fps": 17.615921974750247
+      },
+      "scores": [
+        {
+          "image": "dvids-deadlift-a__00000075.png",
+          "raw_max_combined_score": 0.4438337981700897,
+          "maximum_same_class_iou": 0.20411694079789525,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000212.png",
+          "raw_max_combined_score": 0.45736172795295715,
+          "maximum_same_class_iou": 0.3071930364125499,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000435.png",
+          "raw_max_combined_score": 0.4551474153995514,
+          "maximum_same_class_iou": 0.23178152058408447,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000609.png",
+          "raw_max_combined_score": 0.42212003469467163,
+          "maximum_same_class_iou": 0.3139719046500883,
+          "tp_at_001": 0
+        },
+        {
+          "image": "dvids-deadlift-a__00000675.png",
+          "raw_max_combined_score": 0.39202791452407837,
+          "maximum_same_class_iou": 0.2923410277703533,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000005.png",
+          "raw_max_combined_score": 0.4227040112018585,
+          "maximum_same_class_iou": 0.2909468975880887,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000015.png",
+          "raw_max_combined_score": 0.39327797293663025,
+          "maximum_same_class_iou": 0.2556403694151035,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000025.png",
+          "raw_max_combined_score": 0.3853859305381775,
+          "maximum_same_class_iou": 0.43799362878044185,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000035.png",
+          "raw_max_combined_score": 0.38194382190704346,
+          "maximum_same_class_iou": 0.1996650849573085,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000045.png",
+          "raw_max_combined_score": 0.3493814170360565,
+          "maximum_same_class_iou": 0.351561169074088,
+          "tp_at_001": 0
+        },
+        {
+          "image": "mmfit-w12__00000055.png",
+          "raw_max_combined_score": 0.36960873007774353,
+          "maximum_same_class_iou": 0.3458503246573569,
+          "tp_at_001": 0
+        }
+      ],
+      "model_sha256": "9d19188f89bc7ed881c7f1a12e0bae9153d5664cdca6cf7de96b423d4a3dd750",
+      "checkpoint_sha256": "c84a0ec5b5d9d502713d682aafd7d1c18786ace4bca38a720f96421b8ece78df"
+    }
+  },
+  "coco_conversion": {
+    "train": {
+      "boxes_checked": 40,
+      "maximum_xyxy_error_px": 1.1368683772161603e-13,
+      "coco_sha256": "5b235dd7eab1b6306274fb5e22bd716177ec71545d7dd3d685176435c427453b"
+    },
+    "val": {
+      "boxes_checked": 22,
+      "maximum_xyxy_error_px": 1.1368683772161603e-13,
+      "coco_sha256": "fe3cea77f14363930a5485b36fbdad7c63b26d4de473dc05e008531d07b922b6"
+    }
+  }
+}

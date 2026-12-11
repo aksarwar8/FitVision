@@ -124,14 +124,15 @@ def train(args, *, pretrained_release=(PRETRAINED_URL, PRETRAINED_SHA256, "Libre
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     model = LibreYOLO(str(checkpoint.resolve()), device="cpu")
+    recipe = {"warmup_epochs": min(3, args.epochs // 5), "no_aug_epochs": min(10, args.epochs // 4)}
+    recipe.update(training_options or {})
     results = model.train(
         data=str(data_yaml), project=str(output), name="training", exist_ok=False,
         epochs=args.epochs, batch=args.batch, imgsz=args.size, lr0=args.lr, optimizer="sgd",
         workers=args.workers, seed=args.seed, device=args.device, amp=args.device == "0",
         mosaic_prob=args.mosaic, mixup_prob=args.mixup, flip_prob=0.5,
-        warmup_epochs=min(3, args.epochs // 5), no_aug_epochs=min(10, args.epochs // 4),
         patience=args.patience, eval_interval=1, save_period=args.save_period,
-        **(training_options or {}),
+        **recipe,
     )
     write_json(output / "metrics.json", results)
     with (output / "learning-curves.csv").open("x", encoding="utf-8", newline="") as stream:

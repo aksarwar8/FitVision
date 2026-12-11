@@ -1,0 +1,471 @@
+{
+  "video_sha256": "466cd1706ba3bc9b932ce8d9401b667728a4c740f74193879e167d0207cde32a",
+  "model_sha256": "ef93a03532c874b56b7d3c42acb059fe018a14824b8b7e0ca0e256e3f2303c3e",
+  "ort": {
+    "threads": {
+      "1": {
+        "warm_detect": {
+          "p50_ms": 37.9645,
+          "p95_ms": 46.916549999999994
+        },
+        "tensor_already_ready": {
+          "p50_ms": 31.3458,
+          "p95_ms": 36.32028
+        },
+        "initialization_ms": 399.753,
+        "matches_threads_1": true
+      },
+      "2": {
+        "warm_detect": {
+          "p50_ms": 42.53255,
+          "p95_ms": 57.037749999999974
+        },
+        "tensor_already_ready": {
+          "p50_ms": 32.1173,
+          "p95_ms": 41.30866499999999
+        },
+        "initialization_ms": 170.3079,
+        "matches_threads_1": true
+      },
+      "4": {
+        "warm_detect": {
+          "p50_ms": 30.1824,
+          "p95_ms": 59.12719999999997
+        },
+        "tensor_already_ready": {
+          "p50_ms": 22.5781,
+          "p95_ms": 61.38481499999995
+        },
+        "initialization_ms": 205.388,
+        "matches_threads_1": true
+      }
+    },
+    "cold_init_plus_detect": {
+      "p50_ms": 336.8891,
+      "p95_ms": 344.05237999999997
+    }
+  },
+  "pose_sampling": {
+    "direct": {
+      "frames": 70,
+      "frames_with_pose": 70,
+      "frame_loop_fps": 29.01020135441999,
+      "open_and_model_ms": 1988.1395,
+      "elapsed_with_model_ms": 4415.5381,
+      "repetitions": [
+        {
+          "exercise": "squat",
+          "repetition": 1,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 700,
+          "turnover_ms": 1000,
+          "end_ms": 1800,
+          "duration_ms": 1100,
+          "contraction_ms": 300,
+          "return_ms": 800,
+          "min_angle_deg": 86.17590199341682,
+          "max_angle_deg": 155.4898878225956,
+          "range_of_motion_deg": 69.31398582917878,
+          "secondary_min_deg": 91.83076870737884,
+          "secondary_max_deg": 171.938521145727,
+          "secondary_range_of_motion_deg": 80.10775243834817,
+          "mean_asymmetry_deg": 6.612639978672713,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 2,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 2100,
+          "turnover_ms": 2500,
+          "end_ms": 3200,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 82.87345480261581,
+          "max_angle_deg": 156.15031736609762,
+          "range_of_motion_deg": 73.27686256348181,
+          "secondary_min_deg": 89.40918448550424,
+          "secondary_max_deg": 172.01666057757612,
+          "secondary_range_of_motion_deg": 82.60747609207188,
+          "mean_asymmetry_deg": 9.42917577339206,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 3,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 3700,
+          "turnover_ms": 4100,
+          "end_ms": 4800,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 82.56458130475104,
+          "max_angle_deg": 154.0625133856747,
+          "range_of_motion_deg": 71.49793208092365,
+          "secondary_min_deg": 89.49562214244351,
+          "secondary_max_deg": 168.66780226988703,
+          "secondary_range_of_motion_deg": 79.17218012744353,
+          "mean_asymmetry_deg": 8.007268151134168,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 4,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 5300,
+          "turnover_ms": 5700,
+          "end_ms": 6400,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 86.20395133361436,
+          "max_angle_deg": 156.8841843772365,
+          "range_of_motion_deg": 70.68023304362214,
+          "secondary_min_deg": 91.51927250222255,
+          "secondary_max_deg": 172.92219446614448,
+          "secondary_range_of_motion_deg": 81.40292196392193,
+          "mean_asymmetry_deg": 9.598763382929391,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        }
+      ]
+    },
+    "stride-2": {
+      "frames": 35,
+      "frames_with_pose": 35,
+      "frame_loop_fps": 27.426262338781573,
+      "open_and_model_ms": 288.313,
+      "elapsed_with_model_ms": 1578.8187,
+      "repetitions": [
+        {
+          "exercise": "squat",
+          "repetition": 1,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 600,
+          "turnover_ms": 1000,
+          "end_ms": 1800,
+          "duration_ms": 1200,
+          "contraction_ms": 400,
+          "return_ms": 800,
+          "min_angle_deg": 91.17403307963625,
+          "max_angle_deg": 154.35866191171505,
+          "range_of_motion_deg": 63.1846288320788,
+          "secondary_min_deg": 95.74049293882294,
+          "secondary_max_deg": 171.2436796018424,
+          "secondary_range_of_motion_deg": 75.50318666301945,
+          "mean_asymmetry_deg": 7.306077486657502,
+          "asymmetry_samples": 7,
+          "valid_frames": 7,
+          "observed_frames": 7,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 2,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 2000,
+          "turnover_ms": 2400,
+          "end_ms": 3200,
+          "duration_ms": 1200,
+          "contraction_ms": 400,
+          "return_ms": 800,
+          "min_angle_deg": 87.25047845546612,
+          "max_angle_deg": 156.49341387492524,
+          "range_of_motion_deg": 69.24293541945912,
+          "secondary_min_deg": 90.43219001705604,
+          "secondary_max_deg": 173.34142960660608,
+          "secondary_range_of_motion_deg": 82.90923958955004,
+          "mean_asymmetry_deg": 8.956429576937444,
+          "asymmetry_samples": 7,
+          "valid_frames": 7,
+          "observed_frames": 7,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 3,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 3600,
+          "turnover_ms": 4000,
+          "end_ms": 5000,
+          "duration_ms": 1400,
+          "contraction_ms": 400,
+          "return_ms": 1000,
+          "min_angle_deg": 86.21461732955028,
+          "max_angle_deg": 158.2784348149551,
+          "range_of_motion_deg": 72.06381748540481,
+          "secondary_min_deg": 91.70584180792407,
+          "secondary_max_deg": 174.63351016425366,
+          "secondary_range_of_motion_deg": 82.92766835632959,
+          "mean_asymmetry_deg": 7.0543325019241205,
+          "asymmetry_samples": 8,
+          "valid_frames": 8,
+          "observed_frames": 8,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 4,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 5200,
+          "turnover_ms": 5600,
+          "end_ms": 6400,
+          "duration_ms": 1200,
+          "contraction_ms": 400,
+          "return_ms": 800,
+          "min_angle_deg": 89.1843572253924,
+          "max_angle_deg": 156.13566717300102,
+          "range_of_motion_deg": 66.95130994760862,
+          "secondary_min_deg": 93.04147430448172,
+          "secondary_max_deg": 173.91916182962376,
+          "secondary_range_of_motion_deg": 80.87768752514204,
+          "mean_asymmetry_deg": 8.689581280703196,
+          "asymmetry_samples": 7,
+          "valid_frames": 7,
+          "observed_frames": 7,
+          "measurement_coverage": 1.0
+        }
+      ]
+    },
+    "stride-3": {
+      "frames": 24,
+      "frames_with_pose": 24,
+      "frame_loop_fps": 22.870181038447253,
+      "open_and_model_ms": 321.1047,
+      "elapsed_with_model_ms": 1382.0454,
+      "repetitions": []
+    },
+    "queued-2": {
+      "frames": 70,
+      "frames_with_pose": 70,
+      "frame_loop_fps": 30.80499299648484,
+      "open_and_model_ms": 238.5998,
+      "elapsed_with_model_ms": 2527.5034,
+      "repetitions": [
+        {
+          "exercise": "squat",
+          "repetition": 1,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 700,
+          "turnover_ms": 1000,
+          "end_ms": 1800,
+          "duration_ms": 1100,
+          "contraction_ms": 300,
+          "return_ms": 800,
+          "min_angle_deg": 86.17590199341682,
+          "max_angle_deg": 155.4898878225956,
+          "range_of_motion_deg": 69.31398582917878,
+          "secondary_min_deg": 91.83076870737884,
+          "secondary_max_deg": 171.938521145727,
+          "secondary_range_of_motion_deg": 80.10775243834817,
+          "mean_asymmetry_deg": 6.612639978672713,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 2,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 2100,
+          "turnover_ms": 2500,
+          "end_ms": 3200,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 82.87345480261581,
+          "max_angle_deg": 156.15031736609762,
+          "range_of_motion_deg": 73.27686256348181,
+          "secondary_min_deg": 89.40918448550424,
+          "secondary_max_deg": 172.01666057757612,
+          "secondary_range_of_motion_deg": 82.60747609207188,
+          "mean_asymmetry_deg": 9.42917577339206,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 3,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 3700,
+          "turnover_ms": 4100,
+          "end_ms": 4800,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 82.56458130475104,
+          "max_angle_deg": 154.0625133856747,
+          "range_of_motion_deg": 71.49793208092365,
+          "secondary_min_deg": 89.49562214244351,
+          "secondary_max_deg": 168.66780226988703,
+          "secondary_range_of_motion_deg": 79.17218012744353,
+          "mean_asymmetry_deg": 8.007268151134168,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        },
+        {
+          "exercise": "squat",
+          "repetition": 4,
+          "measurement_side": "right",
+          "primary_joint": "hip",
+          "secondary_joint": "knee",
+          "start_ms": 5300,
+          "turnover_ms": 5700,
+          "end_ms": 6400,
+          "duration_ms": 1100,
+          "contraction_ms": 400,
+          "return_ms": 700,
+          "min_angle_deg": 86.20395133361436,
+          "max_angle_deg": 156.8841843772365,
+          "range_of_motion_deg": 70.68023304362214,
+          "secondary_min_deg": 91.51927250222255,
+          "secondary_max_deg": 172.92219446614448,
+          "secondary_range_of_motion_deg": 81.40292196392193,
+          "mean_asymmetry_deg": 9.598763382929391,
+          "asymmetry_samples": 12,
+          "valid_frames": 12,
+          "observed_frames": 12,
+          "measurement_coverage": 1.0
+        }
+      ]
+    }
+  },
+  "detector_intervals": {
+    "scope": "Agreement with every-frame detections. Proxy stale boxes, no ground-truth accuracy.",
+    "arms": {
+      "every-frame": {
+        "detector_calls": 32,
+        "agreement_recall_iou50": 1.0,
+        "agreement_precision_iou50": 1.0,
+        "loop_ms": 987.1608
+      },
+      "every-three": {
+        "detector_calls": 11,
+        "agreement_recall_iou50": 0.9144385026737968,
+        "agreement_precision_iou50": 0.8507462686567164,
+        "loop_ms": 372.1497
+      },
+      "adaptive": {
+        "detector_calls": 11,
+        "agreement_recall_iou50": 0.8716577540106952,
+        "agreement_precision_iou50": 0.9106145251396648,
+        "loop_ms": 327.128
+      }
+    }
+  },
+  "detector_interval_video_sha256": "3cad79136ea5dbdcca0bc39070b4c845f8a5b6eb1fc1a0b69a97de40ac0ed0db",
+  "precision": {
+    "fp32": {
+      "map50": 0.4070949989573444,
+      "map50_95": 0.1345661730836446,
+      "operating_micro": {
+        "tp": 5,
+        "fp": 29,
+        "fn": 17,
+        "precision": 0.14705882352941177,
+        "recall": 0.22727272727272727
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 2,
+        "warmup": 5,
+        "ap_detect_median_ms": 29.228599989437498,
+        "ap_detect_p95_ms": 32.34815000905655,
+        "image_read_and_detect_fps": 23.624805444982133
+      },
+      "bytes": 3663363
+    },
+    "fp16": {
+      "map50": 0.4070949989573444,
+      "map50_95": 0.1345661730836446,
+      "operating_micro": {
+        "tp": 5,
+        "fp": 29,
+        "fn": 17,
+        "precision": 0.14705882352941177,
+        "recall": 0.22727272727272727
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 2,
+        "warmup": 5,
+        "ap_detect_median_ms": 31.60329999809619,
+        "ap_detect_p95_ms": 39.172200005850755,
+        "image_read_and_detect_fps": 21.721302654230666
+      },
+      "bytes": 1921033
+    },
+    "int8-qdq-train8": {
+      "map50": 0.2057205720572057,
+      "map50_95": 0.11001100110011,
+      "operating_micro": {
+        "tp": 4,
+        "fp": 67,
+        "fn": 18,
+        "precision": 0.056338028169014086,
+        "recall": 0.18181818181818182
+      },
+      "cpu": {
+        "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "backend": "ort",
+        "onnx_runtime_threads": 2,
+        "opencv": "4.12.0",
+        "opencv_threads": 2,
+        "warmup": 5,
+        "ap_detect_median_ms": 41.5830999991158,
+        "ap_detect_p95_ms": 77.01804999669548,
+        "image_read_and_detect_fps": 20.045419275398874
+      },
+      "bytes": 1303818
+    }
+  }
+}
