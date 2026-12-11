@@ -1,0 +1,148 @@
+[
+  {
+    "asset": "trx",
+    "provenance": "https://www.dvidshub.net/video/640262/trx-bicep-curls",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106215263/DOD_106215263-1024x576-1769k.mp4",
+    "source_sha256": "02565f3ecc1dbce35833fcb3b107e2b33b79756bab3312312c76c033334ca6d8",
+    "source_id": "dvids-quantico-force-fitness",
+    "subject_id": "quantico-demo-conservative-group",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "trx-active",
+        "source_start_s": 4.4,
+        "source_end_s": 17.8,
+        "label": "bicep-curl",
+        "view": "side-oblique",
+        "crop": [
+          0.265,
+          0.015,
+          0.755,
+          0.49
+        ],
+        "unsupported": false,
+        "expected_sha256": "5537a86fac90a619ed8ee3bbe411c0873c9562c5a9bb1582735aa70f6701f120"
+      }
+    ]
+  },
+  {
+    "asset": "press",
+    "provenance": "https://www.dvidshub.net/video/636933/dumbbell-shoulder-press",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/1811/DOD_106174455/DOD_106174455-1024x576-1769k.mp4",
+    "source_sha256": "4afd14841a49ea709a1b60f763cc7c9904b9e4a91531ebbd21fb3fb76d782231",
+    "source_id": "dvids-quantico-force-fitness",
+    "subject_id": "quantico-demo-conservative-group",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "press-active",
+        "source_start_s": 2.0,
+        "source_end_s": 14.3,
+        "label": "shoulder-press",
+        "view": "front",
+        "crop": [
+          0.265,
+          0.015,
+          0.755,
+          0.49
+        ],
+        "unsupported": false,
+        "expected_sha256": "557aa279e28b01071c91cbc9d16825c983a0855eb5c2181115930506750919ea"
+      }
+    ]
+  },
+  {
+    "asset": "squat",
+    "provenance": "https://www.dvidshub.net/video/737860/7-foundational-movements-squat",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107647591/DOD_107647591-1024x576-1769k.mp4",
+    "source_sha256": "2e9984db23a23ff28246f482b73e809ca9bd85386169d71e338efd19699cb018",
+    "source_id": "dvids-quantico-force-fitness",
+    "subject_id": "quantico-demo-conservative-group",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "squat-side",
+        "source_start_s": 40.3,
+        "source_end_s": 49.7,
+        "label": "squat",
+        "view": "side",
+        "crop": null,
+        "unsupported": false,
+        "expected_sha256": "867b07f3b132b7d626fc740599b8c7f24da3d8eb2cb2f9c46b9f2533f28ea198"
+      }
+    ]
+  },
+  {
+    "asset": "ammo",
+    "provenance": "https://www.dvidshub.net/video/548272/ammo-can-squat",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/1709/DOD_104803699/DOD_104803699-1024x576-1769k.mp4",
+    "source_sha256": "0696b73fee7bf8da0a0c689ab71bfafc893099f1d8a1104ecfc96041ab7084b2",
+    "source_id": "dvids-quantico-force-fitness",
+    "subject_id": "quantico-demo-conservative-group",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "ammo-active",
+        "source_start_s": 7.1,
+        "source_end_s": 38.7,
+        "label": "squat",
+        "view": "front-oblique",
+        "crop": null,
+        "unsupported": false,
+        "expected_sha256": "1322cf5c2bf36ddf24bc51fa8a81c09c4c8147fbd97f6ad59c96a116d36222c2"
+      },
+      {
+        "id": "ammo-rest",
+        "source_start_s": 1.8,
+        "source_end_s": 6.4,
+        "label": "idle-other",
+        "view": "front-oblique",
+        "crop": null,
+        "unsupported": false,
+        "expected_sha256": "063fdc67bdd12ae9274e049c10cf0795bf701e82c879a4dfa3e92bb6def8d7cb"
+      }
+    ]
+  },
+  {
+    "asset": "push",
+    "provenance": "https://www.dvidshub.net/video/283728/push-up-demonstration",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/1303/DOD_100759035/DOD_100759035-720x406-800k.mp4",
+    "source_sha256": "6b880af97842a8f29310784d64f0920fb8865a30e93ad7f1ccf0a29fa1bbe55e",
+    "source_id": "dvids-navy-pushup",
+    "subject_id": "navy-demonstrator",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "navy-pushups",
+        "source_start_s": 49.0,
+        "source_end_s": 64.5,
+        "label": "idle-other",
+        "view": "side",
+        "crop": null,
+        "unsupported": true,
+        "expected_sha256": "1d022b69f493b42e3b30e3d039bedff04546c7980e19197f6821dcfdb92a8693"
+      }
+    ]
+  },
+  {
+    "asset": "airpush",
+    "provenance": "https://www.dvidshub.net/video/832909/become-push-up-pro",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/2203/DOD_108836667/DOD_108836667.mp4",
+    "source_sha256": "cc85c5c3e1559bcb43a52e8bcf9a258374084dd699b1a215ced6b4fdb4757179",
+    "source_id": "dvids-air-force-pushup",
+    "subject_id": "air-force-demonstrator",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "air-pushups",
+        "source_start_s": 26.2,
+        "source_end_s": 38.0,
+        "label": "idle-other",
+        "view": "side",
+        "crop": null,
+        "unsupported": true,
+        "expected_sha256": "be4a444c6d556ee05a94b4820063c4d8601635defbe909d8daa2142fe478b5b6"
+      }
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ammo-active",
+    "exercise": "squat",
+    "view": "oblique",
+    "stop_ms": 8300,
+    "phases": [
+      [
+        0,
+        900,
+        "eccentric"
+      ],
+      [
+        900,
+        3580,
+        "pause"
+      ],
+      [
+        3580,
+        4380,
+        "concentric"
+      ],
+      [
+        4380,
+        8300,
+        "rest"
+      ]
+    ]
+  },
+  {
+    "id": "squat-side",
+    "exercise": "squat",
+    "view": "side",
+    "stop_ms": 8200,
+    "phases": [
+      [
+        0,
+        2090,
+        "pause"
+      ],
+      [
+        2090,
+        2500,
+        "concentric"
+      ],
+      [
+        2500,
+        2830,
+        "rest"
+      ],
+      [
+        2830,
+        3690,
+        "eccentric"
+      ],
+      [
+        3690,
+        8200,
+        "pause"
+      ]
+    ]
+  },
+  {
+    "id": "press-active",
+    "exercise": "shoulder-press",
+    "view": "front",
+    "stop_ms": 8300,
+    "phases": [
+      [
+        1300,
+        2300,
+        "rest"
+      ],
+      [
+        2300,
+        3270,
+        "concentric"
+      ],
+      [
+        3270,
+        3650,
+        "pause"
+      ],
+      [
+        3650,
+        4520,
+        "eccentric"
+      ],
+      [
+        4520,
+        5100,
+        "rest"
+      ],
+      [
+        5100,
+        6260,
+        "concentric"
+      ],
+      [
+        6260,
+        6570,
+        "pause"
+      ],
+      [
+        6570,
+        7550,
+        "eccentric"
+      ],
+      [
+        7550,
+        8300,
+        "rest"
+      ]
+    ]
+  }
+]
