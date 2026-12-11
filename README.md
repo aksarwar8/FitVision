@@ -160,6 +160,10 @@ Full analysis FPS includes backend setup, decoding, pose, features, counting, H.
 
 The clean Windows environment passed **95 tests** with zero skips and no dependency conflicts. [Trial data](evaluation/results/phase6_application.json) · [Benchmark command and verification](WORKLOG.md#phase-6--portfolio-release-verification)
 
+## V2 · Phase 7 equipment detection
+
+The optional equipment package separates two-class YOLOX-Nano inference from the pose pipeline. The preparation tools preserve source-group splits, convert CVAT boxes, and audit duplicates and labels. A Kaggle notebook fine-tunes a pinned pretrained model and exports a CPU-ready ONNX graph once reviewed training data is available. The standalone CLI accepts a local recording or webcam. [Dataset feasibility, setup and commands](docs/EQUIPMENT.md) · [Kaggle notebook](notebooks/fitvision_equipment_kaggle.ipynb)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.

@@ -149,3 +149,17 @@ Streamlit upload and settings → workout.analyze_video → process_stream
 The app checks the upload size and container header, then bounds decoded frame count and elapsed media time. One scoped temporary directory contains the input, annotated video, and exports. The encoder is closed on success or stopped on failure. Once analysis exits, only in-memory UI data remains. Normal Streamlit media and upload cleanup applies when results are cleared or sessions close. The server is configured for loopback and disables Streamlit usage telemetry.
 
 The output encodes each annotated frame once at the decoder's reported FPS, using the common fallback if unavailable. The MP4 is silent and fits within a 960-pixel bounding box. Features, repetitions, and predictions keep the original decoder-resolved timestamps. Inference latency measures the pose call. Processing FPS includes decoding, feature extraction, counting, overlays, and writes to the encoder. The separate video-analysis duration includes video and pose setup, encoding, and finalization. Checkpoint loading and report serialization sit outside that timer. A short read compared with reported frame count produces a warning. Empty poses preserve missing measures in charts and exports.
+
+## Equipment detection
+
+```text
+Rights-cleared recordings -> frozen group plan -> sampled PNGs -> CVAT COCO
+COCO + frame manifest -> validated YOLO -> data review -> train/validation stage
+Pinned YOLOX-Nano -> LibreYOLO training -> validation-selected checkpoint -> ONNX
+OpenCVSource -> BGR frame -> YoloXDetector -> immutable Detection records -> optional preview or JSONL
+Original held-out split + frozen ONNX -> CPU metrics, confusion matrix and failure overlays
+```
+
+The separate `fitvision.equipment` entry point reuses the OpenCV source and timestamps. The detector protocol accepts one `uint8` BGR image and returns a confidence-ordered tuple of immutable records. Class IDs are 0 for dumbbell and 1 for barbell. Boxes are continuous `x1, y1, x2, y2` pixel edges in the original image, with the top-left origin. Letterboxing preserves aspect ratio and pads the bottom/right with 114. The model receives BGR NCHW float32 values in 0–255. A fixed-batch ONNX graph returns decoded `[1, anchors, 7]` rows with center/size, objectness and two conditional class scores. The adapter multiplies objectness by the top class score, clips boxes, and applies class-aware NMS. Preview draws on a copy. Confidence 0.25 and NMS IoU 0.45 are initial operating defaults.
+
+The source plan rejects a group, source identity or complete-file fingerprint crossing splits. The audit verifies frames and YOLO files against their content hashes, rejects exact pixel duplicates, and surfaces perceptual near matches for review. Every prepared image has an explicit YOLO file. The Kaggle stage contains only training and validation images and labels. Training builds its local data YAML from that stage, transfers compatible COCO parameters into the two-class head architecture, and selects the best checkpoint by validation mAP@50:95. The evaluator separately scores the exported graph and records its file hash, manifest hash, operating thresholds, timing, and errors. [Operating protocol](docs/EQUIPMENT.md)

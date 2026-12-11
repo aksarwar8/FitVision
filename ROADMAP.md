@@ -28,6 +28,10 @@ Added a local Streamlit dashboard for recorded uploads, annotated playback, inte
 
 Reproduced the evaluation inputs and results, verified the desktop CLI and local dashboard, and recorded a paired application benchmark. The portfolio materials document the observed failure cases and the scope of the pilot. [Release verification](WORKLOG.md#phase-6--portfolio-release-verification) · [Demo](docs/DEMO.md)
 
+## Phase 7 · Custom gym equipment detection
+
+Source-grouped data preparation, CVAT annotation policy, CPU YOLOX-Nano adapter, Kaggle transfer-learning recipe, and held-out evaluator are implemented. The next checkpoint requires sufficient rights-cleared, independently grouped dumbbell and barbell footage, reviewed labels and a GPU run. After validation-based threshold selection, score the exported detector on the untouched test set. [Feasibility and handoff](docs/EQUIPMENT.md)
+
 ## Future work · External validation
 
 Collect full-body clips across subjects, camera viewpoints, exercise variants, and occlusion conditions. Annotate exercise transitions and repetition boundaries with a second reviewer. Measure per-subject recognition and switching delay across sources, then evaluate how automatic routing affects repetition counts. Evaluate startup calibration and rapid return-to-rest behavior on development footage before expanding the adaptive counter.

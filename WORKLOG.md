@@ -423,3 +423,11 @@ The separately rerun held-out classifier timer recorded median/p95 latency of 0.
 ### Test and dependency checks
 
 A fresh 64-bit Python 3.11 environment installed all three Windows requirement sets and the editable package. The complete suite passed **95 tests**, with zero skips. `pip check` found no broken requirements. The unused import and variable scan passed. The Windows clone test uses the local release commit because the project has no configured remote.
+
+## Phase 7 · Equipment detection infrastructure
+
+Started from the clean V1 baseline `6e60e73` on `phase7/equipment-detection`. The Windows checkout uses CPython 3.11.9, PyTorch 2.9.1+cpu, NumPy 2.2.6, OpenCV 4.12.0 contributed build and MediaPipe 0.10.32. CUDA was unavailable on the local Intel Iris Xe laptop.
+
+Prepared source-grouped data tooling, a local CVAT protocol, a pinned YOLOX-Nano Kaggle recipe, and a standalone ONNX detection and evaluation CLI. FitFuel and xiaoshis Workspace list CC BY 4.0 and the required labels, but their original image rights, class counts and group independence were unverified. Rights-cleared gym recordings with manually reviewed boxes are the primary dataset plan. The accepted Phase 7 dataset contains zero images and zero boxes. [Dataset findings and reproduction](docs/EQUIPMENT.md)
+
+V1 passed 95 tests before the change. The checkout passed 114 tests after the Phase 7 additions, and `pip check` passed. On synthetic fixtures a CPU smoke run completed one training epoch, validation, checkpoint export and test reporting with failure images. A separate 416×416 transfer-only smoke export ran on ten decoded MM-Fit frames with OpenCV DNN and ONNX Runtime 1.23.2 on CPU. Raw output differences peaked at 0.02955 network-input pixels and 0.000039 probability. Both runtimes returned the same detection counts per frame. These checks verify runtime wiring and numerical compatibility. Real equipment model training and evaluation await an approved corpus.
