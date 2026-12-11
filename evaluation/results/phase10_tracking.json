@@ -1,0 +1,186 @@
+{
+  "reference_sha256": "f6c0ba20e813b29f73dd7c1f8ef839804844f606e86c64e99bed62d83477c99c",
+  "groups": 1,
+  "annotated_frames": 8,
+  "arms": {
+    "mediapipe": {
+      "runtime": {
+        "frames": 73,
+        "fps": 13.047129825338974,
+        "p50_ms": 78.6776,
+        "p95_ms": 90.07879999999999,
+        "peak_rss_mib": 175.27734375,
+        "rss_increase_mib": 118.7890625
+      },
+      "raw_proposals": {
+        "matched_reference_people": 19,
+        "reference_people": 24,
+        "coverage": 0.7916666666666666
+      },
+      "trackers": {
+        "greedy": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.5416666666666666,
+          "idf1": 0.7142857142857143,
+          "hota": 0.5865504043282033,
+          "identity_switches": 1,
+          "fragmentations": 1,
+          "false_positives": 2,
+          "misses": 8,
+          "median_update_ms": 0.0657,
+          "p95_update_ms": 0.12349999999999993,
+          "tracking_update_fps": 12732.188017790182
+        },
+        "sort-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.5416666666666666,
+          "idf1": 0.7142857142857143,
+          "hota": 0.5865504043282033,
+          "identity_switches": 1,
+          "fragmentations": 1,
+          "false_positives": 2,
+          "misses": 8,
+          "median_update_ms": 0.5936,
+          "p95_update_ms": 0.9562399999999994,
+          "tracking_update_fps": 1077.8105386247432
+        },
+        "bytetrack-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.5416666666666666,
+          "idf1": 0.7142857142857143,
+          "hota": 0.5865504043282033,
+          "identity_switches": 1,
+          "fragmentations": 1,
+          "false_positives": 2,
+          "misses": 8,
+          "median_update_ms": 0.5822,
+          "p95_update_ms": 0.82764,
+          "tracking_update_fps": 1272.748194615404
+        }
+      }
+    },
+    "crop-recovery": {
+      "runtime": {
+        "frames": 73,
+        "fps": 8.927014114440466,
+        "p50_ms": 96.4766,
+        "p95_ms": 187.57811999999987,
+        "peak_rss_mib": 217.1484375,
+        "rss_increase_mib": 74.01171875
+      },
+      "raw_proposals": {
+        "matched_reference_people": 22,
+        "reference_people": 24,
+        "coverage": 0.9166666666666666
+      },
+      "trackers": {
+        "greedy": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.75,
+          "idf1": 0.8444444444444444,
+          "hota": 0.6526991771996233,
+          "identity_switches": 1,
+          "fragmentations": 1,
+          "false_positives": 1,
+          "misses": 4,
+          "median_update_ms": 0.0596,
+          "p95_update_ms": 0.11417999999999992,
+          "tracking_update_fps": 14798.897178073305
+        },
+        "sort-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.7083333333333334,
+          "idf1": 0.8444444444444444,
+          "hota": 0.6392717686906146,
+          "identity_switches": 0,
+          "fragmentations": 1,
+          "false_positives": 2,
+          "misses": 5,
+          "median_update_ms": 0.3459,
+          "p95_update_ms": 0.4853799999999999,
+          "tracking_update_fps": 2703.883962634546
+        },
+        "bytetrack-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": 0.7083333333333334,
+          "idf1": 0.8444444444444444,
+          "hota": 0.6392717686906146,
+          "identity_switches": 0,
+          "fragmentations": 1,
+          "false_positives": 2,
+          "misses": 5,
+          "median_update_ms": 0.6867,
+          "p95_update_ms": 1.0027399999999986,
+          "tracking_update_fps": 1480.9555206167265
+        }
+      }
+    },
+    "hog": {
+      "runtime": {
+        "frames": 73,
+        "fps": 7.8796434333877325,
+        "p50_ms": 121.3687,
+        "p95_ms": 152.49203999999997,
+        "peak_rss_mib": 253.828125,
+        "rss_increase_mib": 97.50390625
+      },
+      "raw_proposals": {
+        "matched_reference_people": 1,
+        "reference_people": 24,
+        "coverage": 0.041666666666666664
+      },
+      "trackers": {
+        "greedy": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": -0.625,
+          "idf1": 0.04878048780487805,
+          "hota": 0.3167681083177512,
+          "identity_switches": 0,
+          "fragmentations": 0,
+          "false_positives": 16,
+          "misses": 23,
+          "median_update_ms": 0.1015,
+          "p95_update_ms": 0.14793999999999996,
+          "tracking_update_fps": 10280.386993198044
+        },
+        "sort-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": -0.625,
+          "idf1": 0.04878048780487805,
+          "hota": 0.3167681083177512,
+          "identity_switches": 0,
+          "fragmentations": 0,
+          "false_positives": 16,
+          "misses": 23,
+          "median_update_ms": 0.701,
+          "p95_update_ms": 1.33768,
+          "tracking_update_fps": 1370.7813265783232
+        },
+        "bytetrack-style": {
+          "frames": 8,
+          "processed_frames": 73,
+          "mota": -0.625,
+          "idf1": 0.04878048780487805,
+          "hota": 0.3167681083177512,
+          "identity_switches": 0,
+          "fragmentations": 0,
+          "false_positives": 16,
+          "misses": 23,
+          "median_update_ms": 0.4161,
+          "p95_update_ms": 1.298719999999999,
+          "tracking_update_fps": 1826.575421300872
+        }
+      }
+    }
+  },
+  "promotion_eligible": false,
+  "scope": "Sparse manual visible person boxes, one clip"
+}

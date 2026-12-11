@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-12-11",
+  "registry": [
+    {
+      "id": "mm-fit-rgb",
+      "status": "accepted-development",
+      "tasks": [
+        "exercise-recognition",
+        "workout-segmentation",
+        "phase-candidate",
+        "viewpoint-candidate"
+      ],
+      "source": "https://zenodo.org/records/7672767",
+      "access": "https://mmfit.github.io/",
+      "license": "CC BY 4.0 on original RGB release; verify additional modalities separately.",
+      "annotations": "Original RGB and authenticated author label archive previously retrieved; 30 FPS RGB, per-set start/end, activity and count; pose estimates rather than manual pose ground truth. No six-state phase labels.",
+      "groups": "Author EDA maps repeat sessions to the same 10 participant IDs; split by participant and recording."
+    },
+    {
+      "id": "fit3d",
+      "status": "withheld-license-or-access",
+      "tasks": [
+        "registered-3d-pose",
+        "exercise-recognition",
+        "viewpoint"
+      ],
+      "source": "https://fit3d.imar.ro/",
+      "access": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13413046/",
+      "license": "Noncommercial research agreement and access request. Cloud upload/redistribution not approved.",
+      "annotations": "Published calibrated cameras, exercise intervals and motion-capture derived fits; no verified six-state eccentric/concentric labels. No archives acquired.",
+      "groups": "Published subject-disjoint 8/2/3, all synchronized views stay within subject."
+    },
+    {
+      "id": "fitness-aqa",
+      "status": "rejected-for-this-release",
+      "tasks": [
+        "exercise-form",
+        "exercise-recognition"
+      ],
+      "source": "https://github.com/ParitoshParmar/Fitness-AQA",
+      "access": "https://zenodo.org/records/7310289",
+      "license": "Gated noncommercial agreement, third-party recordings. Dataset metadata license does not establish media rights.",
+      "annotations": "Back squat, overhead press, and barbell row form-error labels; no curl/rest or six-state phase annotations established. Access not requested.",
+      "groups": "Source account, raw upload and subject reuse need verification."
+    },
+    {
+      "id": "finegym",
+      "status": "rejected-for-this-release",
+      "tasks": [
+        "workout-segmentation",
+        "phase-candidate"
+      ],
+      "source": "https://sdolivia.github.io/FineGym/",
+      "access": "https://sdolivia.github.io/FineGym/",
+      "license": "Annotations CC BY-NC 4.0. Underlying YouTube video rights separate.",
+      "annotations": "Public action/subaction timestamp JSON for competitive gymnastics. File access varies by original YouTube upload; sub-actions do not map to Phase 10 weight-training phases.",
+      "groups": "Group by original YouTube ID and athlete if rights and IDs later permit."
+    },
+    {
+      "id": "coco2017-val-sports",
+      "status": "accepted-per-asset",
+      "tasks": [
+        "human-segmentation",
+        "human-pose",
+        "viewpoint-candidate"
+      ],
+      "source": "https://cocodataset.org/dataset/termsofuse.htm",
+      "access": "https://images.cocodataset.org/annotations/annotations_trainval2017.zip",
+      "license": "COCO annotations CC BY 4.0. Images have individual source licenses and attribution.",
+      "annotations": "Actual official instance, polygon and person keypoint archive available locally. Select only same-license Flickr photo records and exclude crowds for mask union.",
+      "groups": "Exclude V2 photo IDs and photographers; no global person IDs, independent by contributor/photo."
+    },
+    {
+      "id": "open-images-v7",
+      "status": "candidate-rights-review",
+      "tasks": [
+        "equipment"
+      ],
+      "source": "https://storage.googleapis.com/openimages/web/download_v7.html",
+      "access": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html",
+      "license": "Google annotation terms and separate original photo license/attribution. Verify each image at source.",
+      "annotations": "Available box and class tables. Phase 7 computed 109 dumbbell boxes across 19 validation/test images; barbell is image-level only. No accepted Phase 10 boxes.",
+      "groups": "Group photos by creator/event/near duplicate; group-of and depiction flags need review."
+    },
+    {
+      "id": "lvis-v1",
+      "status": "candidate-rights-review",
+      "tasks": [
+        "equipment"
+      ],
+      "source": "https://www.lvisdataset.org/dataset",
+      "access": "https://github.com/lvis-dataset/lvis-api",
+      "license": "Verify exact annotations release and individual underlying COCO image rights. API license applies to code.",
+      "annotations": "Official v1 validation annotation archive previously parsed. One barbell and four dumbbells across three images; federated labels leave unknown negatives.",
+      "groups": "Same photos as COCO. Group by image, contributor and known event across corpora."
+    },
+    {
+      "id": "posetrack",
+      "status": "withheld-license-or-access",
+      "tasks": [
+        "human-pose",
+        "multi-person-tracking"
+      ],
+      "source": "https://github.com/anDoer/PoseTrack21/blob/main/doc/how_to_download.md",
+      "access": "https://arxiv.org/abs/1710.10000",
+      "license": "Author token and alternative media endpoint require access. Unverified video redistribution rights.",
+      "annotations": "Articulated per-frame joints and track IDs; PoseTrack21 adds boxes. Maintainer documents original video endpoint outage, alternative on request. No use.",
+      "groups": "Group original video across versions. Avoid person-search task and never link tracks to names."
+    },
+    {
+      "id": "mot17",
+      "status": "withheld-license-or-access",
+      "tasks": [
+        "multi-person-tracking"
+      ],
+      "source": "https://motchallenge.net/data/MOT17/",
+      "access": "https://motchallenge.net/data/MOT17/",
+      "license": "Official archive lists original sources. Sequence-specific media rights not cleared for release reuse.",
+      "annotations": "Official images ZIP 5.5 GB and labeled training ZIP advertised. Pedestrian boxes/tracks without pose landmarks; official service closed, no test labels available locally. No media used.",
+      "groups": "DPM/FRCNN/SDP are repeated views of each original scene. Deduplicate underlying same sequence and check train/test scene relationships."
+    },
+    {
+      "id": "repcount",
+      "status": "rejected-for-this-release",
+      "tasks": [
+        "workout-segmentation",
+        "phase-candidate"
+      ],
+      "source": "https://svip-lab.github.io/dataset/RepCount_dataset",
+      "access": "https://github.com/SvipRepetitionCounting/TransRAC",
+      "license": "Third-party YouTube in Part A, school setting in Part B, redistribution/training rights unverified.",
+      "annotations": "Published per-cycle start/end, not canonical eccentric/concentric/transition/pause/rest/unknown; download links listed but no media acquired.",
+      "groups": "Group source upload, participant and capture session; do not interpret cycle midpoint as manually labeled reversal."
+    },
+    {
+      "id": "egoexo-fitness",
+      "status": "withheld-license-or-access",
+      "tasks": [
+        "exercise-recognition",
+        "workout-segmentation",
+        "viewpoint",
+        "phase-candidate"
+      ],
+      "source": "https://github.com/iSEE-Laboratory/EgoExo-Fitness",
+      "access": "https://huggingface.co/datasets/Lymann/EgoExo-Fitness",
+      "license": "Signed dataset agreement and gated access. No access request made.",
+      "annotations": "Synchronized ego/exo frames, granular exercise/action labels and time boundaries. Raw videos require author contact. Phase mapping needs review.",
+      "groups": "Group all views of same subject and performance."
+    },
+    {
+      "id": "dvids-public-domain",
+      "status": "accepted-per-asset",
+      "tasks": [
+        "exercise-recognition",
+        "workout-segmentation",
+        "equipment-candidate",
+        "multi-person-tracking-candidate",
+        "viewpoint-candidate"
+      ],
+      "source": "https://www.dvidshub.net/about/copyright",
+      "access": "https://www.dvidshub.net/video/154338/fit-duty-upper-body-strength-training",
+      "license": "Public-domain only where the individual asset notice permits. Exclude conflicting third-party copyright notices.",
+      "annotations": "Original MP4 assets examined locally. Manually marked intervals, draft equipment candidates and research tracking annotations are separate. No official equipment ground truth.",
+      "groups": "Keep episodes with the same host/production together; respect previously scored Phase 8/9 data as historical only."
+    },
+    {
+      "id": "roboflow-equipment",
+      "status": "rejected-for-this-release",
+      "tasks": [
+        "equipment"
+      ],
+      "source": "https://universe.roboflow.com/fitfuel/all-gym-equipment",
+      "access": "https://universe.roboflow.com/xiaoshis-workspace/gym-equipment-t6kck",
+      "license": "Advertised CC BY 4.0 does not verify original photographer authorization.",
+      "annotations": "Catalog classes include targets; per-source rights and augmented split provenance unavailable.",
+      "groups": "Potential mirrors and augmented exports share original images; no asset used."
+    },
+    {
+      "id": "objects365",
+      "status": "rejected-for-this-release",
+      "tasks": [
+        "equipment"
+      ],
+      "source": "https://www.objects365.org/download.html",
+      "access": "https://www.objects365.org/download.html",
+      "license": "Academic-only terms and no image redistribution; no use.",
+      "annotations": "Category vocabulary includes both targets. Terms exclude Phase 10 release packaging.",
+      "groups": "No asset-level sources reviewed."
+    },
+    {
+      "id": "sportsmot",
+      "status": "withheld-license-or-access",
+      "tasks": [
+        "multi-person-tracking"
+      ],
+      "source": "https://github.com/MCG-NJU/SportsMOT",
+      "access": "https://sportsmotdataset.github.io/",
+      "license": "Original sports broadcast/Human video rights need verification before use.",
+      "annotations": "Advertises multi-person sports boxes and tracks; no workout-phase labels. No archive used.",
+      "groups": "Group same original game and camera production, not generated clips."
+    }
+  ]
+}

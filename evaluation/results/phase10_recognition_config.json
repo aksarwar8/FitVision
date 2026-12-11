@@ -1,0 +1,44 @@
+{
+  "roles": {
+    "train": [
+      {
+        "archive": "artifacts/phase4/mmfit-windows.npz",
+        "sha256": "58ef7bc3607764e9be340d6ca48a0d65d3f49a406a3789d38de6ddd517d59a44",
+        "split": "train"
+      },
+      {
+        "archive": "artifacts/phase9/fresh/same-subject-windows.npz",
+        "sha256": "08d48a21bbfc8a3bd66f1d18643754421d1371c6399179da350ba489ba2c4aa2"
+      },
+      {
+        "archive": "artifacts/real-validation/recognition-external/windows.npz",
+        "sha256": "2a718a1ad85302eec2723d9b03f4fe50b6167b5a881b391b69115ff4d08aa938"
+      }
+    ],
+    "validation": [
+      {
+        "archive": "artifacts/phase4/mmfit-windows.npz",
+        "sha256": "58ef7bc3607764e9be340d6ca48a0d65d3f49a406a3789d38de6ddd517d59a44",
+        "split": "val"
+      }
+    ],
+    "calibration": [
+      {
+        "archive": "artifacts/phase4/mmfit-windows.npz",
+        "sha256": "58ef7bc3607764e9be340d6ca48a0d65d3f49a406a3789d38de6ddd517d59a44",
+        "split": "test"
+      }
+    ]
+  },
+  "baseline": "artifacts/phase4/models/logistic.pt",
+  "baseline_sha256": "4fe117a0feab6327b2c997ad5d19d135c314a2c9e4c15e5fa257d10034501bb6",
+  "coverage_minimum": 0.5,
+  "training": {
+    "seed": 10,
+    "width": 32,
+    "epochs": 24,
+    "patience": 7,
+    "learning_rate": 0.0025,
+    "batch": 32
+  }
+}

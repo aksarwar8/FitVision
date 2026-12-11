@@ -1,0 +1,74 @@
+{
+  "885": {
+    "annotation_id": 439117,
+    "label": "side"
+  },
+  "1000": {
+    "annotation_id": 1303041,
+    "label": "front"
+  },
+  "2153": {
+    "annotation_id": 436576,
+    "label": "unknown"
+  },
+  "2473": {
+    "annotation_id": 440079,
+    "label": "front"
+  },
+  "3553": {
+    "annotation_id": 469536,
+    "label": "unknown"
+  },
+  "18491": {
+    "annotation_id": 1247297,
+    "label": "unknown"
+  },
+  "19432": {
+    "annotation_id": 428692,
+    "label": "oblique"
+  },
+  "22479": {
+    "annotation_id": 1716695,
+    "label": "oblique"
+  },
+  "89078": {
+    "annotation_id": 425691,
+    "label": "side"
+  },
+  "94944": {
+    "annotation_id": 435114,
+    "label": "side"
+  },
+  "97278": {
+    "annotation_id": 500170,
+    "label": "front"
+  },
+  "119995": {
+    "annotation_id": 511443,
+    "label": "oblique"
+  },
+  "151480": {
+    "annotation_id": 1206310,
+    "label": "unknown"
+  },
+  "162415": {
+    "annotation_id": 447694,
+    "label": "oblique"
+  },
+  "171382": {
+    "annotation_id": 422098,
+    "label": "side"
+  },
+  "185950": {
+    "annotation_id": 421907,
+    "label": "side"
+  },
+  "192670": {
+    "annotation_id": 463431,
+    "label": "side"
+  },
+  "200421": {
+    "annotation_id": 479110,
+    "label": "unknown"
+  }
+}

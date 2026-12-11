@@ -1,0 +1,863 @@
+{
+  "photo_groups": 18,
+  "keypoint_archive_sha256": "113a836d90195ee1f884e704da6304dfaaecff1f023f49b6ca93c4aaae470268",
+  "view_labels_sha256": "50db08a9b6d37053e6329c172af9d9331498d41646f53eeecb428a367fbe9ab0",
+  "pose": {
+    "mediapipe_multi": {
+      "people": 66,
+      "matched": 18,
+      "visible": 799,
+      "emitted": 247,
+      "correct": 215,
+      "coverage": 0.3091364205256571,
+      "pck20": 0.2690863579474343,
+      "p50_ms": 39.29285,
+      "p95_ms": 61.47770999999997,
+      "rows": [
+        {
+          "image_id": 885,
+          "source": "flickr-rhythmstrip",
+          "people": 3,
+          "matched": 1,
+          "visible": 39,
+          "emitted": 16,
+          "correct": 14,
+          "latency_ms": 39.2249,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "side",
+              0.9989006519317627
+            ],
+            "phase9_2d": [
+              "side",
+              0.7356124783641775
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.8105163537916824
+            ]
+          }
+        },
+        {
+          "image_id": 1000,
+          "source": "flickr-impuls-f",
+          "people": 12,
+          "matched": 3,
+          "visible": 137,
+          "emitted": 39,
+          "correct": 27,
+          "latency_ms": 75.8252,
+          "viewpoint": {
+            "label": "front",
+            "phase8_ratio": [
+              "oblique",
+              0.7833442207933322
+            ],
+            "phase9_2d": [
+              "oblique",
+              0.644336215670477
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.9143595611815003
+            ]
+          }
+        },
+        {
+          "image_id": 2153,
+          "source": "flickr-44458147@N00",
+          "people": 4,
+          "matched": 1,
+          "visible": 37,
+          "emitted": 12,
+          "correct": 8,
+          "latency_ms": 38.5456,
+          "viewpoint": {
+            "label": "unknown",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "front",
+              0.971649124772191
+            ],
+            "phase9_3d": [
+              "front",
+              0.9997144341468811
+            ]
+          }
+        },
+        {
+          "image_id": 2473,
+          "source": "flickr-8510057@N02",
+          "people": 2,
+          "matched": 0,
+          "visible": 26,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 18.156,
+          "viewpoint": {
+            "label": "front",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "unknown",
+              0.0
+            ]
+          }
+        },
+        {
+          "image_id": 3553,
+          "source": "flickr-floffimedia",
+          "people": 1,
+          "matched": 0,
+          "visible": 2,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 17.3234,
+          "viewpoint": {
+            "label": "unknown",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "unknown",
+              0.0
+            ]
+          }
+        },
+        {
+          "image_id": 18491,
+          "source": "flickr-bernardboygenius",
+          "people": 9,
+          "matched": 1,
+          "visible": 124,
+          "emitted": 14,
+          "correct": 3,
+          "latency_ms": 38.1538,
+          "viewpoint": {
+            "label": "unknown",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "unknown",
+              0.0
+            ]
+          }
+        },
+        {
+          "image_id": 19432,
+          "source": "flickr-feverblue",
+          "people": 1,
+          "matched": 1,
+          "visible": 16,
+          "emitted": 16,
+          "correct": 16,
+          "latency_ms": 41.0673,
+          "viewpoint": {
+            "label": "oblique",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "side",
+              0.703198933257007
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.9124301275112975
+            ]
+          }
+        },
+        {
+          "image_id": 22479,
+          "source": "flickr-louistan3",
+          "people": 1,
+          "matched": 1,
+          "visible": 14,
+          "emitted": 14,
+          "correct": 14,
+          "latency_ms": 39.719,
+          "viewpoint": {
+            "label": "oblique",
+            "phase8_ratio": [
+              "oblique",
+              0.9994515776634216
+            ],
+            "phase9_2d": [
+              "oblique",
+              0.7759657953642455
+            ],
+            "phase9_3d": [
+              "front",
+              0.897791292381157
+            ]
+          }
+        },
+        {
+          "image_id": 89078,
+          "source": "flickr-topsportholidays",
+          "people": 1,
+          "matched": 1,
+          "visible": 16,
+          "emitted": 16,
+          "correct": 16,
+          "latency_ms": 40.63,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "side",
+              0.8242419602930144
+            ],
+            "phase9_2d": [
+              "side",
+              0.7959448709385384
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.9289966503950513
+            ]
+          }
+        },
+        {
+          "image_id": 94944,
+          "source": "flickr-beardyrob",
+          "people": 3,
+          "matched": 1,
+          "visible": 37,
+          "emitted": 14,
+          "correct": 14,
+          "latency_ms": 38.8556,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "oblique",
+              0.9217093720423191
+            ],
+            "phase9_2d": [
+              "oblique",
+              0.9180744286559613
+            ],
+            "phase9_3d": [
+              "front",
+              0.9991124272346497
+            ]
+          }
+        },
+        {
+          "image_id": 97278,
+          "source": "flickr-ontask",
+          "people": 1,
+          "matched": 1,
+          "visible": 16,
+          "emitted": 16,
+          "correct": 16,
+          "latency_ms": 39.5186,
+          "viewpoint": {
+            "label": "front",
+            "phase8_ratio": [
+              "oblique",
+              0.999336302280426
+            ],
+            "phase9_2d": [
+              "oblique",
+              0.7945229912376096
+            ],
+            "phase9_3d": [
+              "front",
+              0.836688699374385
+            ]
+          }
+        },
+        {
+          "image_id": 119995,
+          "source": "flickr-melodiemesiano",
+          "people": 2,
+          "matched": 1,
+          "visible": 30,
+          "emitted": 14,
+          "correct": 14,
+          "latency_ms": 38.583,
+          "viewpoint": {
+            "label": "oblique",
+            "phase8_ratio": [
+              "side",
+              0.9981842637062073
+            ],
+            "phase9_2d": [
+              "side",
+              0.9981842637062073
+            ],
+            "phase9_3d": [
+              "side",
+              0.9981842637062073
+            ]
+          }
+        },
+        {
+          "image_id": 151480,
+          "source": "flickr-sillygwailo",
+          "people": 8,
+          "matched": 0,
+          "visible": 84,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 17.4611,
+          "viewpoint": {
+            "label": "unknown",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "unknown",
+              0.0
+            ]
+          }
+        },
+        {
+          "image_id": 162415,
+          "source": "flickr-wickenden",
+          "people": 1,
+          "matched": 1,
+          "visible": 10,
+          "emitted": 10,
+          "correct": 8,
+          "latency_ms": 40.4904,
+          "viewpoint": {
+            "label": "oblique",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "front",
+              0.6088003151290832
+            ]
+          }
+        },
+        {
+          "image_id": 171382,
+          "source": "flickr-sinaasappeljuice",
+          "people": 8,
+          "matched": 1,
+          "visible": 102,
+          "emitted": 15,
+          "correct": 15,
+          "latency_ms": 39.3608,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "side",
+              0.9100859136126545
+            ],
+            "phase9_2d": [
+              "side",
+              0.7134180342814492
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.760410123718155
+            ]
+          }
+        },
+        {
+          "image_id": 185950,
+          "source": "flickr-30904483@N06",
+          "people": 1,
+          "matched": 1,
+          "visible": 15,
+          "emitted": 13,
+          "correct": 13,
+          "latency_ms": 40.3453,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "side",
+              0.9974544644355774
+            ],
+            "phase9_2d": [
+              "side",
+              0.8721815616398536
+            ],
+            "phase9_3d": [
+              "side",
+              0.7850098811827239
+            ]
+          }
+        },
+        {
+          "image_id": 192670,
+          "source": "flickr-librarygroover",
+          "people": 7,
+          "matched": 2,
+          "visible": 88,
+          "emitted": 32,
+          "correct": 31,
+          "latency_ms": 58.9458,
+          "viewpoint": {
+            "label": "side",
+            "phase8_ratio": [
+              "side",
+              0.7506633053716787
+            ],
+            "phase9_2d": [
+              "side",
+              0.748540968746074
+            ],
+            "phase9_3d": [
+              "oblique",
+              0.9283433163353221
+            ]
+          }
+        },
+        {
+          "image_id": 200421,
+          "source": "flickr-67927915@N00",
+          "people": 1,
+          "matched": 1,
+          "visible": 6,
+          "emitted": 6,
+          "correct": 6,
+          "latency_ms": 37.8792,
+          "viewpoint": {
+            "label": "unknown",
+            "phase8_ratio": [
+              "unknown",
+              0.0
+            ],
+            "phase9_2d": [
+              "unknown",
+              0.0
+            ],
+            "phase9_3d": [
+              "front",
+              0.5695202833001539
+            ]
+          }
+        }
+      ]
+    },
+    "movenet_single": {
+      "people": 66,
+      "matched": 5,
+      "visible": 799,
+      "emitted": 74,
+      "correct": 72,
+      "coverage": 0.09261576971214018,
+      "pck20": 0.09011264080100125,
+      "p50_ms": 7.78825,
+      "p95_ms": 8.871699999999999,
+      "rows": [
+        {
+          "image_id": 885,
+          "source": "flickr-rhythmstrip",
+          "people": 3,
+          "matched": 0,
+          "visible": 39,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 6.5466
+        },
+        {
+          "image_id": 1000,
+          "source": "flickr-impuls-f",
+          "people": 12,
+          "matched": 0,
+          "visible": 137,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 8.4075
+        },
+        {
+          "image_id": 2153,
+          "source": "flickr-44458147@N00",
+          "people": 4,
+          "matched": 0,
+          "visible": 37,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 6.5802
+        },
+        {
+          "image_id": 2473,
+          "source": "flickr-8510057@N02",
+          "people": 2,
+          "matched": 0,
+          "visible": 26,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 7.2979
+        },
+        {
+          "image_id": 3553,
+          "source": "flickr-floffimedia",
+          "people": 1,
+          "matched": 0,
+          "visible": 2,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 6.7417
+        },
+        {
+          "image_id": 18491,
+          "source": "flickr-bernardboygenius",
+          "people": 9,
+          "matched": 0,
+          "visible": 124,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 7.73
+        },
+        {
+          "image_id": 19432,
+          "source": "flickr-feverblue",
+          "people": 1,
+          "matched": 1,
+          "visible": 16,
+          "emitted": 16,
+          "correct": 16,
+          "latency_ms": 7.008
+        },
+        {
+          "image_id": 22479,
+          "source": "flickr-louistan3",
+          "people": 1,
+          "matched": 1,
+          "visible": 14,
+          "emitted": 14,
+          "correct": 14,
+          "latency_ms": 8.1895
+        },
+        {
+          "image_id": 89078,
+          "source": "flickr-topsportholidays",
+          "people": 1,
+          "matched": 0,
+          "visible": 16,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 7.4098
+        },
+        {
+          "image_id": 94944,
+          "source": "flickr-beardyrob",
+          "people": 3,
+          "matched": 0,
+          "visible": 37,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 8.8768
+        },
+        {
+          "image_id": 97278,
+          "source": "flickr-ontask",
+          "people": 1,
+          "matched": 1,
+          "visible": 16,
+          "emitted": 16,
+          "correct": 16,
+          "latency_ms": 7.3598
+        },
+        {
+          "image_id": 119995,
+          "source": "flickr-melodiemesiano",
+          "people": 2,
+          "matched": 1,
+          "visible": 30,
+          "emitted": 15,
+          "correct": 13,
+          "latency_ms": 7.9516
+        },
+        {
+          "image_id": 151480,
+          "source": "flickr-sillygwailo",
+          "people": 8,
+          "matched": 0,
+          "visible": 84,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 8.8708
+        },
+        {
+          "image_id": 162415,
+          "source": "flickr-wickenden",
+          "people": 1,
+          "matched": 0,
+          "visible": 10,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 8.464
+        },
+        {
+          "image_id": 171382,
+          "source": "flickr-sinaasappeljuice",
+          "people": 8,
+          "matched": 0,
+          "visible": 102,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 8.2711
+        },
+        {
+          "image_id": 185950,
+          "source": "flickr-30904483@N06",
+          "people": 1,
+          "matched": 1,
+          "visible": 15,
+          "emitted": 13,
+          "correct": 13,
+          "latency_ms": 7.9251
+        },
+        {
+          "image_id": 192670,
+          "source": "flickr-librarygroover",
+          "people": 7,
+          "matched": 0,
+          "visible": 88,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 7.203
+        },
+        {
+          "image_id": 200421,
+          "source": "flickr-67927915@N00",
+          "people": 1,
+          "matched": 0,
+          "visible": 6,
+          "emitted": 0,
+          "correct": 0,
+          "latency_ms": 7.8465
+        }
+      ]
+    }
+  },
+  "viewpoint": {
+    "labels": [
+      "front",
+      "side",
+      "oblique",
+      "unknown"
+    ],
+    "support": {
+      "front": 3,
+      "side": 6,
+      "oblique": 4,
+      "unknown": 5
+    },
+    "models": {
+      "phase8_ratio": {
+        "accuracy": 0.6111111111111112,
+        "macro_f1": 0.46314102564102566,
+        "confusion_rows_truth": [
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "accuracy_grouped_ci": {
+          "estimate": 0.6111111111111112,
+          "percentile_95": [
+            0.3888888888888889,
+            0.8333333333333334
+          ],
+          "groups": 18,
+          "draws": 1000
+        },
+        "selective_curve": [
+          {
+            "minimum_confidence": 0.0,
+            "coverage": 0.5555555555555556,
+            "accuracy": 0.6
+          },
+          {
+            "minimum_confidence": 0.4,
+            "coverage": 0.5555555555555556,
+            "accuracy": 0.6
+          },
+          {
+            "minimum_confidence": 0.6,
+            "coverage": 0.5555555555555556,
+            "accuracy": 0.6
+          },
+          {
+            "minimum_confidence": 0.8,
+            "coverage": 0.4444444444444444,
+            "accuracy": 0.625
+          }
+        ]
+      },
+      "phase9_2d": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.4366258741258741,
+        "confusion_rows_truth": [
+          [
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            4
+          ]
+        ],
+        "accuracy_grouped_ci": {
+          "estimate": 0.5555555555555556,
+          "percentile_95": [
+            0.3333333333333333,
+            0.7777777777777778
+          ],
+          "groups": 18,
+          "draws": 1000
+        },
+        "selective_curve": [
+          {
+            "minimum_confidence": 0.0,
+            "coverage": 0.6666666666666666,
+            "accuracy": 0.5
+          },
+          {
+            "minimum_confidence": 0.4,
+            "coverage": 0.6666666666666666,
+            "accuracy": 0.5
+          },
+          {
+            "minimum_confidence": 0.6,
+            "coverage": 0.6666666666666666,
+            "accuracy": 0.5
+          },
+          {
+            "minimum_confidence": 0.8,
+            "coverage": 0.2222222222222222,
+            "accuracy": 0.25
+          }
+        ]
+      },
+      "phase9_3d": {
+        "accuracy": 0.3333333333333333,
+        "macro_f1": 0.33472222222222225,
+        "confusion_rows_truth": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            4,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            3
+          ]
+        ],
+        "accuracy_grouped_ci": {
+          "estimate": 0.3333333333333333,
+          "percentile_95": [
+            0.1111111111111111,
+            0.5555555555555556
+          ],
+          "groups": 18,
+          "draws": 1000
+        },
+        "selective_curve": [
+          {
+            "minimum_confidence": 0.0,
+            "coverage": 0.7777777777777778,
+            "accuracy": 0.21428571428571427
+          },
+          {
+            "minimum_confidence": 0.4,
+            "coverage": 0.7777777777777778,
+            "accuracy": 0.21428571428571427
+          },
+          {
+            "minimum_confidence": 0.6,
+            "coverage": 0.7222222222222222,
+            "accuracy": 0.23076923076923078
+          },
+          {
+            "minimum_confidence": 0.8,
+            "coverage": 0.5555555555555556,
+            "accuracy": 0.2
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Sports stills. Pose PCK20 scores all visible reference joints, including unmatched people."
+}

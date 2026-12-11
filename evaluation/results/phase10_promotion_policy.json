@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "preregistration": "phase10-windows-and-models-v1",
+  "evidence_roles": [
+    "train",
+    "validation",
+    "calibration",
+    "test"
+  ],
+  "regression": "no production changes below gates",
+  "equipment": {
+    "min_test_groups_per_class": 3,
+    "must_improve": "paired small object AP and per-class AP at matched or higher precision",
+    "min_frozen_precision": 0.35,
+    "maximum_cpu_p95_ratio_vs_baseline": 1.25
+  },
+  "recognition": {
+    "min_test_groups_per_class": 3,
+    "primary": "macro F1 with unknown/abstention scored",
+    "minimum_pairwise_gain": 0.03,
+    "paired_forced_ci_lower_gt": 0,
+    "min_coverage": 0.7,
+    "maximum_p95_ms_per_window": 15,
+    "unsupported_acceptance_upper_bound": 0.2
+  },
+  "phase": {
+    "min_test_groups_per_class": 3,
+    "primary": "macro F1 across six labels",
+    "min_matched_boundary_recall": 0.6,
+    "max_causal_boundary_mae_ms": 250,
+    "minimum_improvement": 0.03
+  },
+  "viewpoint": {
+    "min_test_groups_per_class": 3,
+    "min_at_registered_coverage": 0.7,
+    "min_selective_accuracy": 0.85,
+    "minimum_improvement": 0.03,
+    "include_unknown": true
+  },
+  "tracking": {
+    "min_test_groups": 3,
+    "primary": "HOTA and IDF1 increase with MOTA noninferiority",
+    "max_mota_drop": 0.01,
+    "no_additional_identity_switches": true,
+    "max_cpu_p95_ratio": 1.25
+  },
+  "segmentation": {
+    "min_test_groups": 12,
+    "primary": "paired mean image IoU improvement at fixed threshold",
+    "min_mean_iou_gain": 0.03,
+    "paired_ci_lower_gt": 0,
+    "max_boundary_f1_drop": 0.01,
+    "max_cpu_p95_ratio": 2
+  }
+}

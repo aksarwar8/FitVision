@@ -1,0 +1,90 @@
+[
+  {
+    "asset": "band",
+    "provenance": "https://www.dvidshub.net/video/154369",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/0810/DOD_100484157/DOD_100484157.mp4",
+    "source_sha256": "5e5e0ca31c66679b4eaf596bbde5ce7f676638ebd8874036e5c95f6bef5af1ad",
+    "source_id": "fit-for-duty-resistance",
+    "subject_id": "fit-for-duty-resistance-participants",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "outdoor-curl",
+        "source_start_s": 995,
+        "source_end_s": 1004,
+        "crop": [
+          0.35,
+          0.22,
+          0.65,
+          0.94
+        ],
+        "label": "bicep-curl",
+        "view": "side-oblique",
+        "subtype": "active",
+        "expected_sha256": "2b096e347759d9625e38afdb161c39d341dfef00d79fe2415d7babf74b774d2a"
+      }
+    ]
+  },
+  {
+    "asset": "squat",
+    "provenance": "https://www.dvidshub.net/video/864563",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/2211/DOD_109326539/DOD_109326539.mp4",
+    "source_sha256": "ad9c6fe0990923b1688503f0cd1ad150ee69127f19b700ba2049fe259eba3cf3",
+    "source_id": "keesler-bost",
+    "subject_id": "keesler-bost-participants",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "gym-squat",
+        "source_start_s": 190.5,
+        "source_end_s": 202.9,
+        "crop": [
+          0.26,
+          0.13,
+          0.52,
+          0.96
+        ],
+        "label": "squat",
+        "view": "side-oblique",
+        "subtype": "active",
+        "expected_sha256": "2416f8a90857eaae890c721c18d57538e37b810757a6766c5993c335e77e85ac"
+      },
+      {
+        "id": "gym-rest",
+        "source_start_s": 168.0,
+        "source_end_s": 173.3,
+        "crop": [
+          0.26,
+          0.13,
+          0.53,
+          0.96
+        ],
+        "label": "idle-other",
+        "view": "oblique",
+        "subtype": "rest",
+        "expected_sha256": "4170dcfb65fd8c66873528cee42635001939e4bbbecdeb04e1e092acb57f9f73"
+      }
+    ]
+  },
+  {
+    "asset": "push",
+    "provenance": "https://www.dvidshub.net/video/859790",
+    "download": "https://d34w7g4gy10iej.cloudfront.net/video/2210/DOD_109254909/DOD_109254909.mp4",
+    "source_sha256": "463bc4e24c55f8cecafbf95a33770404edfaab4c1c7e3a629dac5fb4ad0244ee",
+    "source_id": "fort-meade-acft",
+    "subject_id": "fort-meade-acft-participants",
+    "license": "U.S. government public domain per DVIDS asset notice",
+    "clips": [
+      {
+        "id": "outdoor-push",
+        "source_start_s": 30.7,
+        "source_end_s": 37.6,
+        "crop": null,
+        "label": "idle-other",
+        "view": "oblique",
+        "subtype": "unsupported",
+        "expected_sha256": "894ea0324e87e4da0f1a48b4180233b7696d92765bfb595e0a009cbfaa0d7f04"
+      }
+    ]
+  }
+]
