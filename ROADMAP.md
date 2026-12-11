@@ -43,3 +43,7 @@ Collect full-body clips across subjects, camera viewpoints, exercise variants, a
 ## Phase 8 · Movement coaching pilot
 
 Implemented opt-in movement assessment, phase and exercise timelines, anonymous multi-person reports, an optional MoveNet backend, and estimated body-relative 3D. The measured next steps are independently reviewed viewpoint, form, phase, and multi-person footage, with camera variation, visible transitions and occlusion. Collect independent equipment groups before the staged GPU experiments. [Methods, evidence and open work](docs/PHASE8.md)
+
+## Phase 9 · Accuracy and generalization
+
+Benchmarked paired pose, recognition, decoding, viewpoint, equipment and anonymous tracking alternatives. The next evaluation milestone is a multi-production external cohort with complete exercise coverage, independently marked phase boundaries, calibrated or clearly labeled views, and dense identity references through occlusion. Equipment retraining awaits the reviewed CVAT expansion. [Results and promotion criteria](docs/PHASE9.md)

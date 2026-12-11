@@ -172,6 +172,10 @@ The local dashboard can show a pretrained human foreground mask and report repet
 
 The optional movement panel shows exercise intervals, phase and viewpoint estimates, repetition score components, confidence-gated observations, and body-relative 3D trajectories. Anonymous person tracks have independent movement reports. The Windows benchmark found that MoveNet was faster but returned fewer usable measurements and higher repetition count error. Viewpoint, phase and automatic segmentation also showed substantial limitations on independent footage. The default MediaPipe and manual fixed-count workflow remains available. [Phase 8 results and setup](docs/PHASE8.md) · [Dashboard demo](docs/DEMO.md)
 
+## Phase 9 · Accuracy and robustness research
+
+The Phase 9 study compares pose filters and cropping, exercise-recognition ablations, temporal decoding, viewpoint estimation, equipment tiling, and person recovery. It includes fresh independent recognition footage, paired synthetic corruption curves, failure reports, and explicit promotion criteria. The current app retains its existing defaults. [Phase 9 evaluation and reproduction](docs/PHASE9.md)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.
