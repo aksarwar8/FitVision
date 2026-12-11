@@ -1,0 +1,115 @@
+{
+  "map50": 0.0,
+  "map50_95": 0.0,
+  "per_class": {
+    "dumbbell": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    },
+    "barbell": {
+      "ap50": 0.0,
+      "ap50_95": 0.0
+    }
+  },
+  "ap_by_size": {
+    "small": {
+      "ap50": null,
+      "ap50_95": null,
+      "per_class_ap50_95": {
+        "dumbbell": null,
+        "barbell": null
+      }
+    },
+    "medium": {
+      "ap50": 0.0,
+      "ap50_95": 0.0,
+      "per_class_ap50_95": {
+        "dumbbell": 0.0,
+        "barbell": 0.0
+      }
+    },
+    "large": {
+      "ap50": 0.0,
+      "ap50_95": 0.0,
+      "per_class_ap50_95": {
+        "dumbbell": null,
+        "barbell": 0.0
+      }
+    }
+  },
+  "images": 11,
+  "boxes": 22,
+  "operating_micro": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 22,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "operating_per_class": {
+    "dumbbell": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 12,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "barbell": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 10,
+      "precision": null,
+      "recall": 0.0
+    }
+  },
+  "confusion": {
+    "labels": [
+      "dumbbell",
+      "barbell",
+      "background"
+    ],
+    "rows": "ground truth",
+    "columns": "prediction",
+    "matrix": [
+      [
+        0,
+        0,
+        12
+      ],
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ]
+  },
+  "thresholds": {
+    "confidence": 0.15,
+    "nms_iou": 0.45,
+    "ap_score_floor": 0.001,
+    "match_iou": 0.5,
+    "coco_max_detections": 100
+  },
+  "cpu": {
+    "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "backend": "ort",
+    "onnx_runtime_threads": 2,
+    "opencv": "4.12.0",
+    "opencv_threads": 8,
+    "warmup": 5,
+    "ap_detect_median_ms": 14.688199997181073,
+    "ap_detect_p95_ms": 19.14954999665497,
+    "image_read_and_detect_fps": 48.66789339247809
+  },
+  "manifest_sha256": "a69dc484bbf50949e4c22b0c45d9b539e08e4a67a058d927fd7eb3974d84d397",
+  "model_sha256": "8aa1165887766baa3b0b691855aaf3c2cd51e8ac7d3a59afe29c7133b8fde436",
+  "input_size": 320,
+  "split": "val",
+  "failure_images": 11
+}

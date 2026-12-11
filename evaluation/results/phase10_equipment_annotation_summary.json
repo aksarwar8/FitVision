@@ -1,0 +1,127 @@
+{
+  "candidate_counts": {
+    "train": 160,
+    "val": 2,
+    "test": 3
+  },
+  "source_group_packets": [
+    {
+      "split": "test",
+      "group": "infantry-brigade-2026",
+      "candidates": 2,
+      "unreviewed_draft_boxes": 0
+    },
+    {
+      "split": "test",
+      "group": "paratroopers-crossfit",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 0
+    },
+    {
+      "split": "train",
+      "group": "camp-lejeune-2023",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 2
+    },
+    {
+      "split": "train",
+      "group": "colossus-fitness",
+      "candidates": 33,
+      "unreviewed_draft_boxes": 83
+    },
+    {
+      "split": "train",
+      "group": "fitnessscape",
+      "candidates": 22,
+      "unreviewed_draft_boxes": 43
+    },
+    {
+      "split": "train",
+      "group": "hohenfels-2023",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 4
+    },
+    {
+      "split": "train",
+      "group": "incirlik-training",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 3
+    },
+    {
+      "split": "train",
+      "group": "joint-base-balad",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 3
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w00",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 23
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w02",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 30
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w13",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 30
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w16",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 20
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w17",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 30
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w18",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 15
+    },
+    {
+      "split": "train",
+      "group": "mmfit-w19",
+      "candidates": 14,
+      "unreviewed_draft_boxes": 34
+    },
+    {
+      "split": "train",
+      "group": "sembach-aamdc-2025",
+      "candidates": 2,
+      "unreviewed_draft_boxes": 7
+    },
+    {
+      "split": "train",
+      "group": "watch-me-lift",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 1
+    },
+    {
+      "split": "val",
+      "group": "abn-corps-2025",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 0
+    },
+    {
+      "split": "val",
+      "group": "pittsburgh-ars",
+      "candidates": 1,
+      "unreviewed_draft_boxes": 0
+    }
+  ],
+  "accepted_images": 0,
+  "accepted_boxes": 0,
+  "mining_or_draft_model_sha256": "ef93a03532c874b56b7d3c42acb059fe018a14824b8b7e0ca0e256e3f2303c3e",
+  "asset_set": "Historical training candidates plus source-distinct DVIDS photos. Roles provisional until review."
+}

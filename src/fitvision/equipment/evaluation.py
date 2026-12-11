@@ -32,7 +32,7 @@ def match_errors(labels: tuple, predictions: tuple[Detection, ...], iou: float):
             sorted(set(range(len(predictions))) - used_pred))
 
 
-def coco_ap(images: list, annotations: list, predictions: list) -> dict:
+def coco_ap(images: list, annotations: list, predictions: list, *, object_sizes: bool = False) -> dict:
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
 
@@ -57,10 +57,20 @@ def coco_ap(images: list, annotations: list, predictions: list) -> dict:
         present = values[values >= 0]
         return float(present.mean()) if present.size else None
 
-    return {"map50": average(precision[0]), "map50_95": average(precision),
+    result = {"map50": average(precision[0]), "map50_95": average(precision),
             "per_class": {label: {"ap50": average(precision[0, :, i]),
                                   "ap50_95": average(precision[:, :, i])}
                           for i, label in enumerate(CLASSES)}}
+    if object_sizes:
+        result["ap_by_size"] = {
+            area: {"ap50": average(evaluator.eval["precision"][0, :, :, index, -1]),
+                   "ap50_95": average(evaluator.eval["precision"][:, :, :, index, -1]),
+                   "per_class_ap50_95": {
+                       label: average(evaluator.eval["precision"][:, :, i, index, -1])
+                       for i, label in enumerate(CLASSES)}}
+            for index, area in enumerate(evaluator.params.areaRngLbl) if index
+        }
+    return result
 
 
 def _failure_image(sample: Sample, predictions: tuple[Detection, ...], missed: set[int],
@@ -77,7 +87,8 @@ def _failure_image(sample: Sample, predictions: tuple[Detection, ...], missed: s
 
 def evaluate(root: Path, model: Path, output: Path, *, size: int, confidence: float,
              nms: float, score_floor: float = 0.001, warmup: int = 5,
-             previews: int = 50, split: str = "test", backend: str = "opencv", threads: int = 1) -> dict:
+             previews: int = 50, split: str = "test", backend: str = "opencv", threads: int = 1,
+             object_sizes: bool = False) -> dict:
     if not 0 <= score_floor <= confidence <= 1 or warmup < 0 or previews < 0:
         raise ValueError("Invalid evaluation thresholds or counts.")
     rows = dataset_rows(root)
@@ -161,7 +172,7 @@ def evaluate(root: Path, model: Path, output: Path, *, size: int, confidence: fl
     for path in paths:
         detector.detect(read_image(path))
     elapsed = perf_counter() - start
-    ap = coco_ap(images, annotations, predictions)
+    ap = coco_ap(images, annotations, predictions, object_sizes=object_sizes)
 
     def operating_metrics(tp, fp, fn):
         return {"tp": int(tp), "fp": int(fp), "fn": int(fn),

@@ -1,0 +1,16 @@
+{
+  "arm": "nano-historical-cpu",
+  "preregistered_config_sha256": "e853c65a04a9b2886db7d19a308e9f7ed863bb55c0391e76e7ac1be49261f26d",
+  "dataset_sha256": "a69dc484bbf50949e4c22b0c45d9b539e08e4a67a058d927fd7eb3974d84d397",
+  "export_sha256": "8aa1165887766baa3b0b691855aaf3c2cd51e8ac7d3a59afe29c7133b8fde436",
+  "validation_metrics_sha256": "65cd899e7fbd9c0ef87ecac0155d75e716ee70c5a52b1949855042095579da58",
+  "validation_ap": 0.0,
+  "parity": {
+    "validation_images": 10,
+    "maximum_pixel_error": 0.13134765625,
+    "maximum_score_error": 4.70280647277832e-05,
+    "passed": false
+  },
+  "sampling": null,
+  "scope": "historical development only"
+}

@@ -115,6 +115,8 @@ def convert(frames: Path, annotations: Path, output: Path, mapping_path: Path | 
             image = names[name]
             if (w, h) != (image["width"], image["height"]):
                 raise ValueError(f"COCO dimensions differ from decoded pixels: {name}")
+            if "review_negative" in source and source["review_negative"] != (not lines[image["id"]]):
+                raise ValueError(f"CVAT boxes disagree with reviewed negative status: {name}")
             prepared.append((source, path, sorted(lines[image["id"]])))
     output.mkdir(parents=True, exist_ok=False)
     for split in SPLITS:

@@ -5,7 +5,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from evaluation.phase9_people import collect
 from evaluation.tracking import score
 from fitvision.equipment.sources import file_digest, read_json, write_json
 from fitvision.tracking import TrackConfig, assign
@@ -24,6 +23,8 @@ def reference_coverage(frames):
 
 
 def main():
+    from evaluation.phase9_people import collect
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("reference", type=Path)
     parser.add_argument("output", type=Path)

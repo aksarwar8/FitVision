@@ -30,7 +30,8 @@ def reference_box(annotation):
 
 def count_points(reference, pose, width, height, threshold=.20):
     tolerance = threshold * np.sqrt(reference["bbox"][2] * reference["bbox"][3])
-    available = {p.index: p for p in visible_points_dict(pose, width, height)}
+    available = {p.index: p for p in pose.landmarks
+                 if point_confidence(p) >= .25 and 0 <= p.x <= 1 and 0 <= p.y <= 1}
     n = emitted = correct = 0
     for i, (x, y, visibility) in zip(COCO_TO_BLAZE, np.reshape(reference["keypoints"], (17, 3)), strict=True):
         if visibility != 2:
@@ -41,10 +42,6 @@ def count_points(reference, pose, width, height, threshold=.20):
             emitted += 1
             correct += np.hypot(p.x * width - x, p.y * height - y) <= tolerance
     return n, int(emitted), int(correct)
-
-
-def visible_points_dict(pose, width, height):
-    return (p for p in pose.landmarks if point_confidence(p) >= .25 and 0 <= p.x <= 1 and 0 <= p.y <= 1)
 
 
 def collect(estimator, multi, images, refs, manifest, manual):

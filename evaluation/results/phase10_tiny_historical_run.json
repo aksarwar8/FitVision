@@ -1,0 +1,16 @@
+{
+  "arm": "tiny-historical-cpu",
+  "preregistered_config_sha256": "c655623bd4cd61a1b0100ad7b0097c1eac846f662ea582c18318241f54b87205",
+  "dataset_sha256": "a69dc484bbf50949e4c22b0c45d9b539e08e4a67a058d927fd7eb3974d84d397",
+  "export_sha256": "93c69074b00d79f4a6f0cc0d97b9ea0ac36293b0604f539d9ba2d1ba5f65ff50",
+  "validation_metrics_sha256": "4047a64df94ca3f0c5bf666322a85e9226bee09259ef1e6a77360cda1c8109b6",
+  "validation_ap": 0.0,
+  "parity": {
+    "validation_images": 10,
+    "maximum_pixel_error": 0.000946044921875,
+    "maximum_score_error": 1.6093254089355469e-06,
+    "passed": true
+  },
+  "sampling": null,
+  "scope": "historical development only"
+}

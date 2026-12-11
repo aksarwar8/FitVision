@@ -1,0 +1,22 @@
+﻿[
+    {
+        "file":  "features.csv",
+        "sha256":  "fe8b2c237c8c505417938da07d1615e5485191afa502243da28d269cdb006327",
+        "matches_v1":  true
+    },
+    {
+        "file":  "landmarks.csv",
+        "sha256":  "5caf61660ccdd3f48a704981f4ad64fbdba6cf0378f5f554ca3e710e4cd431d3",
+        "matches_v1":  true
+    },
+    {
+        "file":  "reps.csv",
+        "sha256":  "14c6150e4239b5e1d332c5db9a6b4d20c4d19d3ec0a24b7e21626ecefe06c451",
+        "matches_v1":  true
+    },
+    {
+        "file":  "summary.json",
+        "sha256":  "93e908051087dee96843efbd06ab83e1ff222af09e89b46c152ce25e51bd96ae",
+        "matches_v1":  true
+    }
+]

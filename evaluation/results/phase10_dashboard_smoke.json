@@ -1,0 +1,20 @@
+{
+  "checks": "real upload, dashboard rendering, report download control, anonymous target selection",
+  "video_sha256": "3cad79136ea5dbdcca0bc39070b4c845f8a5b6eb1fc1a0b69a97de40ac0ed0db",
+  "reps": 0,
+  "world_frames": 73,
+  "tracks": 7,
+  "target_world_frames": 69,
+  "timing": {
+    "phase8_total": {
+      "p50_ms": 55.9354,
+      "p95_ms": 62.4704,
+      "frames": 73
+    },
+    "multi_person": {
+      "p50_ms": 54.8109,
+      "p95_ms": 61.11774,
+      "frames": 73
+    }
+  }
+}

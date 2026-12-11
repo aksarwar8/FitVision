@@ -57,7 +57,8 @@ def stage_training(root: Path, stats: Path, review: Path, output: Path) -> None:
     shutil.copyfile(review, output / "review.json")
 
 
-def train(args) -> None:
+def train(args, *, pretrained_release=(PRETRAINED_URL, PRETRAINED_SHA256, "LibreYOLOXn.pt"),
+          training_root=None, training_options=None) -> None:
     import torch
     import torchvision
     from libreyolo import LibreYOLO
@@ -78,25 +79,26 @@ def train(args) -> None:
     counts = {}
     for split in ("train", "val"):
         counts[split] = sum(1 for _ in samples(root, rows, split))
-    if args.batch > counts["train"]:
+    if args.batch > counts["train"] and training_root is None:
         raise ValueError("Batch size exceeds the training image count.")
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
+    url, digest, checkpoint_name = pretrained_release
     checkpoint = args.pretrained
     if checkpoint is None:
-        checkpoint = output / "LibreYOLOXn.pt"
-        with urllib.request.urlopen(PRETRAINED_URL, timeout=60) as response:
+        checkpoint = output / checkpoint_name
+        with urllib.request.urlopen(url, timeout=60) as response:
             contents = response.read()
-        if hashlib.sha256(contents).hexdigest() != PRETRAINED_SHA256:
+        if hashlib.sha256(contents).hexdigest() != digest:
             raise ValueError("Downloaded pretrained checkpoint failed SHA-256 verification.")
         checkpoint.write_bytes(contents)
-    if file_digest(checkpoint) != PRETRAINED_SHA256:
+    if file_digest(checkpoint) != digest:
         raise ValueError("Pretrained checkpoint differs from the pinned Apache-2.0 release.")
 
     # JSON is valid YAML. Generate paths on the current machine and expose only train/val.
     data_yaml = output / "data.yaml"
-    write_json(data_yaml, {"path": root.as_posix(), "train": "images/train",
+    write_json(data_yaml, {"path": (training_root or root).resolve().as_posix(), "train": "images/train",
                            "val": "images/val", "nc": len(CLASSES), "names": CLASSES})
     for name in ("stats.json", "review.json"):
         shutil.copyfile(root / name, output / name)
@@ -107,11 +109,12 @@ def train(args) -> None:
         )
     }
     write_json(output / "run.json", {
-        **settings, "pretrained_url": PRETRAINED_URL, "pretrained_sha256": PRETRAINED_SHA256,
+        **settings, "pretrained_url": url, "pretrained_sha256": digest,
         "python": sys.version, "libreyolo": version("libreyolo"), "torch": str(torch.__version__),
         "torchvision": str(torchvision.__version__), "numpy": np.__version__, "opencv": cv2.__version__,
         "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0) if args.device == "0" else None,
         "amp": args.device == "0", "optimizer": "sgd", "flip_prob": 0.5,
+        **(training_options or {}),
     })
 
     # Seed the newly initialized two-class head before LibreYOLO rebuilds the model.
@@ -128,6 +131,7 @@ def train(args) -> None:
         mosaic_prob=args.mosaic, mixup_prob=args.mixup, flip_prob=0.5,
         warmup_epochs=min(3, args.epochs // 5), no_aug_epochs=min(10, args.epochs // 4),
         patience=args.patience, eval_interval=1, save_period=args.save_period,
+        **(training_options or {}),
     )
     write_json(output / "metrics.json", results)
     with (output / "learning-curves.csv").open("x", encoding="utf-8", newline="") as stream:

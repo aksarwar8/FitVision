@@ -1,0 +1,146 @@
+{
+  "historical_clips": 3,
+  "historical_groups": 1,
+  "vocabulary": [
+    "eccentric",
+    "concentric",
+    "transition",
+    "pause",
+    "rest",
+    "unknown"
+  ],
+  "readiness_by_role": {
+    "diagnostic": {
+      "eccentric": {
+        "groups": 1,
+        "reviewed_ms": 3610
+      },
+      "concentric": {
+        "groups": 1,
+        "reviewed_ms": 3340
+      },
+      "transition": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "pause": {
+        "groups": 1,
+        "reviewed_ms": 9970
+      },
+      "rest": {
+        "groups": 1,
+        "reviewed_ms": 6580
+      },
+      "unknown": {
+        "groups": 0,
+        "reviewed_ms": 0
+      }
+    },
+    "train": {
+      "eccentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "concentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "transition": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "pause": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "rest": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "unknown": {
+        "groups": 0,
+        "reviewed_ms": 0
+      }
+    },
+    "validation": {
+      "eccentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "concentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "transition": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "pause": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "rest": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "unknown": {
+        "groups": 0,
+        "reviewed_ms": 0
+      }
+    },
+    "calibration": {
+      "eccentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "concentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "transition": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "pause": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "rest": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "unknown": {
+        "groups": 0,
+        "reviewed_ms": 0
+      }
+    },
+    "test": {
+      "eccentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "concentric": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "transition": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "pause": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "rest": {
+        "groups": 0,
+        "reviewed_ms": 0
+      },
+      "unknown": {
+        "groups": 0,
+        "reviewed_ms": 0
+      }
+    }
+  },
+  "ready_to_train_and_compare": false,
+  "scope": "Existing scored clips are retained as historical diagnostics."
+}

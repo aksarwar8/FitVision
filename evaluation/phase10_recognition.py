@@ -129,6 +129,7 @@ def summarized(data, probability, confidence, threshold, support):
 
 def evaluate(args):
     config=read_json(args.config)
+    check_artifacts({config["baseline"]:config["baseline_sha256"]})
     training_report=read_json(args.run/"training.json")
     dataset={"development_sha256":canonical_digest(config["roles"]),"fresh_manifest_sha256":file_digest(args.test_manifest)}
     frozen=verify_lock(args.run/"frozen.json",dataset,args.policy)
