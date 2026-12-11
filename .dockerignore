@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!requirements-api.txt
+!requirements-app-windows.txt
+!src
+!src/**
+!streamlit_app.py
+!phase8_dashboard.py
+!api_dashboard.py
+**/__pycache__/
+**/*.pyc

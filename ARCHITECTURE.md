@@ -206,3 +206,22 @@ The recognition study fits scaling and classifiers on fixed grouped train window
 `fitvision.dataset_training` validates reviewed records, source and subject disjointness, and asset hashes. Training fits normalization, model parameters and class weights on train data. Validation selects a model and calibration chooses its confidence policy. The evaluator verifies the model, policy, dataset and calibration digests before accessing test features. Recognition uses the existing timestamped pose window contract, with logistic, boosted tree, recurrent, causal convolutional, attention and skeletal graph arms.
 
 Equipment annotation packets retain frozen provenance and isolate model-assisted draft rectangles to training. Reviewed CVAT exports pass through the existing COCO-to-YOLO conversion and duplicate audit. The optional Kaggle matrix builds training-only resamples, exports fixed-size ONNX and checks raw PyTorch/ONNX consistency. Independent calibration and test stay on the local machine. COCO evaluation can report per-class and per-size AP on request. These research commands are separate from the app's default inference path. [Training and validation results](docs/PHASE10.md)
+
+## Phase 11 service and deployment
+
+```mermaid
+flowchart LR
+    UI[Streamlit] -->|standalone| Core[Shared workout analyzer]
+    UI -->|API mode| API[FastAPI video and job endpoints]
+    API --> Queue[Bounded local queue]
+    API --> Registry[SHA-verified model registry]
+    Queue --> Worker[Isolated per-video subprocess]
+    Worker --> Core
+    Worker --> Artifacts[TTL-managed reports and MP4]
+    API --> Artifacts
+    API --> Metrics[Prometheus metrics]
+    Queue --> Metrics
+    Metrics --> Grafana[Local Grafana dashboard]
+```
+
+The API streams video to server-generated paths and sets byte, pixel, frame and wall-clock limits. A supervisor runs at most the configured number of subprocesses. It owns queue state, cancellation, failure classification and download leases. The worker calls the existing pose, feature, counter, overlay and export path with optional service limits and timing. MediaPipe state is per video. Stable registry entries require signed-off evaluation gates and a matching checkpoint digest. The default model and standalone processing path are preserved. [Service contract](docs/PHASE11_API.md) · [Benchmarks and failure handling](docs/PHASE11.md)

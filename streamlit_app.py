@@ -209,6 +209,12 @@ def main() -> None:
                        initial_sidebar_state="expanded")
     st.title("FitVision", anchor=False)
     st.markdown("Review workout videos with pose overlays, repetition counts, and joint trajectories.")
+    backend = os.getenv("FITVISION_API_URL")
+    if backend and st.sidebar.toggle("API-backed processing", value=True):
+        from api_dashboard import render_backend
+
+        render_backend(backend, EXERCISES, COUNTERS, VIDEO_EXTENSIONS, MAX_UPLOAD_MB)
+        return
     pose_model = Path(os.getenv("FITVISION_POSE_MODEL", ROOT / "models/pose_landmarker_lite.task"))
     recognition_model = Path(os.getenv("FITVISION_RECOGNITION_MODEL", ROOT / "artifacts/phase4/models/logistic.pt"))
     equipment_model = Path(os.getenv("FITVISION_EQUIPMENT_MODEL", ROOT / "models/equipment.onnx"))

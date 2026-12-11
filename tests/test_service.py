@@ -1,6 +1,5 @@
 """API integration tests with real ASGI streaming and isolated job scheduling."""
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 from threading import Event
 from time import monotonic, sleep
 import json

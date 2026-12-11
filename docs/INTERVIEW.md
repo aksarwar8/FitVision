@@ -46,3 +46,7 @@ The later release tested the same design with real training data. The pilot reac
 ## Phase 10 research discussion
 
 The most useful result was the disagreement between internal validation and external testing. LightGBM won on validation, while GRU led descriptively on three new productions but accepted seven of ten unsupported windows. The independent cohort had no shoulder press, and the grouped intervals emphasize how uncertain a three-production sample remains. Explain which inference failures come from keypoint misses, open-set confusion, or incomplete class support. Discuss how the tested model and calibration hashes were locked before access to test features. The detector check similarly distinguished training completion, ONNX parity and useful detection. [Phase 10 evidence](PHASE10.md)
+
+## Phase 11 engineering discussion
+
+Explain why independent worker processes enable cancellation and timeout isolation and how their cold-start costs show up in the benchmark. Distinguish frame-loop throughput from HTTP upload, queue, processing and download latency. For the detector, explain how the four-frame memorization probe, identical validation settings, original COCO round-trip and controlled warm-up change separated training behavior from label and decoder faults. [Phase 11 evidence](PHASE11.md)

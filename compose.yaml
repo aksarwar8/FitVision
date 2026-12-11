@@ -1,0 +1,71 @@
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FITVISION_API_WORKERS: ${FITVISION_API_WORKERS:-1}
+      FITVISION_API_WAITING: ${FITVISION_API_WAITING:-3}
+      FITVISION_API_TOKEN: ${FITVISION_API_TOKEN:-}
+    volumes:
+      - ./models:/models:ro
+      - fitvision-jobs:/var/lib/fitvision
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    mem_limit: 3g
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz',timeout=2).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 3
+      start_period: 15s
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      FITVISION_API_URL: ${FITVISION_DASHBOARD_API_URL:-http://backend:8000}
+      FITVISION_API_TOKEN: ${FITVISION_API_TOKEN:-}
+      HOME: /tmp
+    volumes:
+      - ./models:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g
+    mem_limit: 2g
+    pids_limit: 256
+    security_opt:
+      - no-new-privileges:true
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.5.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.retention.time=3d"]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    mem_limit: 512m
+  grafana:
+    profiles: [monitoring]
+    image: grafana/grafana:12.1.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_BASIC_ENABLED: "false"
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    mem_limit: 512m
+volumes:
+  fitvision-jobs:

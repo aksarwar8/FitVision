@@ -180,6 +180,10 @@ The Phase 9 study compares pose filters and cropping, exercise-recognition ablat
 
 Phase 10 compares six trained exercise models on fresh source-held-out footage, benchmarks pose and segmentation on individually licensed COCO sports photos, and adds a reviewed detector training workflow with isolated validation, calibration and test roles. The fresh data exposed unsupported-exercise errors and regressions in estimated 3D viewpoint. Candidate equipment boxes await human review. [Results and reproduction](docs/PHASE10.md) · [Dataset cards and CVAT/Kaggle handoff](docs/PHASE10_DATASETS.md) · [Model cards](docs/PHASE10_MODELS.md)
 
+## Phase 11 · Local API and production diagnostics
+
+The optional FastAPI service accepts recorded videos, runs bounded background jobs, and serves annotated MP4, CSV and structured reports. Streamlit can submit jobs to the API while retaining standalone operation. CPU Compose targets include optional Prometheus and Grafana. The controlled detector diagnosis recovered historical validation AP for Nano and Tiny by lengthening warm-up. Both candidates remain experimental. [Deployment](docs/PHASE11_DEPLOYMENT.md) · [API and OpenAPI](docs/PHASE11_API.md) · [Measured comparisons](docs/PHASE11.md)
+
 ## Limitations and future work
 
 - The pilot covers three held-out people recorded from one camera view. Window-level scores cannot establish cross-view generalization or end-to-end exercise switching accuracy. On the external FitnessScape squat, logistic regression routed to `idle-other` and counted zero despite accepting all 11 windows.

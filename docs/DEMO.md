@@ -53,3 +53,7 @@ The public squat is by FitnessScape under CC BY 3.0. The optional MM-Fit clip is
 ## Optional V2 controls
 
 After the baseline demo, open **Optional vision and movement** and enable **Movement tempo and consistency**. The same repetition events now also show concentric and eccentric durations. If the pinned Selfie model is installed, select **Human foreground → Overlay** and rerun to see person-mask coverage. Equipment-assisted analysis requires a trained local FitVision checkpoint. Use the sparse association diagnostics and synthetic tracker comparison to demonstrate the engineering before real equipment weights are available. [V2 setup and evaluation](V2.md)
+
+## Backend demo
+
+Start the API with `python -m fitvision.service`, then set `FITVISION_API_URL=http://127.0.0.1:8000` in the dashboard environment before launching Streamlit. Upload the same MM-Fit clip in API-backed mode. The dashboard shows progress and cancellation; a completed job exposes the annotated video and structured reports. [Exact startup commands](PHASE11_DEPLOYMENT.md)

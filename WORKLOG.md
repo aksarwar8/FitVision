@@ -449,3 +449,7 @@ A separate V1 checkout and the V2 checkout processed the same 70-frame real squa
 ## Phase 10 research
 
 The dataset audit and training study are described in [Phase 10](docs/PHASE10.md). Six exercise classifiers were fitted with grouped train, validation, calibration and fresh test roles. On three new productions, LightGBM validation selection transferred weakly, and the stronger descriptive GRU result still failed unsupported rejection. Nano and Tiny were trained as historical detector pipeline checks; both scored zero validation AP. The Phase 10 release includes asset-specific rights review, 165 unreviewed equipment candidates, new COCO sports-photo evaluation, and a fresh sparse tracking comparison. No candidate advanced to a production default.
+
+## Phase 11 deployment research
+
+Added an opt-in local service around the existing analyzer, with bounded uploads, process-isolated jobs, job expiry and Prometheus telemetry. Measured service overhead with 20 real video jobs and reproduced legacy outputs. Verified Nano can memorize a four-frame diagnostic cohort and isolated learning-rate warm-up as a contributor to zero historical validation AP. The schedule candidate remains experimental. [Methods and results](docs/PHASE11.md)

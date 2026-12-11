@@ -1,0 +1,46 @@
+name: FitVision CPU checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install . -r requirements-api.txt -r requirements-app-windows.txt pytest==8.4.2 ruff==0.15.7
+          python -m pip install -r requirements-recognition-windows.txt
+          python -m pip check
+      - name: Lint service and new experiments
+        run: python -m ruff check --select E9,F src/fitvision/service api_dashboard.py evaluation/phase11_*.py tests/test_service.py
+      - name: Fetch and verify the public pose task
+        run: python -m fitvision.service.assets models/pose_landmarker_lite.task
+      - name: Run unit and integration tests
+        run: python -m pytest -q
+      - name: Generate OpenAPI
+        run: python -m fitvision.service.openapi artifacts/openapi.json
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify deployment configuration
+        run: docker compose --profile monitoring config --quiet
+      - name: Build both CPU targets
+        run: docker compose build backend dashboard
+      - name: Smoke test installed CLI
+        run: docker compose run --rm --no-deps backend python -m fitvision --help

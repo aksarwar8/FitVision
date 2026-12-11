@@ -1,0 +1,17 @@
+{
+  "health": {
+    "api_readiness": 200,
+    "streamlit_health": 200,
+    "prometheus_readiness": 200,
+    "grafana_health": 200
+  },
+  "os": "Linux x86_64 containers on Docker Desktop",
+  "processor": "CPU",
+  "frames": 70,
+  "repetitions": 4,
+  "partial_download_http": 206,
+  "prometheus_scrape": true,
+  "grafana_dashboard": "fitvision-operations",
+  "video_sha256": "466cd1706ba3bc9b932ce8d9401b667728a4c740f74193879e167d0207cde32a",
+  "movement_report": true
+}

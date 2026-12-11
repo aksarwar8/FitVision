@@ -1,0 +1,12 @@
+{
+  "video_sha256": "466cd1706ba3bc9b932ce8d9401b667728a4c740f74193879e167d0207cde32a",
+  "frames": 70,
+  "repetitions": 4,
+  "api_mode": true,
+  "status": "succeeded",
+  "checks": [
+    "real upload",
+    "report download",
+    "repetition summary"
+  ]
+}

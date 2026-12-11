@@ -51,3 +51,7 @@ Benchmarked paired pose, recognition, decoding, viewpoint, equipment and anonymo
 ## Phase 10 · Dataset engineering and training
 
 Added provenance and review contracts, experimental training and parity checks, an isolated Kaggle detector matrix, and source-held-out benchmarks. Next, expand the CVAT corpus across both equipment classes, establish new validation and sealed test sets, and collect complete independent exercise and phase labels. [Evidence and handoff](docs/PHASE10.md)
+
+## Phase 11 · Local deployment and detector diagnostics
+
+Added a bounded local API, optional API processing in Streamlit, containerized monitoring, a model registry, and CPU workload benchmarks. The Nano and Tiny warm-up results require repetition across seeds and a newly reviewed sealed corpus. Any multi-host deployment would require durable job storage and tenant-level authorization. [Phase 11 evidence](docs/PHASE11.md)

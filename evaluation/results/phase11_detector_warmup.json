@@ -452,5 +452,12 @@
       }
     ],
     "model_sha256": "4bddcfa811129cd3a09d0eabd04cc426619716e3bcc95940296fd5c61f357079"
+  },
+  "architecture": "nano",
+  "phase10_raw_parity": {
+    "validation_images": 10,
+    "maximum_pixel_error": 0.03369140625,
+    "maximum_score_error": 3.921985626220703e-05,
+    "passed": true
   }
 }

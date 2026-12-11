@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from evaluation.phase10_detector import RELEASES, parity
 from fitvision.equipment import Box, CLASSES, DetectionConfig, YoloXDetector
 from fitvision.equipment.calibration import class_counts
 from fitvision.equipment.dataset import class_id, dataset_rows, parse_yolo, samples, to_yolo
@@ -169,11 +170,14 @@ def schedule(args):
     settings=SimpleNamespace(data=args.data,output=args.output/"fit",pretrained=args.weights,device="cpu",
                              size=320,epochs=8,batch=6,workers=0,cpu_threads=2,lr=.0025,seed=10,
                              mosaic=.25,mixup=0.,patience=4,save_period=10)
-    train(settings,training_options={"warmup_epochs":args.warmup})
+    train(settings,pretrained_release=RELEASES[args.architecture],training_options={"warmup_epochs":args.warmup})
     result=compare(args.data,settings.output/"equipment.onnx",args.output/"calculation",320)
     curves=read_json(settings.output/"metrics.json")
-    write_json(args.output/"report.json",{"scope":"historical validation only","warmup_epochs":args.warmup,
-                                         "epochs":curves["epoch_metrics"],"result":result})
+    verification=parity(args.data,Path(curves["best_checkpoint"]),settings.output/"equipment.onnx",320)
+    write_json(args.output/"report.json",{"scope":"historical validation only","architecture":args.architecture,
+                                         "warmup_epochs":args.warmup,
+                                         "epochs":curves["epoch_metrics"],"result":result,
+                                         "phase10_raw_parity":verification})
 
 
 def main():
@@ -192,6 +196,7 @@ def main():
                 p.add_argument("--epochs",type=int,default=50)
             else:
                 p.add_argument("--warmup",type=int,default=3,choices=range(0,5))
+                p.add_argument("--architecture",choices=tuple(RELEASES),default="nano")
     args=cli.parse_args()
     if args.mode=="paired":
         import torch

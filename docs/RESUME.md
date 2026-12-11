@@ -48,3 +48,7 @@ Extended FitVision with opt-in movement-phase timelines, confidence-gated form c
 ## Phase 10 resume description
 
 Built a CPU-first workout analysis system with MediaPipe pose, OpenCV, Streamlit, and source-grouped evaluation. Developed a provenance-tracked CVAT and Kaggle workflow for two-class YOLOX training, trained and compared six pose-based exercise classifiers, and verified ONNX parity on three exports. Benchmarked models on fresh workout sources and 18 individually licensed sports photos, identified generalization and unsupported-exercise failures, and verified byte-identical legacy analytics exports. [Measured scope](PHASE10.md)
+
+## Phase 11 resume description
+
+Productionized a CPU-first computer vision workout analyzer with FastAPI, isolated asynchronous video jobs, Streamlit integration, Docker Compose and Prometheus/Grafana observability. Benchmarked 20 real-video jobs across standalone and API modes, verified byte-identical regression exports, and isolated a YOLOX warm-up regression using paired validation and a controlled memorization test. [Measured scope](PHASE11.md)
