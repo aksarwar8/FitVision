@@ -116,6 +116,9 @@ def analyze_video(
     *,
     options: V2Options | None = None,
     phase8: Phase8Options | None = None,
+    workspace: Path | None = None,
+    limits: tuple[int, int, int] | None = None,
+    telemetry: dict | None = None,
 ) -> WorkoutAnalysis:
     """Return in-memory video and reports after closing and removing all temporary files."""
     if not data or len(data) > MAX_UPLOAD_MB * 1024**2 or extension not in VIDEO_EXTENSIONS:
@@ -158,13 +161,16 @@ def analyze_video(
     repetitions: list[RepEvent] = []
     extensions = V2Workout(options) if options is not None and options.enabled else None
     movement = Phase8Workout(phase8, exercise, automatic) if phase8 is not None and phase8.enabled else None
-    encoding = {} if extensions is not None else None
+    encoding = {} if extensions is not None or telemetry is not None else None
+    frame_limit, duration_limit, pixel_limit = limits or (MAX_FRAMES, MAX_DURATION_MS, None)
+    inference_samples = []
+    decoded_ns = 0
 
     def capture_features(row, annotated):
         features.append(row)
         draw_joint_angles(annotated, row)
 
-    with TemporaryDirectory(prefix="fitvision-") as folder:
+    with TemporaryDirectory(prefix="fitvision-", dir=workspace) as folder:
         directory = Path(folder)
         source_path = directory / f"upload.{extension}"
         source_path.write_bytes(data)
@@ -172,14 +178,34 @@ def analyze_video(
         try:
             with OpenCVSource(source_path) as source:
                 info = source.file_info()
-                frames = source.frames()
+                if limits is not None:
+                    dimensions = source.frame_dimensions()
+                    if dimensions and dimensions[0] * dimensions[1] > pixel_limit:
+                        raise WorkoutError("Video dimensions exceed the analysis limit.")
+
+                def timed_decode():
+                    nonlocal decoded_ns
+                    iterator = iter(source.frames())
+                    while True:
+                        tick = perf_counter_ns()
+                        frame = next(iterator, None)
+                        decoded_ns += perf_counter_ns() - tick
+                        if frame is None:
+                            return
+                        yield frame
+
+                frames = timed_decode() if telemetry is not None else source.frames()
                 first = next(frames)
                 height, width = first.bgr.shape[:2]
+                if pixel_limit is not None and width * height > pixel_limit:
+                    raise WorkoutError("Video dimensions exceed the analysis limit.")
 
                 def bounded_frames():
                     for frame in chain((first,), frames):
-                        if (frame.index >= MAX_FRAMES
-                                or frame.timestamp_ms - first.timestamp_ms >= MAX_DURATION_MS):
+                        if (frame.index >= frame_limit
+                                or frame.timestamp_ms - first.timestamp_ms >= duration_limit):
+                            if limits is not None:
+                                raise WorkoutError("Video exceeds the configured frame or duration limit.")
                             raise WorkoutError("Choose a clip under 3 minutes with at most 6,000 frames.")
                         if frame.bgr.shape != first.bgr.shape:
                             raise WorkoutError("Choose a video with a constant frame size.")
@@ -187,9 +213,12 @@ def analyze_video(
 
                 with ExitStack() as resources:
                     config = PoseConfig(pose_model)
+                    init_started = perf_counter_ns()
                     estimator = resources.enter_context(MediaPipePoseEstimator(config, include_world=True)
                                                         if movement is not None and phase8.estimated_3d
                                                         else MediaPipePoseEstimator(config))
+                    if telemetry is not None:
+                        telemetry["pose_initialization_ms"] = (perf_counter_ns() - init_started) / 1e6
                     video_stream = resources.enter_context(_encode_video(output, width, height, info.fps, encoding))
                     if extensions is not None:
                         try:
@@ -200,6 +229,13 @@ def analyze_video(
                         movement.open(resources, pose_model)
 
                     def consume(frame, pose, annotated):
+                        if telemetry is not None:
+                            inference_samples.append(pose.inference_ns / 1e6)
+                            telemetry["visible_landmarks"] = telemetry.get("visible_landmarks", 0) + sum(
+                                p.visibility is not None and p.visibility >= .5 and
+                                (p.presence is None or p.presence >= .5) and 0 <= p.x <= 1 and 0 <= p.y <= 1
+                                for p in pose.landmarks
+                            )
                         if extensions is not None:
                             extensions.consume(frame, pose, annotated)
                         if movement is not None:
@@ -208,12 +244,16 @@ def analyze_video(
                             draw_automatic_repetitions(annotated, automatic)
                         else:
                             draw_repetitions(annotated, counter)
-                        if extensions is None:
+                        if extensions is None and telemetry is None:
                             video_stream.write(memoryview(annotated).cast("B"))
                         else:
                             write_started = perf_counter_ns()
                             video_stream.write(memoryview(annotated).cast("B"))
-                            extensions.record("encoder_write", write_started)
+                            if extensions is not None:
+                                extensions.record("encoder_write", write_started)
+                            if telemetry is not None:
+                                telemetry["encoder_write_ms"] = telemetry.get("encoder_write_ms", 0.) + (
+                                    perf_counter_ns() - write_started) / 1e6
                         if progress is not None and (frame.index == 0 or (frame.index + 1) % 15 == 0):
                             progress(frame.index + 1, info.frame_count)
                         return True
@@ -226,6 +266,16 @@ def analyze_video(
             raise WorkoutError("The uploaded video could not be opened or contains no decodable frames.") from exc
 
         elapsed_s = perf_counter() - started
+        if telemetry is not None:
+            import numpy as np
+
+            telemetry.update(encoding)
+            telemetry.update({"decode_ms": decoded_ns / 1e6, "pose_total_ms": metrics.inference_total_ns / 1e6,
+                              "pose_p50_ms": float(np.percentile(inference_samples, 50)),
+                              "pose_p95_ms": float(np.percentile(inference_samples, 95)),
+                              "features_ms": metrics.feature_total_ns / 1e6,
+                              "counter_ms": metrics.counter_total_ns / 1e6,
+                              "landmark_slots": metrics.frames * 33})
         incomplete = info.frame_count is not None and metrics.frames < info.frame_count
         summary = summary_source.summary()
         event_type = AdaptiveRepEvent if counting == "adaptive" else RepEvent

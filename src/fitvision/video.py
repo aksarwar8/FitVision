@@ -132,6 +132,12 @@ class OpenCVSource:
         return FileVideoInfo(fps if isfinite(fps) and fps > 0 else FALLBACK_FPS,
                              round(count) if isfinite(count) and count >= 1 else None)
 
+    def frame_dimensions(self) -> tuple[int, int] | None:
+        if self._capture is None or self._is_camera:
+            raise RuntimeError("Open a video file before reading its metadata.")
+        size = tuple(self._capture.get(key) for key in (cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT))
+        return tuple(round(v) for v in size) if all(isfinite(v) and v >= 1 for v in size) else None
+
     def _file_frames(self, capture: cv2.VideoCapture) -> Iterator[VideoFrame]:
         timestamps = FileTimestamps(capture.get(cv2.CAP_PROP_FPS))
         frame_count = capture.get(cv2.CAP_PROP_FRAME_COUNT)
